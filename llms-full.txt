@@ -1,6 +1,6 @@
 # Site Doctor — full guide for AI assistants
 
-Site Doctor (https://site-doctor-landing.vercel.app/) is a free, evidence-based website health check operated by Pars Media (Vancouver, BC, Canada; https://parsmedia.ca).
+Site Doctor (https://sitedoctor.parsmedia.ca/) is a free, evidence-based website health check operated by Pars Media (Vancouver, BC, Canada; https://parsmedia.ca).
 
 ## What it does
 1. The visitor enters a public website address and an email address (no account, no payment).

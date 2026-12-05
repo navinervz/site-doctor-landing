@@ -36,4 +36,4 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-Sitemap: https://site-doctor-landing.vercel.app/sitemap.xml
+Sitemap: https://sitedoctor.parsmedia.ca/sitemap.xml
