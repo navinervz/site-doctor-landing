@@ -228,6 +228,51 @@
     if (q) applyLang(q, true);
     else if (saved) applyLang(saved, false);
     else { applyLang('en', false); suggestLanguage(); }
+    initReviews();
+  }
+
+
+  // ---------- Reviews (moderated: submissions are held until approved)
+  var RV_BASE = 'https://n8n.psygstore.shop/webhook/';
+  var rvRating = 0;
+  function esc(x) { var d = document.createElement('div'); d.textContent = x; return d.innerHTML; }
+  function stars(n) { var o = ''; for (var i = 1; i <= 5; i++) o += i <= n ? '\u2605' : '\u2606'; return o; }
+  function loadReviews() {
+    fetch(RV_BASE + 'site-doctor-reviews').then(function (r) { return r.json(); }).then(function (d) {
+      var list = $('rv-list'), rows = (d && d.reviews) || [];
+      list.innerHTML = rows.map(function (r) {
+        return '<article class="rv-item"><div class="st" aria-label="' + esc(String(r.rating)) + ' ' + esc(t('rvStars')) + '">' + stars(Number(r.rating)) + '</div><p>' + esc(r.text) + '</p><b>' + esc(r.name) + '</b></article>';
+      }).join('');
+      $('rv-empty').hidden = rows.length > 0;
+    }).catch(function () { $('rv-empty').hidden = false; });
+  }
+  function initReviews() {
+    var box = $('rv-stars');
+    for (var i = 1; i <= 5; i++) (function (n) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = '\u2605'; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', n + ' ' + t('rvStars'));
+      b.addEventListener('click', function () {
+        rvRating = n;
+        var all = box.children; for (var k = 0; k < all.length; k++) all[k].classList.toggle('on', k < n);
+      });
+      box.appendChild(b);
+    })(i);
+    $('rv-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var msg = $('rv-msg'), btn = $('rv-send');
+      var body = { name: $('rv-name').value, text: $('rv-text').value, rating: rvRating, lang: current, company_website: $('rv-hp').value };
+      btn.disabled = true;
+      fetch(RV_BASE + 'site-doctor-review', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok && d.ok, d: d }; }); })
+        .then(function (x) {
+          msg.hidden = false; msg.className = 'rv-msg' + (x.ok ? '' : ' err');
+          msg.textContent = x.ok ? t('rvThanks') : t('rvErr');
+          if (x.ok) { $('rv-form').reset(); rvRating = 0; var all = box.children; for (var k = 0; k < all.length; k++) all[k].classList.remove('on'); }
+        })
+        .catch(function () { msg.hidden = false; msg.className = 'rv-msg err'; msg.textContent = t('rvErr'); })
+        .then(function () { btn.disabled = false; });
+    });
+    loadReviews();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
