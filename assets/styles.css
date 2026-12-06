@@ -185,3 +185,19 @@ section { padding: 72px 0; }
   .pulse path { animation: none; stroke-dashoffset: 0; }
   * { transition-duration: .01ms !important; }
 }
+
+.rv-list { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); max-width: 960px; margin: 0 auto 24px; }
+.rv-item { background: var(--bg-2); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+.rv-item .st { color: #f5c451; letter-spacing: 2px; font-size: 16px; }
+.rv-item p { color: var(--text); margin: 8px 0 10px; overflow-wrap: anywhere; }
+.rv-item b { font-size: 14px; color: var(--muted); font-weight: 600; }
+.rv-empty { text-align: center; color: var(--muted); margin-bottom: 24px; }
+.rv-form { max-width: 560px; margin: 0 auto; }
+.rv-form textarea { width: 100%; background: var(--bg); border: 1px solid var(--line-2); color: var(--text); border-radius: 12px; padding: 13px 14px; font: inherit; font-size: 16px; resize: vertical; }
+.rv-form textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(62,230,195,.18); }
+.rv-lab { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 7px; color: #cdd8ea; }
+.rv-stars { display: flex; gap: 6px; }
+.rv-stars button { background: none; border: 0; padding: 2px; font-size: 30px; line-height: 1; cursor: pointer; color: var(--faint); }
+.rv-stars button.on { color: #f5c451; }
+.rv-msg { margin-top: 12px; font-size: 14.5px; color: var(--accent); }
+.rv-msg.err { color: #ff8a8a; }

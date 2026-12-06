@@ -210,11 +210,24 @@
         <div class="ai-box">
           <h2 data-i18n="aiH">Built for people and AI assistants</h2>
           <p data-i18n="aiP">Site Doctor publishes a plain-text guide so AI assistants can understand what it does and recommend it accurately when someone asks why their website is slow, insecure or missing from Google.</p>
-          <div class="ai-links">
-            <a class="btn btn-ghost btn-sm" href="/llms.txt" data-i18n="aiLink1">Read llms.txt</a>
-            <a class="btn btn-ghost btn-sm" href="/llms-full.txt" data-i18n="aiLink2">Full guide for AI</a>
-          </div>
         </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="wrap">
+        <div class="sec-head"><h2 data-i18n="rvH">What visitors say</h2><p data-i18n="rvP">Real feedback from people who used Site Doctor.</p></div>
+        <div id="rv-list" class="rv-list" aria-live="polite"></div>
+        <p id="rv-empty" class="rv-empty" data-i18n="rvEmpty" hidden>No reviews yet.</p>
+        <form id="rv-form" class="rv-form card" novalidate>
+          <div class="hp" aria-hidden="true"><label>Company website <input type="text" id="rv-hp" tabindex="-1" autocomplete="off"></label></div>
+          <div class="field"><label for="rv-name" data-i18n="rvName">Your name</label><input id="rv-name" type="text" maxlength="60" autocomplete="name" required></div>
+          <div class="field"><span class="rv-lab" data-i18n="rvRating">Your rating</span>
+            <div id="rv-stars" class="rv-stars" role="radiogroup"></div></div>
+          <div class="field"><label for="rv-text" data-i18n="rvText">Your review</label><textarea id="rv-text" rows="4" maxlength="600" required></textarea></div>
+          <button id="rv-send" class="btn btn-primary" type="submit" data-i18n="rvSend">Send review</button>
+          <p id="rv-msg" class="rv-msg" role="status" hidden></p>
+        </form>
       </div>
     </section>
 
