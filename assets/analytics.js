@@ -7,9 +7,10 @@ gtag('consent', 'default', {
 });
 gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
 gtag('js', new Date());
+gtag('config', 'G-W8CYWXS27S');
 (function () {
   var s = document.createElement('script');
   s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TDTN5XMJ';
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-W8CYWXS27S';
   document.head.appendChild(s);
 })();
