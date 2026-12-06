@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Site Doctor — Free website health check: speed, SEO, security</title>
   <meta name="description" content="Free website health audit. Real checks on indexing, speed (Core Web Vitals), security and email trust, with a plain-language treatment plan in your inbox.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#060a11">
   <meta name="color-scheme" content="dark">
   <meta name="google-site-verification" content="dxXMPs9eSXvfHyh-8iKUQOlsMwaxCmkS_IuNoB9JGGE">
@@ -25,6 +26,7 @@
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable guide">
 
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="Site Doctor">
   <meta property="og:title" content="Site Doctor — Free website health check">
   <meta property="og:description" content="Real checks on indexing, speed, security and email trust, with a plain-language treatment plan in your inbox.">
@@ -55,8 +57,38 @@
         "operatingSystem": "Web",
         "description": "Free website health check. Measures indexing, speed (Core Web Vitals), security, on-page SEO and email authentication on the live site, then emails a prioritised treatment plan in the visitor's language.",
         "inLanguage": ["en", "fa", "ar", "es", "fr", "de", "tr", "ru", "zh", "hi"],
+        "isAccessibleForFree": true,
+        "featureList": ["Indexing and crawling checks", "On-page SEO", "Security headers and HTTPS", "Google PageSpeed and Core Web Vitals", "SPF and DMARC email trust", "AI search readiness", "Emailed report in 10 languages"],
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "publisher": { "@id": "https://sitedoctor.parsmedia.ca/#org" }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://sitedoctor.parsmedia.ca/#website",
+        "url": "https://sitedoctor.parsmedia.ca/",
+        "name": "Site Doctor",
+        "inLanguage": ["en", "fa", "ar", "es", "fr", "de", "tr", "ru", "zh", "hi"],
+        "publisher": { "@id": "https://sitedoctor.parsmedia.ca/#org" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://sitedoctor.parsmedia.ca/#webpage",
+        "url": "https://sitedoctor.parsmedia.ca/",
+        "name": "Site Doctor — Free website health check",
+        "isPartOf": { "@id": "https://sitedoctor.parsmedia.ca/#website" },
+        "about": { "@id": "https://sitedoctor.parsmedia.ca/#app" },
+        "dateModified": "2026-12-06",
+        "primaryImageOfPage": "https://sitedoctor.parsmedia.ca/og.png"
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to check your website's health with Site Doctor",
+        "totalTime": "PT1M",
+        "step": [
+          { "@type": "HowToStep", "name": "Enter your site", "text": "Type your website address and your email. No account is needed." },
+          { "@type": "HowToStep", "name": "See the first results", "text": "A health score and your biggest problems appear within seconds." },
+          { "@type": "HowToStep", "name": "Get the treatment plan", "text": "The full report arrives by email in your language, with fixes in priority order." }
+        ]
       },
       {
         "@type": "Organization",
@@ -72,7 +104,9 @@
           { "@type": "Question", "name": "Is Site Doctor really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The health check and the emailed report are free, with no card. You can optionally talk to a specialist to get the problems fixed." } },
           { "@type": "Question", "name": "What does Site Doctor check?", "acceptedAnswer": { "@type": "Answer", "text": "The real page and server: indexing (robots, sitemap, canonical, noindex), on-page SEO, HTTPS and security headers, speed with Google PageSpeed and Core Web Vitals, and email authentication (SPF, DMARC)." } },
           { "@type": "Question", "name": "Does AI make up the problems?", "acceptedAnswer": { "@type": "Answer", "text": "No. Problems come from measurements on the live site. AI only explains them in plain language and orders the plan; it cannot add findings of its own." } },
-          { "@type": "Question", "name": "What happens to my email address?", "acceptedAnswer": { "@type": "Answer", "text": "It is used to send the report and to limit abuse. It is not sold and you are not subscribed to newsletters." } }
+          { "@type": "Question", "name": "What happens to my email address?", "acceptedAnswer": { "@type": "Answer", "text": "It is used to send the report and to limit abuse. It is not sold and you are not subscribed to newsletters." } },
+          { "@type": "Question", "name": "How long does the check take?", "acceptedAnswer": { "@type": "Answer", "text": "The first results appear on screen within seconds. The full report arrives by email a few minutes later." } },
+          { "@type": "Question", "name": "Does it work on any website?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, on any public website, whatever it is built with (WordPress, Shopify, Wix or custom code). Private pages and localhost cannot be examined." } }
         ]
       }
     ]
@@ -239,6 +273,8 @@
           <details><summary data-i18n="q2">What do you actually check?</summary><p data-i18n="a2">The real page and server: indexing (robots, sitemap, canonical, noindex), on-page SEO, HTTPS and security headers, speed with Google PageSpeed and Core Web Vitals, and email authentication (SPF, DMARC).</p></details>
           <details><summary data-i18n="q3">Does AI make up the problems?</summary><p data-i18n="a3">No. Problems come from measurements on your live site. AI only explains them in plain language and orders the plan. It cannot add findings of its own.</p></details>
           <details><summary data-i18n="q4">What happens to my email?</summary><p data-i18n="a4">We use it to send your report and to limit abuse. We do not sell it and we do not subscribe you to newsletters.</p></details>
+          <details><summary data-i18n="q5">How long does the check take?</summary><p data-i18n="a5">The first results appear on screen within seconds. The full report arrives by email a few minutes later.</p></details>
+          <details><summary data-i18n="q6">Does it work on any website?</summary><p data-i18n="a6">Yes, on any public website, whatever it is built with (WordPress, Shopify, Wix or custom code). Private pages and localhost cannot be examined.</p></details>
         </div>
       </div>
     </section>

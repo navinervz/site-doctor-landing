@@ -99,6 +99,38 @@
       });
   }
 
+  // ---------- Motion helpers
+  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function countTo(el, to) {
+    var from = Number(el.textContent) || 0;
+    if (from === to || reduced) { el.textContent = String(to); return; }
+    var t0 = null;
+    function step(ts) {
+      if (t0 === null) t0 = ts;
+      var p = Math.min(1, (ts - t0) / 1000), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = String(Math.round(from + (to - from) * e));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function initMotion() {
+    var header = document.querySelector('.site-header');
+    if (header) {
+      var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 8); };
+      window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    }
+    if (reduced || !('IntersectionObserver' in window)) return;
+    var groups = document.querySelectorAll('.sec-head, .grid, .steps, .ai-box, .faq, .rv-form, .cta .wrap');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    document.documentElement.classList.add('js');
+    groups.forEach(function (g) {
+      var kids = g.matches('.grid, .steps, .faq') ? g.children : [g];
+      for (var i = 0; i < kids.length; i++) { kids[i].classList.add('reveal'); kids[i].style.setProperty('--i', Math.min(i, 5)); io.observe(kids[i]); }
+    });
+  }
+
   // ---------- Result rendering
   function renderResult(r) {
     var score = Math.max(0, Math.min(100, Number(r.score) || 0));
@@ -108,7 +140,7 @@
     val.setAttribute('stroke', color);
     val.setAttribute('stroke-dasharray', String(C));
     val.setAttribute('stroke-dashoffset', String(C * (1 - score / 100)));
-    $('gauge-score').textContent = String(score);
+    countTo($('gauge-score'), score);
     $('gauge-score').style.color = color;
     $('gauge-grade').textContent = String(r.grade || '');
     $('gauge-cap').textContent = t('score');
@@ -229,6 +261,7 @@
     else if (saved) applyLang(saved, false);
     else { applyLang('en', false); suggestLanguage(); }
     initReviews();
+    initMotion();
     initConsent();
   }
 

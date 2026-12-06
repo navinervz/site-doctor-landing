@@ -205,3 +205,59 @@ section { padding: 72px 0; }
 .consent { position: fixed; inset-inline: 12px; bottom: 12px; z-index: 70; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; max-width: 720px; margin-inline: auto; background: var(--surface-2); border: 1px solid var(--line-2); border-radius: 14px; padding: 12px 16px; font-size: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
 .consent[hidden] { display: none; }
 .consent-actions { display: flex; gap: 8px; }
+
+/* ---------- Motion layer (smooth, GPU-only: opacity + transform) */
+:root { --ease: cubic-bezier(.22, 1, .36, 1); interpolate-size: allow-keywords; }
+html { scroll-padding-top: 84px; }
+@keyframes rise { from { opacity: 0; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: none; } }
+@keyframes drift { to { transform: translate3d(7%, 12%, 0) scale(1.1); } }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+
+.hero::before { content: ""; position: absolute; inset: -40px 12% auto; height: 380px; pointer-events: none; background: radial-gradient(closest-side, rgba(62,230,195,.16), transparent); filter: blur(32px); animation: drift 16s ease-in-out infinite alternate; }
+.hero .eyebrow, .hero h1, .hero .lead, .hero .card, .hero .trust { animation: rise .9s var(--ease) backwards; }
+.hero h1 { animation-delay: .08s; }
+.hero .lead { animation-delay: .16s; }
+.hero .card { animation-delay: .26s; }
+.hero .trust { animation-delay: .4s; }
+
+.site-header { transition: background-color .35s var(--ease), box-shadow .35s var(--ease); }
+.site-header.scrolled { background: rgba(6, 10, 17, .94); box-shadow: 0 10px 34px -20px #000; }
+
+.btn { transition: transform .3s var(--ease), box-shadow .3s var(--ease), background-color .2s, border-color .2s; will-change: transform; }
+.btn:hover { transform: translate3d(0, -2px, 0); }
+.btn:active { transform: scale(.98); }
+.btn-primary:hover { box-shadow: 0 14px 34px -12px rgba(62,230,195,.85); }
+.lang-select, .field input, .rv-form textarea { transition: border-color .25s var(--ease), box-shadow .25s var(--ease); }
+
+.tile { transition: border-color .35s var(--ease), transform .45s var(--ease), box-shadow .45s var(--ease); }
+.tile:hover { transform: translate3d(0, -5px, 0); border-color: rgba(62,230,195,.4); box-shadow: 0 24px 46px -28px rgba(62,230,195,.35); }
+.tile .ico { transition: transform .45s var(--ease), background-color .3s; }
+.tile:hover .ico { transform: scale(1.08) rotate(-4deg); background: rgba(62,230,195,.16); }
+.step::before { transition: transform .4s var(--ease); }
+.step:hover::before { transform: scale(1.1); }
+.rv-item { transition: transform .4s var(--ease), border-color .3s; }
+.rv-item:hover { transform: translate3d(0, -3px, 0); border-color: var(--line-2); }
+.rv-stars button { transition: transform .2s var(--ease), color .2s; }
+.rv-stars button:hover { transform: scale(1.18); }
+
+.faq details { transition: border-color .3s var(--ease), background-color .3s var(--ease); }
+.faq details[open] { border-color: var(--line-2); background: var(--surface-2); }
+.faq summary::after { transition: transform .35s var(--ease); }
+.faq details::details-content { block-size: 0; overflow: clip; transition: block-size .4s var(--ease), content-visibility .4s allow-discrete; }
+.faq details[open]::details-content { block-size: auto; }
+
+.js .reveal:not(.in) { opacity: 0; transform: translate3d(0, 24px, 0); }
+.js .reveal.in { animation: rise .8s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 80ms); }
+
+.result:not([hidden]) #instant, .result:not([hidden]) .note { animation: rise .6s var(--ease) backwards; }
+.chip { animation: rise .5s var(--ease) backwards; }
+.chip:nth-child(2) { animation-delay: .08s; } .chip:nth-child(3) { animation-delay: .16s; } .chip:nth-child(4) { animation-delay: .24s; }
+.top li { animation: rise .55s var(--ease) backwards; }
+.top li:nth-child(2) { animation-delay: .1s; } .top li:nth-child(3) { animation-delay: .2s; } .top li:nth-child(4) { animation-delay: .3s; } .top li:nth-child(5) { animation-delay: .4s; }
+.gauge .val { transition: stroke-dashoffset 1.4s var(--ease); }
+.consent:not([hidden]), .geo.show .wrap { animation: rise .5s var(--ease) backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  .js .reveal:not(.in) { opacity: 1; transform: none; }
+}

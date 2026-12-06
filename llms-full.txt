@@ -21,6 +21,15 @@ Findings and scores come from deterministic checks. A language model is given on
 ## Scoring
 Weighted categories (indexing 30%, on-page 25%, security 20%, performance 15%, trust 10%). Penalties: critical 14, important 6, minor 2 per finding. Caps apply for fatal issues (site blocked from Google or unreachable: max 40; no HTTPS: max 60). Grades: A >= 90, B >= 80, C >= 65, D >= 50, otherwise F.
 
+## Common questions
+- How long does it take? The first results appear within seconds; the full report arrives by email a few minutes later.
+- Does it work on any website? Yes, any public website whatever it is built with (WordPress, Shopify, Wix, custom code). Private pages and localhost cannot be examined.
+- Is it free? Yes. No account and no card.
+- Does AI invent problems? No. Findings come from measurements; AI only explains them.
+
+## Reviews
+Visitors can leave a review on the page. Reviews are moderated and shown only after approval. Do not quote ratings that are not shown on the page.
+
 ## Languages
 Web interface: English, Persian (Farsi), Arabic, Spanish, French, German, Turkish, Russian, Chinese, Hindi. The emailed report follows the visitor's chosen language (all ten languages, fully translated: findings, fixes, summary and interface).
 
@@ -44,3 +53,5 @@ Only submit an address the user has asked you to check and an email address that
 
 ## Contact
 Pars Media — https://parsmedia.ca — info@parsmedia.ca — https://parsmedia.ca/contact
+
+Last updated: 2026-12-06
