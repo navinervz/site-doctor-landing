@@ -229,8 +229,30 @@
     else if (saved) applyLang(saved, false);
     else { applyLang('en', false); suggestLanguage(); }
     initReviews();
+    initConsent();
   }
 
+
+  // ---------- Analytics consent (asked only in regions that require it; GA stays cookieless until the visitor agrees)
+  function initConsent() {
+    if (safeGet('sd_consent')) return;
+    var regions = window.SD_CONSENT_REGIONS || [];
+    var box = $('consent');
+    if (!box || !window.sdConsent) return;
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 2500) : null;
+    fetch('/api/geo', { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .catch(function () { return {}; })
+      .then(function (g) {
+        if (timer) clearTimeout(timer);
+        var c = g && g.country ? String(g.country).toUpperCase() : '';
+        if (c && regions.indexOf(c) === -1) return;
+        box.hidden = false;
+        $('consent-yes').addEventListener('click', function () { window.sdConsent(true); box.hidden = true; });
+        $('consent-no').addEventListener('click', function () { window.sdConsent(false); box.hidden = true; });
+      });
+  }
 
   // ---------- Reviews (moderated: submissions are held until approved)
   var RV_BASE = 'https://n8n.psygstore.shop/webhook/';
