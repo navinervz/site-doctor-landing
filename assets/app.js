@@ -129,7 +129,7 @@
       window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
     }
     if (reduced || !('IntersectionObserver' in window)) return;
-    var groups = document.querySelectorAll('.sec-head, .grid, .steps, .ai-box, .faq, .rv-form, .cta .wrap');
+    var groups = document.querySelectorAll('.sec-head, .grid, .steps, .ai-box, .faq, .rv-form, .cta .wrap, .chart');
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
