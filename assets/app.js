@@ -35,12 +35,21 @@
   }
 
   // ---------- Applying a language
+  var FONT_Q = { fa: 'family=Vazirmatn:wght@400..800', ar: 'family=IBM+Plex+Sans+Arabic:wght@400;500;600;700', zh: 'family=Noto+Sans+SC:wght@400;500;700', hi: 'family=Noto+Sans+Devanagari:wght@400;500;600;700' };
+  function loadLangFont(lang) {
+    var q = FONT_Q[lang];
+    if (!q || document.getElementById('font-' + lang)) return;
+    var l = document.createElement('link');
+    l.id = 'font-' + lang; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?' + q + '&display=swap';
+    document.head.appendChild(l);
+  }
   function applyLang(lang, persist) {
     if (!supported(lang)) lang = 'en';
     current = lang;
     if (persist) safeSet(LS.lang, lang);
     var de = document.documentElement;
     de.lang = lang;
+    loadLangFont(lang);
     de.dir = LANGS[lang].dir;
     document.title = t('title');
     var md = document.querySelector('meta[name="description"]');
