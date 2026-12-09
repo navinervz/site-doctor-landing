@@ -851,5 +851,6 @@ window.I18N = {
     es: ['Privacidad', 'Términos'], fr: ['Confidentialité', 'Conditions'], de: ['Datenschutz', 'Nutzungsbedingungen'],
     tr: ['Gizlilik', 'Koşullar'], ru: ['Конфиденциальность', 'Условия'], zh: ['隐私', '条款'], hi: ['गोपनीयता', 'शर्तें']
   };
-  Object.keys(L).forEach(function (c) { window.I18N[c].lnPrivacy = L[c][0]; window.I18N[c].lnTerms = L[c][1]; });
+  var GUIDE = { en: 'Meta description guide', fa: 'راهنمای متا دیسکریپشن', ar: 'Meta description guide', es: 'Meta description guide', fr: 'Meta description guide', de: 'Meta description guide', tr: 'Meta description guide', ru: 'Meta description guide', zh: 'Meta description guide', hi: 'Meta description guide' };
+  Object.keys(L).forEach(function (c) { window.I18N[c].lnPrivacy = L[c][0]; window.I18N[c].lnTerms = L[c][1]; window.I18N[c].lnGuide = GUIDE[c]; });
 })();

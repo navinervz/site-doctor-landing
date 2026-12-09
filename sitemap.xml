@@ -183,6 +183,24 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://sitedoctor.parsmedia.ca/guides/meta-description/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sitedoctor.parsmedia.ca/guides/meta-description/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sitedoctor.parsmedia.ca/fa/guides/meta-description/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sitedoctor.parsmedia.ca/guides/meta-description/"/>
+  </url>
+  <url>
+    <loc>https://sitedoctor.parsmedia.ca/fa/guides/meta-description/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sitedoctor.parsmedia.ca/guides/meta-description/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sitedoctor.parsmedia.ca/fa/guides/meta-description/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sitedoctor.parsmedia.ca/guides/meta-description/"/>
+  </url>
+  <url>
     <loc>https://sitedoctor.parsmedia.ca/llms.txt</loc>
     <lastmod>2026-12-09</lastmod>
   </url>
