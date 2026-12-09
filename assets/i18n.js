@@ -843,3 +843,13 @@ window.I18N = {
     footRights: 'सर्वाधिकार सुरक्षित।'
   }
 };
+
+// Footer legal links (kept out of the main dictionaries so each language reads them from one place)
+(function () {
+  var L = {
+    en: ['Privacy', 'Terms'], fa: ['حریم خصوصی', 'شرایط استفاده'], ar: ['الخصوصية', 'الشروط'],
+    es: ['Privacidad', 'Términos'], fr: ['Confidentialité', 'Conditions'], de: ['Datenschutz', 'Nutzungsbedingungen'],
+    tr: ['Gizlilik', 'Koşullar'], ru: ['Конфиденциальность', 'Условия'], zh: ['隐私', '条款'], hi: ['गोपनीयता', 'शर्तें']
+  };
+  Object.keys(L).forEach(function (c) { window.I18N[c].lnPrivacy = L[c][0]; window.I18N[c].lnTerms = L[c][1]; });
+})();
