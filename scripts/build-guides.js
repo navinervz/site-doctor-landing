@@ -25,6 +25,7 @@ const G = {
       ['How to check yours', ['Open your page, right-click, choose "View page source", and search for <code>name="description"</code>. If it is missing, empty, or identical on every page, fix it first.', 'Or let Site Doctor look at the real page for you. It is free and also checks indexing, speed, security and email trust.']]
     ],
     cta: ['Check my website for free', '/#audit'],
+    ctaCard: ['See what your site really says to Google', 'Paste your address. In about a minute you get a plain-language report on indexing, speed, security, email trust and your meta descriptions, with the evidence for each finding.', ['Free, no sign-up', 'Real checks, not guesses', 'Report by email'], 'On this page'],
     faqH: 'Quick answers',
     faq: [
       ['Is a meta description required?', 'No. A page works without one, but then the search engine chooses the snippet text itself, which is often less persuasive.'],
@@ -51,6 +52,7 @@ const G = {
       ['چطور سایت خودتان را بررسی کنید', ['صفحه را باز کنید، راست‌کلیک کنید، «View page source» را بزنید و دنبال <code>name="description"</code> بگردید. اگر نبود، خالی بود یا در همه‌ی صفحه‌ها یکسان بود، اول همین را درست کنید', 'یا بگذارید سایت دکتر صفحه‌ی واقعی را ببیند. رایگان است و ایندکس، سرعت، امنیت و اعتبار ایمیل را هم بررسی می‌کند']]
     ],
     cta: ['سایتم را رایگان معاینه کن', '/fa/#audit'],
+    ctaCard: ['ببین سایتت واقعاً به گوگل چه می‌گوید', 'آدرس سایتت را وارد کن. تقریباً در یک دقیقه گزارشی ساده درباره‌ی ایندکس، سرعت، امنیت، اعتبار ایمیل و متا دیسکریپشن‌هایت می‌گیری، همراه با مدرک هر یافته.', ['رایگان و بدون ثبت‌نام', 'بررسی واقعی، نه حدس', 'گزارش از طریق ایمیل'], 'در این صفحه'],
     faqH: 'پاسخ‌های کوتاه',
     faq: [
       ['آیا متا دیسکریپشن اجباری است؟', 'نه. صفحه بدون آن هم کار می‌کند، ولی آن‌وقت موتور جستجو خودش متن را انتخاب می‌کند که اغلب کم‌اثرتر است'],
@@ -65,11 +67,13 @@ const G = {
 function render(c) {
   const url = ORIGIN + c.prefix + '/guides/' + G.slug + '/';
   const altEn = ORIGIN + '/guides/' + G.slug + '/', altFa = ORIGIN + '/fa/guides/' + G.slug + '/';
-  const body = c.sections.map(([h, parts]) => '    <h2>' + esc(h) + '</h2>\n' + parts.map((p) => {
+  const body = c.sections.map(([h, parts], i) => '    <h2 id="s' + (i + 1) + '">' + esc(h) + '</h2>\n' + parts.map((p) => {
     if (typeof p === 'string') return '    <p>' + p + '</p>';
     if (p.code) return '    <pre dir="ltr"><code>' + esc(p.code) + '</code></pre>';
     if (p.list) return '    <ul>\n' + p.list.map((i) => '      <li>' + i + '</li>').join('\n') + '\n    </ul>';
   }).join('\n')).join('\n');
+  const toc = '    <nav class="toc" aria-label="' + attr(c.ctaCard[3]) + '"><strong>' + esc(c.ctaCard[3]) + '</strong><ol>' + c.sections.map(([h], i) => '<li><a href="#s' + (i + 1) + '">' + esc(h) + '</a></li>').join('') + '</ol></nav>';
+  const card = '    <aside class="cta-card"><h2>' + esc(c.ctaCard[0]) + '</h2><p>' + esc(c.ctaCard[1]) + '</p><ul>' + c.ctaCard[2].map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul><a class="btn btn-primary" data-guide-cta href="' + c.cta[1] + '">' + esc(c.cta[0]) + '</a></aside>';
   const faq = c.faq.map(([q, a]) => '    <details><summary>' + esc(q) + '</summary><p>' + esc(a) + '</p></details>').join('\n');
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'Article', headline: c.h1, description: c.desc, inLanguage: c.lang, datePublished: G.date, dateModified: G.date, mainEntityOfPage: url,
@@ -116,9 +120,25 @@ function render(c) {
     .legal pre { overflow-x: auto; background: #061722; border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 14px; font-size: 14px; direction: ltr; text-align: left; }
     .legal code { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-size: .92em; }
     .legal p code, .legal li code { background: rgba(255,255,255,.07); padding: 2px 6px; border-radius: 6px; direction: ltr; unicode-bidi: embed; }
-    .legal details { border-top: 1px solid rgba(255,255,255,.1); padding: 12px 0; }
     .legal summary { cursor: pointer; font-weight: 600; color: var(--text, #eaf6f8); }
-    .legal .cta { margin: 32px 0 8px; }
+    .legal a.btn-primary { color: var(--accent-ink); text-decoration: none; display: inline-flex; justify-content: center; }
+    .legal h2[id] { scroll-margin-top: 16px; }
+    .legal .toc { margin: 20px 0 4px; padding: 14px 18px; border: 1px solid rgba(255,255,255,.1); border-radius: 14px; background: rgba(255,255,255,.03); }
+    .legal .toc strong { color: var(--text, #eaf6f8); font-size: 14px; }
+    .legal .toc ol { margin: 6px 0 0; padding-inline-start: 20px; }
+    .legal .toc li { margin: 2px 0; font-size: 15px; }
+    .legal .toc a { text-decoration: none; }
+    .legal .toc a:hover { text-decoration: underline; }
+    .legal .cta-card { margin: 40px 0 8px; padding: 26px 24px; border-radius: 18px; border: 1px solid rgba(34,211,197,.45); background: linear-gradient(160deg, rgba(34,211,197,.12), rgba(56,189,248,.05)); text-align: center; }
+    .legal .cta-card h2 { margin: 0 0 8px; font-size: 24px; color: var(--text, #eaf6f8); }
+    .legal .cta-card p { margin: 0 auto 14px; max-width: 560px; }
+    .legal .cta-card ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin: 0 0 18px; padding: 0; font-size: 14px; }
+    .legal .cta-card li::before { content: "✓"; color: var(--accent); margin-inline-end: 6px; font-weight: 700; }
+    .legal .cta-card .btn { padding: 14px 26px; font-size: 16px; }
+    .legal details { background: rgba(255,255,255,.025); border: 1px solid rgba(255,255,255,.08); border-radius: 12px; padding: 14px 16px; margin: 10px 0; }
+    .legal details[open] summary { margin-bottom: 8px; }
+    .legal details p { margin: 0; }
+    .legal summary:focus-visible, .legal a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
     .legal-top { padding: 20px 16px 0; max-width: 760px; margin: 0 auto; display: flex; justify-content: space-between; gap: 12px; }
     .legal-top a { color: var(--accent); text-decoration: none; }
   </style>
@@ -130,12 +150,14 @@ function render(c) {
     <h1>${esc(c.h1)}</h1>
     <p class="upd">${esc(c.byline)}</p>
     <div class="tldr"><strong>${esc(c.tldr[0])}</strong><p>${esc(c.tldr[1])}</p></div>
+${toc}
 ${body}
-    <p class="cta"><a class="btn btn-primary" href="${c.cta[1]}">${esc(c.cta[0])}</a></p>
+${card}
     <h2>${esc(c.faqH)}</h2>
 ${faq}
   </main>
   <footer class="site-footer"><div class="wrap"><div><a href="/privacy/">${esc(c.foot[0])}</a> &middot; <a href="/terms/">${esc(c.foot[1])}</a></div><div>&copy; Pars Media &middot; <a href="mailto:info@parsmedia.ca">info@parsmedia.ca</a></div></div></footer>
+  <script>document.querySelectorAll('[data-guide-cta]').forEach(function(a){a.addEventListener('click',function(){try{window.gtag&&gtag('event','guide_cta_click',{guide:'meta-description',lang:document.documentElement.lang})}catch(e){}})})</script>
 </body>
 </html>
 `;
