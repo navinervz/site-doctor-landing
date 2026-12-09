@@ -853,4 +853,6 @@ window.I18N = {
   };
   var GUIDE = { en: 'Meta description guide', fa: 'راهنمای متا دیسکریپشن', ar: 'Meta description guide', es: 'Meta description guide', fr: 'Meta description guide', de: 'Meta description guide', tr: 'Meta description guide', ru: 'Meta description guide', zh: 'Meta description guide', hi: 'Meta description guide' };
   Object.keys(L).forEach(function (c) { window.I18N[c].lnPrivacy = L[c][0]; window.I18N[c].lnTerms = L[c][1]; window.I18N[c].lnGuide = GUIDE[c]; });
+  Object.assign(window.I18N.en, { gdH: 'Free guides', gdP: 'Short, plain-language explanations of the things the report finds.', gdT: 'What is a meta description, and how do you write a good one?', gdD: 'The two sentences under your title in Google. How long they should be, what to write, and the mistakes that cost you clicks.', gdGo: 'Read the guide →' });
+  Object.assign(window.I18N.fa, { gdH: 'راهنماهای رایگان', gdP: 'توضیح کوتاه و ساده درباره‌ی چیزهایی که گزارش پیدا می‌کند.', gdT: 'متا دیسکریپشن چیست و چطور یک متن خوب برایش بنویسیم؟', gdD: 'همان دو جمله‌ای که زیر عنوان سایتت در گوگل دیده می‌شود. چقدر باید باشد، چه بنویسی و کدام اشتباه‌ها کلیک را از دست می‌دهند.', gdGo: 'خواندن راهنما ←' });
 })();

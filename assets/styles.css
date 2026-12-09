@@ -355,3 +355,11 @@ html { scroll-padding-top: 84px; }
 .vitals li:nth-child(2) .bar i { transition-delay: .08s; } .vitals li:nth-child(3) .bar i { transition-delay: .16s; } .vitals li:nth-child(4) .bar i { transition-delay: .24s; } .vitals li:nth-child(5) .bar i { transition-delay: .32s; } .vitals li:nth-child(6) .bar i { transition-delay: .4s; }
 @media (max-width: 520px) { .vitals li { grid-template-columns: 1fr 34px; } .vitals .bar { grid-column: 1 / -1; grid-row: 2; } .chart-top { justify-content: center; text-align: center; } .chart-chips { justify-content: center; } }
 @media (prefers-reduced-motion: reduce) { .js .chart:not(.in) .bar i { transform: none; } }
+
+/* ---------- Guides teaser */
+.guide-tile { display: block; max-width: 720px; margin: 0 auto; text-decoration: none; color: inherit; }
+.guide-tile h3 { font-size: 20px; margin: 0 0 8px; color: var(--text); }
+.guide-tile p { color: var(--muted); margin: 0 0 14px; }
+.guide-tile .guide-go { color: var(--accent); font-weight: 600; }
+.guide-tile:hover { border-color: rgba(34,211,197,.5); }
+.guide-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
