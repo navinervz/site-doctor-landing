@@ -18,12 +18,22 @@
   map('hi', 'IN');
 
   var LANGS = window.LANGS, I18N = window.I18N;
-  var current = 'en';
+  var pageLang = (document.documentElement.getAttribute('data-page-lang') || 'en');
+  var current = pageLang;
   var lastResult = null;
 
   function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function $(id) { return document.getElementById(id); }
+  function track(name, params) { try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {} }
+  // Each language has its own crawlable URL: / (en), /fa/, /es/ ...
+  function langPath(lang) { return lang === 'en' ? '/' : '/' + lang + '/'; }
+  function goLang(lang) {
+    safeSet(LS.lang, lang);
+    var p = new URLSearchParams(location.search); p.delete('lang');
+    var qs = p.toString();
+    location.href = langPath(lang) + (qs ? '?' + qs : '');
+  }
   function supported(l) { return l && Object.prototype.hasOwnProperty.call(LANGS, l); }
   function t(key) { return (I18N[current] && I18N[current][key]) || I18N.en[key] || ''; }
 
@@ -79,7 +89,7 @@
     $('geo-text').textContent = d.geoText;
     var yes = $('geo-yes');
     yes.textContent = d.geoYes;
-    yes.onclick = function () { applyLang(lang, true); hideGeo(true); };
+    yes.onclick = function () { hideGeo(true); goLang(lang); };
     $('geo-no').textContent = t('geoNo');
     $('geo-banner').classList.add('show');
     $('geo-banner').setAttribute('lang', lang);
@@ -216,6 +226,7 @@
       source: location.hostname,
       timestamp: new Date().toISOString()
     };
+    track('audit_submit', { lang: current, niche: payload.niche });
     setLoading(true);
     var ctrl = new AbortController();
     var timer = setTimeout(function () { ctrl.abort(); }, 45000);
@@ -233,6 +244,7 @@
         $('res-domain').textContent = url.replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
         $('instant').hidden = !inst;
         if (inst) renderResult(inst);
+        track('audit_complete', { lang: current, instant: !!inst });
         $('audit-form').hidden = true;
         $('result').hidden = false;
         $('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -258,7 +270,7 @@
       o.textContent = LANGS[code].name;
       sel.appendChild(o);
     });
-    sel.addEventListener('change', function () { applyLang(sel.value, true); hideGeo(true); });
+    sel.addEventListener('change', function () { hideGeo(true); if (sel.value === pageLang) { applyLang(sel.value, true); } else { goLang(sel.value); } });
     $('geo-no').addEventListener('click', function () { hideGeo(true); });
     $('audit-form').addEventListener('submit', onSubmit);
     $('again').addEventListener('click', reset);
@@ -266,9 +278,10 @@
 
     var q = normalize(new URLSearchParams(location.search).get('lang'));
     var saved = normalize(safeGet(LS.lang));
-    if (q) applyLang(q, true);
-    else if (saved) applyLang(saved, false);
-    else { applyLang('en', false); suggestLanguage(); }
+    if (q && q !== pageLang) { goLang(q); return; }            // legacy ?lang=xx links
+    if (pageLang === 'en' && !q && saved && saved !== 'en') { goLang(saved); return; }  // returning visitor on the root page
+    applyLang(pageLang, false);
+    if (pageLang === 'en' && !saved) suggestLanguage();
     initReviews();
     initMotion();
     initConsent();
@@ -331,12 +344,16 @@
         .then(function (x) {
           msg.hidden = false; msg.className = 'rv-msg' + (x.ok ? '' : ' err');
           msg.textContent = x.ok ? t('rvThanks') : t('rvErr');
-          if (x.ok) { $('rv-form').reset(); rvRating = 0; var all = box.children; for (var k = 0; k < all.length; k++) all[k].classList.remove('on'); }
+          if (x.ok) { track('review_submit', { lang: current, rating: rvRating }); $('rv-form').reset(); rvRating = 0; var all = box.children; for (var k = 0; k < all.length; k++) all[k].classList.remove('on'); }
         })
         .catch(function () { msg.hidden = false; msg.className = 'rv-msg err'; msg.textContent = t('rvErr'); })
         .then(function () { btn.disabled = false; });
     });
     loadReviews();
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="t.me/"]');
+      if (a) track('contact_click', { channel: 'telegram', lang: current });
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
