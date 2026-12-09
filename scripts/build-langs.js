@@ -38,7 +38,7 @@ function render(c) {
   h = h.replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${attr(tr(c, 'title'))}$2`);
   h = h.replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${attr(tr(c, 'desc'))}$2`);
   h = h.replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${attr(tr(c, 'desc'))}$2`);
-  if (c === 'fa') h = h.replace('href="/guides/meta-description/" data-guide-link', 'href="/fa/guides/meta-description/" data-guide-link');
+  if (c === 'fa') h = h.split('href="/guides/meta-description/" data-guide-link').join('href="/fa/guides/meta-description/" data-guide-link');
   let n = 0;
   h = h.replace(/(<(\w+)\b[^>]*\bdata-i18n="([^"]+)"[^>]*>)([\s\S]*?)(<\/\2>)/g, (m, open, tag, key, inner, close) => {
     if (inner.includes('<')) { console.warn('nested markup, skipped:', key); return m; }
