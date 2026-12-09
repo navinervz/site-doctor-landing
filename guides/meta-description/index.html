@@ -35,9 +35,25 @@
     .legal pre { overflow-x: auto; background: #061722; border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 14px; font-size: 14px; direction: ltr; text-align: left; }
     .legal code { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-size: .92em; }
     .legal p code, .legal li code { background: rgba(255,255,255,.07); padding: 2px 6px; border-radius: 6px; direction: ltr; unicode-bidi: embed; }
-    .legal details { border-top: 1px solid rgba(255,255,255,.1); padding: 12px 0; }
     .legal summary { cursor: pointer; font-weight: 600; color: var(--text, #eaf6f8); }
-    .legal .cta { margin: 32px 0 8px; }
+    .legal a.btn-primary { color: var(--accent-ink); text-decoration: none; display: inline-flex; justify-content: center; }
+    .legal h2[id] { scroll-margin-top: 16px; }
+    .legal .toc { margin: 20px 0 4px; padding: 14px 18px; border: 1px solid rgba(255,255,255,.1); border-radius: 14px; background: rgba(255,255,255,.03); }
+    .legal .toc strong { color: var(--text, #eaf6f8); font-size: 14px; }
+    .legal .toc ol { margin: 6px 0 0; padding-inline-start: 20px; }
+    .legal .toc li { margin: 2px 0; font-size: 15px; }
+    .legal .toc a { text-decoration: none; }
+    .legal .toc a:hover { text-decoration: underline; }
+    .legal .cta-card { margin: 40px 0 8px; padding: 26px 24px; border-radius: 18px; border: 1px solid rgba(34,211,197,.45); background: linear-gradient(160deg, rgba(34,211,197,.12), rgba(56,189,248,.05)); text-align: center; }
+    .legal .cta-card h2 { margin: 0 0 8px; font-size: 24px; color: var(--text, #eaf6f8); }
+    .legal .cta-card p { margin: 0 auto 14px; max-width: 560px; }
+    .legal .cta-card ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin: 0 0 18px; padding: 0; font-size: 14px; }
+    .legal .cta-card li::before { content: "✓"; color: var(--accent); margin-inline-end: 6px; font-weight: 700; }
+    .legal .cta-card .btn { padding: 14px 26px; font-size: 16px; }
+    .legal details { background: rgba(255,255,255,.025); border: 1px solid rgba(255,255,255,.08); border-radius: 12px; padding: 14px 16px; margin: 10px 0; }
+    .legal details[open] summary { margin-bottom: 8px; }
+    .legal details p { margin: 0; }
+    .legal summary:focus-visible, .legal a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
     .legal-top { padding: 20px 16px 0; max-width: 760px; margin: 0 auto; display: flex; justify-content: space-between; gap: 12px; }
     .legal-top a { color: var(--accent); text-decoration: none; }
   </style>
@@ -49,16 +65,17 @@
     <h1>What is a meta description, and how do you write a good one?</h1>
     <p class="upd">By the Site Doctor team · Updated December 9, 2026</p>
     <div class="tldr"><strong>Short answer</strong><p>A meta description is a one or two sentence summary of a page, written in the page's HTML. Search engines often show it under your title in results. It does not directly raise your rankings, but a clear one makes more people click. Aim for roughly 120 to 155 characters, give every page its own, and describe what the page really offers.</p></div>
-    <h2>What it looks like</h2>
+    <nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#s1">What it looks like</a></li><li><a href="#s2">Does it help your ranking?</a></li><li><a href="#s3">How long should it be?</a></li><li><a href="#s4">How to write a good one</a></li><li><a href="#s5">Example: weak and strong</a></li><li><a href="#s6">Common mistakes</a></li><li><a href="#s7">How to add or change it</a></li><li><a href="#s8">How to check yours</a></li></ol></nav>
+    <h2 id="s1">What it looks like</h2>
     <p>It is a single tag in the <code>&lt;head&gt;</code> of the page:</p>
     <pre dir="ltr"><code>&lt;meta name="description" content="Fresh sourdough and pastries baked daily in Vancouver. Order online for same-day pickup."&gt;</code></pre>
     <p>Visitors never see the tag on the page itself. They see its text as the grey snippet under your blue title in search results.</p>
-    <h2>Does it help your ranking?</h2>
+    <h2 id="s2">Does it help your ranking?</h2>
     <p>Google has said it does not use the meta description as a ranking signal. It matters for a different reason: the snippet is your advert in the results page. Two pages ranked next to each other can get very different click rates depending on how convincing the snippet is.</p>
     <p>Google also rewrites snippets. When it decides another part of your page answers the search better, it shows that instead. A good description raises the chance that yours is used, but it is never guaranteed.</p>
-    <h2>How long should it be?</h2>
+    <h2 id="s3">How long should it be?</h2>
     <p>There is no official character limit. Results are cut off by width in pixels, so the safe range changes by device. As a rule of thumb, keep it around 120 to 155 characters: long enough to say something useful, short enough that the ending is not cut off. Put the most important words first.</p>
-    <h2>How to write a good one</h2>
+    <h2 id="s4">How to write a good one</h2>
     <ul>
       <li>Describe the page, not the whole site. A visitor should know what they will get after the click.</li>
       <li>Lead with the benefit or the answer, then add a reason to click such as a price, a time frame, or a next step.</li>
@@ -66,11 +83,11 @@
       <li>Make every page different. Copy-pasting one description across pages gives you no reason to be chosen on any of them.</li>
       <li>Write for a person, in plain words. Skip keyword lists and all-caps.</li>
     </ul>
-    <h2>Example: weak and strong</h2>
+    <h2 id="s5">Example: weak and strong</h2>
     <p>Weak: <code>Home page. Welcome to our website. We offer many products and services at good prices.</code></p>
     <p>Strong: <code>Fresh sourdough and pastries baked daily in Vancouver. Order online for same-day pickup or visit us on Main Street.</code></p>
     <p>The strong version says what is sold, where, and what to do next, in about 115 characters. (The bakery is an invented example.)</p>
-    <h2>Common mistakes</h2>
+    <h2 id="s6">Common mistakes</h2>
     <ul>
       <li>No description at all, so the search engine picks random text from the page.</li>
       <li>The same description on every page.</li>
@@ -78,22 +95,23 @@
       <li>Stuffing keywords or using quotation marks, which can cut the snippet short.</li>
       <li>Writing it once and never updating it when the page changes.</li>
     </ul>
-    <h2>How to add or change it</h2>
+    <h2 id="s7">How to add or change it</h2>
     <ul>
       <li><strong>Plain HTML:</strong> add the <code>&lt;meta name="description"&gt;</code> tag inside <code>&lt;head&gt;</code>.</li>
       <li><strong>WordPress:</strong> an SEO plugin such as Yoast or Rank Math adds a snippet editor under each page or post.</li>
       <li><strong>Shopify:</strong> open the page, product or collection and edit the "Search engine listing" section.</li>
       <li><strong>Other website builders:</strong> look for "SEO settings" on each page.</li>
     </ul>
-    <h2>How to check yours</h2>
+    <h2 id="s8">How to check yours</h2>
     <p>Open your page, right-click, choose "View page source", and search for <code>name="description"</code>. If it is missing, empty, or identical on every page, fix it first.</p>
     <p>Or let Site Doctor look at the real page for you. It is free and also checks indexing, speed, security and email trust.</p>
-    <p class="cta"><a class="btn btn-primary" href="/#audit">Check my website for free</a></p>
+    <aside class="cta-card"><h2>See what your site really says to Google</h2><p>Paste your address. In about a minute you get a plain-language report on indexing, speed, security, email trust and your meta descriptions, with the evidence for each finding.</p><ul><li>Free, no sign-up</li><li>Real checks, not guesses</li><li>Report by email</li></ul><a class="btn btn-primary" data-guide-cta href="/#audit">Check my website for free</a></aside>
     <h2>Quick answers</h2>
     <details><summary>Is a meta description required?</summary><p>No. A page works without one, but then the search engine chooses the snippet text itself, which is often less persuasive.</p></details>
     <details><summary>Why does Google show a different description than mine?</summary><p>Google picks the snippet that best matches each search. If your description does not fit the query, it may show text from the page instead.</p></details>
     <details><summary>Should I include my keyword?</summary><p>Yes, once and naturally. It helps people see the page is relevant, and matching words are shown in bold.</p></details>
   </main>
   <footer class="site-footer"><div class="wrap"><div><a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a></div><div>&copy; Pars Media &middot; <a href="mailto:info@parsmedia.ca">info@parsmedia.ca</a></div></div></footer>
+  <script>document.querySelectorAll('[data-guide-cta]').forEach(function(a){a.addEventListener('click',function(){try{window.gtag&&gtag('event','guide_cta_click',{guide:'meta-description',lang:document.documentElement.lang})}catch(e){}})})</script>
 </body>
 </html>

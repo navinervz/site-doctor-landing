@@ -36,9 +36,25 @@
     .legal pre { overflow-x: auto; background: #061722; border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 14px; font-size: 14px; direction: ltr; text-align: left; }
     .legal code { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-size: .92em; }
     .legal p code, .legal li code { background: rgba(255,255,255,.07); padding: 2px 6px; border-radius: 6px; direction: ltr; unicode-bidi: embed; }
-    .legal details { border-top: 1px solid rgba(255,255,255,.1); padding: 12px 0; }
     .legal summary { cursor: pointer; font-weight: 600; color: var(--text, #eaf6f8); }
-    .legal .cta { margin: 32px 0 8px; }
+    .legal a.btn-primary { color: var(--accent-ink); text-decoration: none; display: inline-flex; justify-content: center; }
+    .legal h2[id] { scroll-margin-top: 16px; }
+    .legal .toc { margin: 20px 0 4px; padding: 14px 18px; border: 1px solid rgba(255,255,255,.1); border-radius: 14px; background: rgba(255,255,255,.03); }
+    .legal .toc strong { color: var(--text, #eaf6f8); font-size: 14px; }
+    .legal .toc ol { margin: 6px 0 0; padding-inline-start: 20px; }
+    .legal .toc li { margin: 2px 0; font-size: 15px; }
+    .legal .toc a { text-decoration: none; }
+    .legal .toc a:hover { text-decoration: underline; }
+    .legal .cta-card { margin: 40px 0 8px; padding: 26px 24px; border-radius: 18px; border: 1px solid rgba(34,211,197,.45); background: linear-gradient(160deg, rgba(34,211,197,.12), rgba(56,189,248,.05)); text-align: center; }
+    .legal .cta-card h2 { margin: 0 0 8px; font-size: 24px; color: var(--text, #eaf6f8); }
+    .legal .cta-card p { margin: 0 auto 14px; max-width: 560px; }
+    .legal .cta-card ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin: 0 0 18px; padding: 0; font-size: 14px; }
+    .legal .cta-card li::before { content: "✓"; color: var(--accent); margin-inline-end: 6px; font-weight: 700; }
+    .legal .cta-card .btn { padding: 14px 26px; font-size: 16px; }
+    .legal details { background: rgba(255,255,255,.025); border: 1px solid rgba(255,255,255,.08); border-radius: 12px; padding: 14px 16px; margin: 10px 0; }
+    .legal details[open] summary { margin-bottom: 8px; }
+    .legal details p { margin: 0; }
+    .legal summary:focus-visible, .legal a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
     .legal-top { padding: 20px 16px 0; max-width: 760px; margin: 0 auto; display: flex; justify-content: space-between; gap: 12px; }
     .legal-top a { color: var(--accent); text-decoration: none; }
   </style>
@@ -50,16 +66,17 @@
     <h1>متا دیسکریپشن چیست و چطور یک متن خوب برایش بنویسیم؟</h1>
     <p class="upd">تیم سایت دکتر · به‌روزرسانی ۱۸ آذر ۱۴۰۵</p>
     <div class="tldr"><strong>پاسخ کوتاه</strong><p>متا دیسکریپشن یک خلاصه‌ی یک یا دو جمله‌ای از صفحه است که در کد HTML صفحه نوشته می‌شود و موتورهای جستجو اغلب آن را زیر عنوان صفحه در نتایج نشان می‌دهند. مستقیم رتبه را بالا نمی‌برد، ولی متن روشن باعث می‌شود افراد بیشتری کلیک کنند. حدود ۱۲۰ تا ۱۵۵ نویسه بنویسید، برای هر صفحه متن جدا داشته باشید و دقیقاً بگویید آن صفحه چه چیزی دارد</p></div>
-    <h2>شکل آن چطور است</h2>
+    <nav class="toc" aria-label="در این صفحه"><strong>در این صفحه</strong><ol><li><a href="#s1">شکل آن چطور است</a></li><li><a href="#s2">آیا روی رتبه اثر دارد؟</a></li><li><a href="#s3">طولش چقدر باشد؟</a></li><li><a href="#s4">چطور متن خوب بنویسیم</a></li><li><a href="#s5">مثال: ضعیف و قوی</a></li><li><a href="#s6">اشتباه‌های رایج</a></li><li><a href="#s7">چطور اضافه یا عوض کنیم</a></li><li><a href="#s8">چطور سایت خودتان را بررسی کنید</a></li></ol></nav>
+    <h2 id="s1">شکل آن چطور است</h2>
     <p>فقط یک تگ داخل بخش <code>&lt;head&gt;</code> صفحه است:</p>
     <pre dir="ltr"><code>&lt;meta name="description" content="Fresh sourdough and pastries baked daily in Vancouver. Order online for same-day pickup."&gt;</code></pre>
     <p>بازدیدکننده این تگ را روی خود صفحه نمی‌بیند؛ متنش را به‌صورت خط خاکستری زیر عنوان آبی در نتایج جستجو می‌بیند</p>
-    <h2>آیا روی رتبه اثر دارد؟</h2>
+    <h2 id="s2">آیا روی رتبه اثر دارد؟</h2>
     <p>گوگل گفته که متا دیسکریپشن را به‌عنوان سیگنال رتبه‌بندی استفاده نمی‌کند. اهمیتش به دلیل دیگری است: این متن آگهی شما در صفحه‌ی نتایج است. دو صفحه‌ی کنار هم در نتایج، بسته به قانع‌کننده بودن همین متن، می‌توانند نرخ کلیک خیلی متفاوتی بگیرند.</p>
     <p>گوگل گاهی خودش متن را عوض می‌کند. اگر بخش دیگری از صفحه را برای آن جستجو مناسب‌تر بداند، همان را نشان می‌دهد. توضیح خوب شانس انتخاب شدن را بالا می‌برد ولی تضمینی نیست</p>
-    <h2>طولش چقدر باشد؟</h2>
+    <h2 id="s3">طولش چقدر باشد؟</h2>
     <p>حد رسمی برای تعداد نویسه وجود ندارد. برش متن بر اساس عرض بر حسب پیکسل انجام می‌شود و مرز امن با دستگاه تغییر می‌کند. به‌عنوان قاعده‌ی تقریبی، حدود ۱۲۰ تا ۱۵۵ نویسه بنویسید: آن‌قدر بلند که چیز مفیدی بگوید و آن‌قدر کوتاه که انتهایش بریده نشود. مهم‌ترین کلمه‌ها را اول بیاورید</p>
-    <h2>چطور متن خوب بنویسیم</h2>
+    <h2 id="s4">چطور متن خوب بنویسیم</h2>
     <ul>
       <li>همان صفحه را توصیف کنید، نه کل سایت را؛ بازدیدکننده باید بداند بعد از کلیک چه چیزی می‌گیرد</li>
       <li>با فایده یا پاسخ شروع کنید و بعد یک دلیل برای کلیک اضافه کنید، مثل قیمت، زمان یا قدم بعدی</li>
@@ -67,11 +84,11 @@
       <li>برای هر صفحه متن متفاوت بنویسید؛ کپی یک متن در همه‌ی صفحه‌ها دلیلی برای انتخاب شدن هیچ‌کدام نمی‌دهد</li>
       <li>برای آدم بنویسید و ساده؛ فهرست کلیدواژه و حروف درشت ممنوع</li>
     </ul>
-    <h2>مثال: ضعیف و قوی</h2>
+    <h2 id="s5">مثال: ضعیف و قوی</h2>
     <p>ضعیف: <code>صفحه اصلی. به سایت ما خوش آمدید. ما محصولات و خدمات زیادی با قیمت مناسب ارائه می‌دهیم.</code></p>
     <p>قوی: <code>نان خمیرترش و شیرینی تازه‌ی هر روز در ونکوور. آنلاین سفارش بدهید و همان روز تحویل بگیرید.</code></p>
     <p>نسخه‌ی قوی می‌گوید چه چیزی فروخته می‌شود، کجا و قدم بعدی چیست. (نانوایی یک مثال ساختگی است)</p>
-    <h2>اشتباه‌های رایج</h2>
+    <h2 id="s6">اشتباه‌های رایج</h2>
     <ul>
       <li>اصلاً توضیح نوشته نشده و موتور جستجو متن تصادفی از صفحه برمی‌دارد</li>
       <li>یک متن یکسان در همه‌ی صفحه‌ها</li>
@@ -79,22 +96,23 @@
       <li>پر کردن کلیدواژه یا گذاشتن گیومه‌ی انگلیسی که می‌تواند متن را ناقص ببرد</li>
       <li>یک‌بار نوشتن و بعد از تغییر صفحه هرگز به‌روز نکردن</li>
     </ul>
-    <h2>چطور اضافه یا عوض کنیم</h2>
+    <h2 id="s7">چطور اضافه یا عوض کنیم</h2>
     <ul>
       <li><strong>HTML ساده:</strong> تگ <code>&lt;meta name="description"&gt;</code> را داخل <code>&lt;head&gt;</code> بگذارید</li>
       <li><strong>وردپرس:</strong> افزونه‌ی سئو مثل Yoast یا Rank Math زیر هر برگه و نوشته یک ویرایشگر متن نتایج دارد</li>
       <li><strong>شاپیفای:</strong> صفحه، محصول یا مجموعه را باز کنید و بخش «Search engine listing» را ویرایش کنید</li>
       <li><strong>سایت‌سازهای دیگر:</strong> در هر صفحه دنبال «تنظیمات سئو» بگردید</li>
     </ul>
-    <h2>چطور سایت خودتان را بررسی کنید</h2>
+    <h2 id="s8">چطور سایت خودتان را بررسی کنید</h2>
     <p>صفحه را باز کنید، راست‌کلیک کنید، «View page source» را بزنید و دنبال <code>name="description"</code> بگردید. اگر نبود، خالی بود یا در همه‌ی صفحه‌ها یکسان بود، اول همین را درست کنید</p>
     <p>یا بگذارید سایت دکتر صفحه‌ی واقعی را ببیند. رایگان است و ایندکس، سرعت، امنیت و اعتبار ایمیل را هم بررسی می‌کند</p>
-    <p class="cta"><a class="btn btn-primary" href="/fa/#audit">سایتم را رایگان معاینه کن</a></p>
+    <aside class="cta-card"><h2>ببین سایتت واقعاً به گوگل چه می‌گوید</h2><p>آدرس سایتت را وارد کن. تقریباً در یک دقیقه گزارشی ساده درباره‌ی ایندکس، سرعت، امنیت، اعتبار ایمیل و متا دیسکریپشن‌هایت می‌گیری، همراه با مدرک هر یافته.</p><ul><li>رایگان و بدون ثبت‌نام</li><li>بررسی واقعی، نه حدس</li><li>گزارش از طریق ایمیل</li></ul><a class="btn btn-primary" data-guide-cta href="/fa/#audit">سایتم را رایگان معاینه کن</a></aside>
     <h2>پاسخ‌های کوتاه</h2>
     <details><summary>آیا متا دیسکریپشن اجباری است؟</summary><p>نه. صفحه بدون آن هم کار می‌کند، ولی آن‌وقت موتور جستجو خودش متن را انتخاب می‌کند که اغلب کم‌اثرتر است</p></details>
     <details><summary>چرا گوگل متن دیگری غیر از متن من نشان می‌دهد؟</summary><p>گوگل برای هر جستجو مناسب‌ترین متن را برمی‌دارد. اگر توضیح شما با جستجو نخواند ممکن است بخشی از خود صفحه را نشان دهد</p></details>
     <details><summary>آیا باید کلیدواژه را بیاورم؟</summary><p>بله، یک‌بار و طبیعی. کمک می‌کند افراد ببینند صفحه مرتبط است و کلمه‌های هم‌خوان پررنگ نشان داده می‌شود</p></details>
   </main>
   <footer class="site-footer"><div class="wrap"><div><a href="/privacy/">حریم خصوصی</a> &middot; <a href="/terms/">شرایط استفاده</a></div><div>&copy; Pars Media &middot; <a href="mailto:info@parsmedia.ca">info@parsmedia.ca</a></div></div></footer>
+  <script>document.querySelectorAll('[data-guide-cta]').forEach(function(a){a.addEventListener('click',function(){try{window.gtag&&gtag('event','guide_cta_click',{guide:'meta-description',lang:document.documentElement.lang})}catch(e){}})})</script>
 </body>
 </html>
