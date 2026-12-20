@@ -6,9 +6,8 @@
   <title>Site Doctor — Bilan de santé gratuit de votre site : vitesse, SEO, sécurité</title>
   <meta name="description" content="Audit gratuit de la santé de votre site. Vérifications réelles de l’indexation, de la vitesse (Core Web Vitals), de la sécurité et de la confiance e-mail, avec un plan de traitement clair dans votre boîte mail.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="theme-color" content="#f3f4f1" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
-  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f7fc">
+  <meta name="color-scheme" content="light">
   <meta name="google-site-verification" content="dxXMPs9eSXvfHyh-8iKUQOlsMwaxCmkS_IuNoB9JGGE">
   <script src="/assets/analytics.js"></script>
   <link rel="canonical" href="https://sitedoctor.parsmedia.ca/fr/">
@@ -44,7 +43,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="/assets/img/hero-visual.webp" type="image/webp">
   <link rel="stylesheet" href="/assets/styles.css">
 
   <script type="application/ld+json">
@@ -155,10 +155,8 @@
           <span class="eyebrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><span id="hero-badge" data-i18n="badge">Des vérifications réelles, pas des suppositions</span></span>
           <h1 id="hero-title" data-i18n="h1">Votre site a des symptômes. Nous trouvons la cause.</h1>
           <p id="hero-lead" class="lead" data-i18n="lead">Saisissez votre site et votre e-mail. En quelques secondes, vous obtenez un score de santé et les principaux problèmes mesurés, puis un plan de traitement complet par e-mail.</p>
-        </div>
 
-        <div class="card">
-          <div class="monitor" aria-hidden="true"><svg viewBox="0 0 400 26" preserveAspectRatio="none"><path pathLength="1" d="M0 13 H150 L162 13 L172 3 L186 23 L198 13 H262 L272 13 L280 6 L292 20 L300 13 H400"/></svg></div>
+        <div class="card hero-card">
           <form id="audit-form" novalidate>
             <div class="hp" aria-hidden="true"><label>Company website <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off"></label></div>
             <div class="field">
@@ -207,6 +205,13 @@
             </div>
           </div>
         </div>
+        </div>
+
+        <figure class="hero-visual" aria-hidden="true">
+          <img src="/assets/img/hero-visual.webp" width="1200" height="1025" alt="" fetchpriority="high" decoding="async">
+          <div class="float f-score"><span class="f-ring"><b>72</b></span><span><span class="f-k" data-i18n="rpTag">Rapport exemple</span><span class="f-v">yourdomain.com</span></span></div>
+          <div class="float f-data"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trust2">Vraies données Google PageSpeed</span></div>
+        </figure>
       </div>
     </section>
 
@@ -221,7 +226,7 @@
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trust3">L’IA explique, elle n’invente aucun problème</span></li>
           </ul>
         </div>
-        <figure class="chart card">
+        <div class="stage"><figure class="chart card">
           <figcaption class="chart-tag" data-i18n="rpTag">Rapport exemple</figcaption>
           <div class="chart-top">
             <div class="chart-gauge" aria-hidden="true">
@@ -240,23 +245,23 @@
           <li class="warn"><span class="vl" data-i18n="c1t">Vitesse et Core Web Vitals</span><span class="bar"><i style="--v:68%"></i></span><b>68</b></li>
           <li class="crit"><span class="vl" data-i18n="c5t">Confiance e-mail</span><span class="bar"><i style="--v:55%"></i></span><b>55</b></li>
           </ul>
-        </figure>
+        </figure></div>
       </div>
     </section>
 
     <section id="checks" class="rule">
-      <div class="wrap checks-grid">
-        <div class="split-copy">
+      <div class="wrap">
+        <div class="sec-head">
           <h2 data-i18n="checksH">Ce que couvre l’examen</h2>
           <p data-i18n="checksP">Chaque domaine est testé sur votre site en ligne. Vous recevez la preuve mesurée et le correctif, pas une liste générique.</p>
         </div>
-        <ul class="checks-list">
-          <li><span class="k">noindex, robots.txt, sitemap, canonical</span><h3 data-i18n="c2t">Indexation et exploration</h3><p data-i18n="c2d">noindex, robots.txt, sitemap, canonical et redirections : les blocages silencieux qui tiennent vos pages hors de Google.</p></li>
-          <li><span class="k">LCP, CLS, TBT, TTFB</span><h3 data-i18n="c1t">Vitesse et Core Web Vitals</h3><p data-i18n="c1d">Vraies données Google PageSpeed : chargement, décalages de mise en page, temps de blocage et réponse du serveur, plus les données d’utilisateurs réels quand elles existent.</p></li>
-          <li><span class="k">HTTPS, HSTS, CSP</span><h3 data-i18n="c3t">Sécurité</h3><p data-i18n="c3d">HTTPS, HSTS, en-têtes de sécurité, contenu mixte et détails serveur exposés qui mettent visiteurs et classement en danger.</p></li>
-          <li><span class="k">title, meta, H1, JSON-LD</span><h3 data-i18n="c4t">SEO on-page et contenu</h3><p data-i18n="c4d">Titres, descriptions, intertitres, données structurées, images et configuration mobile, vérifiés sur le HTML réel.</p></li>
-          <li><span class="k">SPF, DMARC</span><h3 data-i18n="c5t">Confiance e-mail</h3><p data-i18n="c5d">Enregistrements SPF et DMARC, pour que personne ne puisse usurper votre domaine et que vos vrais e-mails arrivent en boîte de réception.</p></li>
-          <li><span class="k"><span data-i18n="soon">Bientôt</span></span><h3 data-i18n="c6t">Préparation à la recherche par IA</h3><p data-i18n="c6d">Savoir si ChatGPT, Gemini, Claude et Perplexity peuvent lire, comprendre et citer votre site.</p></li>
+        <ul class="bento">
+          <li class="tile t1"><img src="/assets/img/check-2.webp" width="360" height="360" alt="" loading="lazy" decoding="async"><div class="tile-body"><span class="k">noindex, robots.txt, sitemap, canonical</span><h3 data-i18n="c2t">Indexation et exploration</h3><p data-i18n="c2d">noindex, robots.txt, sitemap, canonical et redirections : les blocages silencieux qui tiennent vos pages hors de Google.</p></div></li>
+          <li class="tile t2"><img src="/assets/img/check-1.webp" width="360" height="360" alt="" loading="lazy" decoding="async"><div class="tile-body"><span class="k">LCP, CLS, TBT, TTFB</span><h3 data-i18n="c1t">Vitesse et Core Web Vitals</h3><p data-i18n="c1d">Vraies données Google PageSpeed : chargement, décalages de mise en page, temps de blocage et réponse du serveur, plus les données d’utilisateurs réels quand elles existent.</p></div></li>
+          <li class="tile t3"><img src="/assets/img/check-3.webp" width="360" height="360" alt="" loading="lazy" decoding="async"><div class="tile-body"><span class="k">HTTPS, HSTS, CSP</span><h3 data-i18n="c3t">Sécurité</h3><p data-i18n="c3d">HTTPS, HSTS, en-têtes de sécurité, contenu mixte et détails serveur exposés qui mettent visiteurs et classement en danger.</p></div></li>
+          <li class="tile t4"><img src="/assets/img/check-4.webp" width="360" height="360" alt="" loading="lazy" decoding="async"><div class="tile-body"><span class="k">title, meta, H1, JSON-LD</span><h3 data-i18n="c4t">SEO on-page et contenu</h3><p data-i18n="c4d">Titres, descriptions, intertitres, données structurées, images et configuration mobile, vérifiés sur le HTML réel.</p></div></li>
+          <li class="tile t5"><img src="/assets/img/check-5.webp" width="360" height="360" alt="" loading="lazy" decoding="async"><div class="tile-body"><span class="k">SPF, DMARC</span><h3 data-i18n="c5t">Confiance e-mail</h3><p data-i18n="c5d">Enregistrements SPF et DMARC, pour que personne ne puisse usurper votre domaine et que vos vrais e-mails arrivent en boîte de réception.</p></div></li>
+          <li class="tile t6"><img src="/assets/img/check-6.webp" width="360" height="360" alt="" loading="lazy" decoding="async"><div class="tile-body"><span class="k"><span data-i18n="soon">Bientôt</span></span><h3 data-i18n="c6t">Préparation à la recherche par IA</h3><p data-i18n="c6d">Savoir si ChatGPT, Gemini, Claude et Perplexity peuvent lire, comprendre et citer votre site.</p></div></li>
         </ul>
       </div>
     </section>
@@ -330,6 +335,7 @@
     <section id="support" class="cta">
       <div class="wrap">
         <div class="cta-panel">
+          <img class="cta-art" src="/assets/img/check-6.webp" width="360" height="360" alt="" loading="lazy" decoding="async">
           <div>
             <h2 data-i18n="supH">Envie que les problèmes soient corrigés, pas seulement trouvés ?</h2>
             <p data-i18n="supP">Une équipe senior pour la marque, le web et la croissance. Un travail livré en jours, pas en trimestres.</p>

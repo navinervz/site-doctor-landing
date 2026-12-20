@@ -6,9 +6,8 @@
   <title>Site Doctor — मुफ़्त वेबसाइट हेल्थ चेक: स्पीड, SEO, सुरक्षा</title>
   <meta name="description" content="मुफ़्त वेबसाइट हेल्थ ऑडिट। इंडेक्सिंग, स्पीड (Core Web Vitals), सुरक्षा और ईमेल भरोसे की असली जाँच, और आपके इनबॉक्स में सरल भाषा में इलाज की योजना।">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="theme-color" content="#f3f4f1" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
-  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f7fc">
+  <meta name="color-scheme" content="light">
   <meta name="google-site-verification" content="dxXMPs9eSXvfHyh-8iKUQOlsMwaxCmkS_IuNoB9JGGE">
   <script src="/assets/analytics.js"></script>
   <link rel="canonical" href="https://sitedoctor.parsmedia.ca/hi/">
@@ -44,7 +43,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="/assets/img/hero-visual.webp" type="image/webp">
   <link rel="stylesheet" href="/assets/styles.css">
 
   <script type="application/ld+json">
@@ -155,10 +155,8 @@
           <span class="eyebrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><span id="hero-badge" data-i18n="badge">अंदाज़े नहीं, असली जाँच</span></span>
           <h1 id="hero-title" data-i18n="h1">आपकी वेबसाइट में लक्षण हैं। हम कारण खोजते हैं।</h1>
           <p id="hero-lead" class="lead" data-i18n="lead">अपनी साइट और ईमेल दर्ज करें। कुछ ही सेकंड में आपको हेल्थ स्कोर और हमारे मापे गए प्रमुख मुद्दे दिखेंगे, फिर ईमेल पर पूरी इलाज योजना मिलेगी।</p>
-        </div>
 
-        <div class="card">
-          <div class="monitor" aria-hidden="true"><svg viewBox="0 0 400 26" preserveAspectRatio="none"><path pathLength="1" d="M0 13 H150 L162 13 L172 3 L186 23 L198 13 H262 L272 13 L280 6 L292 20 L300 13 H400"/></svg></div>
+        <div class="card hero-card">
           <form id="audit-form" novalidate>
             <div class="hp" aria-hidden="true"><label>Company website <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off"></label></div>
             <div class="field">
@@ -207,6 +205,13 @@
             </div>
           </div>
         </div>
+        </div>
+
+        <figure class="hero-visual" aria-hidden="true">
+          <img src="/assets/img/hero-visual.webp" width="1200" height="1025" alt="" fetchpriority="high" decoding="async">
+          <div class="float f-score"><span class="f-ring"><b>72</b></span><span><span class="f-k" data-i18n="rpTag">नमूना रिपोर्ट</span><span class="f-v">yourdomain.com</span></span></div>
+          <div class="float f-data"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trust2">असली Google PageSpeed डेटा</span></div>
+        </figure>
       </div>
     </section>
 
@@ -221,7 +226,7 @@
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trust3">AI समझाता है, समस्याएँ गढ़ता नहीं</span></li>
           </ul>
         </div>
-        <figure class="chart card">
+        <div class="stage"><figure class="chart card">
           <figcaption class="chart-tag" data-i18n="rpTag">नमूना रिपोर्ट</figcaption>
           <div class="chart-top">
             <div class="chart-gauge" aria-hidden="true">
@@ -240,23 +245,23 @@
           <li class="warn"><span class="vl" data-i18n="c1t">स्पीड और Core Web Vitals</span><span class="bar"><i style="--v:68%"></i></span><b>68</b></li>
           <li class="crit"><span class="vl" data-i18n="c5t">ईमेल भरोसा</span><span class="bar"><i style="--v:55%"></i></span><b>55</b></li>
           </ul>
-        </figure>
+        </figure></div>
       </div>
     </section>
 
     <section id="checks" class="rule">
-      <div class="wrap checks-grid">
-        <div class="split-copy">
+      <div class="wrap">
+        <div class="sec-head">
           <h2 data-i18n="checksH">जाँच में क्या शामिल है</h2>
           <p data-i18n="checksP">हर हिस्सा आपकी लाइव साइट पर परखा जाता है। आपको सामान्य चेकलिस्ट नहीं, मापा हुआ सबूत और समाधान मिलता है।</p>
         </div>
-        <ul class="checks-list">
-          <li><span class="k">noindex, robots.txt, sitemap, canonical</span><h3 data-i18n="c2t">इंडेक्सिंग और क्रॉलिंग</h3><p data-i18n="c2d">noindex, robots.txt, साइटमैप, canonical और रीडायरेक्ट: वे चुपचाप बाधाएँ जो पेजों को Google से बाहर रखती हैं।</p></li>
-          <li><span class="k">LCP, CLS, TBT, TTFB</span><h3 data-i18n="c1t">स्पीड और Core Web Vitals</h3><p data-i18n="c1d">असली Google PageSpeed डेटा: लोडिंग, लेआउट शिफ्ट, ब्लॉकिंग समय और सर्वर प्रतिक्रिया, और उपलब्ध होने पर असली यूज़र डेटा।</p></li>
-          <li><span class="k">HTTPS, HSTS, CSP</span><h3 data-i18n="c3t">सुरक्षा</h3><p data-i18n="c3d">HTTPS, HSTS, सिक्योरिटी हेडर, मिश्रित कंटेंट और खुले सर्वर विवरण, जो विज़िटर और रैंकिंग को जोखिम में डालते हैं।</p></li>
-          <li><span class="k">title, meta, H1, JSON-LD</span><h3 data-i18n="c4t">ऑन-पेज SEO और कंटेंट</h3><p data-i18n="c4d">टाइटल, विवरण, हेडिंग, स्ट्रक्चर्ड डेटा, इमेज और मोबाइल सेटअप, असली HTML पर जाँचे जाते हैं।</p></li>
-          <li><span class="k">SPF, DMARC</span><h3 data-i18n="c5t">ईमेल भरोसा</h3><p data-i18n="c5d">SPF और DMARC रिकॉर्ड, ताकि कोई आपके डोमेन की नकल न कर सके और आपके असली ईमेल इनबॉक्स में पहुँचें।</p></li>
-          <li><span class="k"><span data-i18n="soon">जल्द</span></span><h3 data-i18n="c6t">AI सर्च तैयारी</h3><p data-i18n="c6d">क्या ChatGPT, Gemini, Claude और Perplexity आपकी साइट को पढ़, समझ और उद्धृत कर सकते हैं।</p></li>
+        <ul class="bento">
+          <li class="tile t1"><img src="/assets/img/check-2.webp" width="360" height="360" alt="" loading="lazy" decoding="async"><div class="tile-body"><span class="k">noindex, robots.txt, sitemap, canonical</span><h3 data-i18n="c2t">इंडेक्सिंग और क्रॉलिंग</h3><p data-i18n="c2d">noindex, robots.txt, साइटमैप, canonical और रीडायरेक्ट: वे चुपचाप बाधाएँ जो पेजों को Google से बाहर रखती हैं।</p></div></li>
+          <li class="tile t2"><img src="/assets/img/check-1.webp" width="360" height="360" alt="" loading="lazy" decoding="async"><div class="tile-body"><span class="k">LCP, CLS, TBT, TTFB</span><h3 data-i18n="c1t">स्पीड और Core Web Vitals</h3><p data-i18n="c1d">असली Google PageSpeed डेटा: लोडिंग, लेआउट शिफ्ट, ब्लॉकिंग समय और सर्वर प्रतिक्रिया, और उपलब्ध होने पर असली यूज़र डेटा।</p></div></li>
+          <li class="tile t3"><img src="/assets/img/check-3.webp" width="360" height="360" alt="" loading="lazy" decoding="async"><div class="tile-body"><span class="k">HTTPS, HSTS, CSP</span><h3 data-i18n="c3t">सुरक्षा</h3><p data-i18n="c3d">HTTPS, HSTS, सिक्योरिटी हेडर, मिश्रित कंटेंट और खुले सर्वर विवरण, जो विज़िटर और रैंकिंग को जोखिम में डालते हैं।</p></div></li>
+          <li class="tile t4"><img src="/assets/img/check-4.webp" width="360" height="360" alt="" loading="lazy" decoding="async"><div class="tile-body"><span class="k">title, meta, H1, JSON-LD</span><h3 data-i18n="c4t">ऑन-पेज SEO और कंटेंट</h3><p data-i18n="c4d">टाइटल, विवरण, हेडिंग, स्ट्रक्चर्ड डेटा, इमेज और मोबाइल सेटअप, असली HTML पर जाँचे जाते हैं।</p></div></li>
+          <li class="tile t5"><img src="/assets/img/check-5.webp" width="360" height="360" alt="" loading="lazy" decoding="async"><div class="tile-body"><span class="k">SPF, DMARC</span><h3 data-i18n="c5t">ईमेल भरोसा</h3><p data-i18n="c5d">SPF और DMARC रिकॉर्ड, ताकि कोई आपके डोमेन की नकल न कर सके और आपके असली ईमेल इनबॉक्स में पहुँचें।</p></div></li>
+          <li class="tile t6"><img src="/assets/img/check-6.webp" width="360" height="360" alt="" loading="lazy" decoding="async"><div class="tile-body"><span class="k"><span data-i18n="soon">जल्द</span></span><h3 data-i18n="c6t">AI सर्च तैयारी</h3><p data-i18n="c6d">क्या ChatGPT, Gemini, Claude और Perplexity आपकी साइट को पढ़, समझ और उद्धृत कर सकते हैं।</p></div></li>
         </ul>
       </div>
     </section>
@@ -330,6 +335,7 @@
     <section id="support" class="cta">
       <div class="wrap">
         <div class="cta-panel">
+          <img class="cta-art" src="/assets/img/check-6.webp" width="360" height="360" alt="" loading="lazy" decoding="async">
           <div>
             <h2 data-i18n="supH">समस्याएँ सिर्फ़ खोजनी नहीं, ठीक भी करवानी हैं?</h2>
             <p data-i18n="supP">ब्रांड, वेब और ग्रोथ के लिए वरिष्ठ टीम। काम दिनों में डिलीवर होता है, तिमाहियों में नहीं।</p>

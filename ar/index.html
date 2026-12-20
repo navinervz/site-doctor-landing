@@ -6,9 +6,8 @@
   <title>سايت دكتور — فحص مجاني لصحة موقعك: السرعة وSEO والأمان</title>
   <meta name="description" content="فحص مجاني لصحة الموقع. اختبارات حقيقية للفهرسة والسرعة (Core Web Vitals) والأمان وموثوقية البريد، مع خطة علاج بلغة بسيطة في بريدك.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="theme-color" content="#f3f4f1" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
-  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f7fc">
+  <meta name="color-scheme" content="light">
   <meta name="google-site-verification" content="dxXMPs9eSXvfHyh-8iKUQOlsMwaxCmkS_IuNoB9JGGE">
   <script src="/assets/analytics.js"></script>
   <link rel="canonical" href="https://sitedoctor.parsmedia.ca/ar/">
@@ -44,7 +43,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="/assets/img/hero-visual.webp" type="image/webp">
   <link rel="stylesheet" href="/assets/styles.css">
 
   <script type="application/ld+json">
@@ -155,10 +155,8 @@
           <span class="eyebrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><span id="hero-badge" data-i18n="badge">فحوصات حقيقية لا تخمينات</span></span>
           <h1 id="hero-title" data-i18n="h1">موقعك يعاني من أعراض. نحن نجد السبب.</h1>
           <p id="hero-lead" class="lead" data-i18n="lead">أدخل موقعك وبريدك. خلال ثوانٍ تحصل على درجة صحة وأهم المشكلات التي قسناها، ثم خطة علاج كاملة عبر البريد.</p>
-        </div>
 
-        <div class="card">
-          <div class="monitor" aria-hidden="true"><svg viewBox="0 0 400 26" preserveAspectRatio="none"><path pathLength="1" d="M0 13 H150 L162 13 L172 3 L186 23 L198 13 H262 L272 13 L280 6 L292 20 L300 13 H400"/></svg></div>
+        <div class="card hero-card">
           <form id="audit-form" novalidate>
             <div class="hp" aria-hidden="true"><label>Company website <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off"></label></div>
             <div class="field">
@@ -207,6 +205,13 @@
             </div>
           </div>
         </div>
+        </div>
+
+        <figure class="hero-visual" aria-hidden="true">
+          <img src="/assets/img/hero-visual.webp" width="1200" height="1025" alt="" fetchpriority="high" decoding="async">
+          <div class="float f-score"><span class="f-ring"><b>72</b></span><span><span class="f-k" data-i18n="rpTag">تقرير نموذجي</span><span class="f-v">yourdomain.com</span></span></div>
+          <div class="float f-data"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trust2">بيانات Google PageSpeed الحقيقية</span></div>
+        </figure>
       </div>
     </section>
 
@@ -221,7 +226,7 @@
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trust3">الذكاء الاصطناعي يشرح ولا يخترع مشكلات</span></li>
           </ul>
         </div>
-        <figure class="chart card">
+        <div class="stage"><figure class="chart card">
           <figcaption class="chart-tag" data-i18n="rpTag">تقرير نموذجي</figcaption>
           <div class="chart-top">
             <div class="chart-gauge" aria-hidden="true">
@@ -240,23 +245,23 @@
           <li class="warn"><span class="vl" data-i18n="c1t">السرعة وCore Web Vitals</span><span class="bar"><i style="--v:68%"></i></span><b>68</b></li>
           <li class="crit"><span class="vl" data-i18n="c5t">موثوقية البريد</span><span class="bar"><i style="--v:55%"></i></span><b>55</b></li>
           </ul>
-        </figure>
+        </figure></div>
       </div>
     </section>
 
     <section id="checks" class="rule">
-      <div class="wrap checks-grid">
-        <div class="split-copy">
+      <div class="wrap">
+        <div class="sec-head">
           <h2 data-i18n="checksH">ماذا يشمل الفحص</h2>
           <p data-i18n="checksP">يُختبر كل جانب على موقعك الحي. تحصل على الدليل المقاس والحل، لا على قائمة عامة.</p>
         </div>
-        <ul class="checks-list">
-          <li><span class="k">noindex, robots.txt, sitemap, canonical</span><h3 data-i18n="c2t">الفهرسة والزحف</h3><p data-i18n="c2d">noindex وrobots.txt وخريطة الموقع وcanonical وإعادات التوجيه: العوائق الصامتة التي تُبعد صفحاتك عن Google.</p></li>
-          <li><span class="k">LCP, CLS, TBT, TTFB</span><h3 data-i18n="c1t">السرعة وCore Web Vitals</h3><p data-i18n="c1d">بيانات Google PageSpeed الحقيقية: التحميل وتحرك التخطيط ووقت الحجب واستجابة الخادم، وبيانات المستخدمين الفعليين إن وُجدت.</p></li>
-          <li><span class="k">HTTPS, HSTS, CSP</span><h3 data-i18n="c3t">الأمان</h3><p data-i18n="c3d">HTTPS وHSTS ورؤوس الأمان والمحتوى المختلط وتفاصيل الخادم المكشوفة التي تعرّض الزوار والترتيب للخطر.</p></li>
-          <li><span class="k">title, meta, H1, JSON-LD</span><h3 data-i18n="c4t">السيو داخل الصفحة والمحتوى</h3><p data-i18n="c4d">العناوين والأوصاف والترويسات والبيانات المهيكلة والصور وإعداد الجوال، على HTML الفعلي.</p></li>
-          <li><span class="k">SPF, DMARC</span><h3 data-i18n="c5t">موثوقية البريد</h3><p data-i18n="c5d">سجلات SPF وDMARC حتى لا ينتحل أحد نطاقك وتصل رسائلك الحقيقية إلى الوارد.</p></li>
-          <li><span class="k"><span data-i18n="soon">قريبًا</span></span><h3 data-i18n="c6t">جاهزية البحث بالذكاء الاصطناعي</h3><p data-i18n="c6d">هل تستطيع ChatGPT وGemini وClaude وPerplexity قراءة موقعك وفهمه والاستشهاد به.</p></li>
+        <ul class="bento">
+          <li class="tile t1"><img src="/assets/img/check-2.webp" width="360" height="360" alt="" loading="lazy" decoding="async"><div class="tile-body"><span class="k">noindex, robots.txt, sitemap, canonical</span><h3 data-i18n="c2t">الفهرسة والزحف</h3><p data-i18n="c2d">noindex وrobots.txt وخريطة الموقع وcanonical وإعادات التوجيه: العوائق الصامتة التي تُبعد صفحاتك عن Google.</p></div></li>
+          <li class="tile t2"><img src="/assets/img/check-1.webp" width="360" height="360" alt="" loading="lazy" decoding="async"><div class="tile-body"><span class="k">LCP, CLS, TBT, TTFB</span><h3 data-i18n="c1t">السرعة وCore Web Vitals</h3><p data-i18n="c1d">بيانات Google PageSpeed الحقيقية: التحميل وتحرك التخطيط ووقت الحجب واستجابة الخادم، وبيانات المستخدمين الفعليين إن وُجدت.</p></div></li>
+          <li class="tile t3"><img src="/assets/img/check-3.webp" width="360" height="360" alt="" loading="lazy" decoding="async"><div class="tile-body"><span class="k">HTTPS, HSTS, CSP</span><h3 data-i18n="c3t">الأمان</h3><p data-i18n="c3d">HTTPS وHSTS ورؤوس الأمان والمحتوى المختلط وتفاصيل الخادم المكشوفة التي تعرّض الزوار والترتيب للخطر.</p></div></li>
+          <li class="tile t4"><img src="/assets/img/check-4.webp" width="360" height="360" alt="" loading="lazy" decoding="async"><div class="tile-body"><span class="k">title, meta, H1, JSON-LD</span><h3 data-i18n="c4t">السيو داخل الصفحة والمحتوى</h3><p data-i18n="c4d">العناوين والأوصاف والترويسات والبيانات المهيكلة والصور وإعداد الجوال، على HTML الفعلي.</p></div></li>
+          <li class="tile t5"><img src="/assets/img/check-5.webp" width="360" height="360" alt="" loading="lazy" decoding="async"><div class="tile-body"><span class="k">SPF, DMARC</span><h3 data-i18n="c5t">موثوقية البريد</h3><p data-i18n="c5d">سجلات SPF وDMARC حتى لا ينتحل أحد نطاقك وتصل رسائلك الحقيقية إلى الوارد.</p></div></li>
+          <li class="tile t6"><img src="/assets/img/check-6.webp" width="360" height="360" alt="" loading="lazy" decoding="async"><div class="tile-body"><span class="k"><span data-i18n="soon">قريبًا</span></span><h3 data-i18n="c6t">جاهزية البحث بالذكاء الاصطناعي</h3><p data-i18n="c6d">هل تستطيع ChatGPT وGemini وClaude وPerplexity قراءة موقعك وفهمه والاستشهاد به.</p></div></li>
         </ul>
       </div>
     </section>
@@ -330,6 +335,7 @@
     <section id="support" class="cta">
       <div class="wrap">
         <div class="cta-panel">
+          <img class="cta-art" src="/assets/img/check-6.webp" width="360" height="360" alt="" loading="lazy" decoding="async">
           <div>
             <h2 data-i18n="supH">تريد حل المشكلات لا اكتشافها فقط؟</h2>
             <p data-i18n="supP">فريق متمرس للعلامة والويب والنمو. عمل يُسلَّم في أيام لا في أرباع السنة.</p>
