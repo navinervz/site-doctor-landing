@@ -64,6 +64,5 @@ const pages = codes.map((c) => `  <url>\n    <loc>${url(c)}</loc>\n    <lastmod>
 for (const p of ['privacy', 'terms']) if (fs.existsSync(path.join(ROOT, p, 'index.html'))) pages.push(`  <url>\n    <loc>${ORIGIN}/${p}/</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>yearly</changefreq>\n    <priority>0.3</priority>\n  </url>`);
 const gAlt = ['en', 'fa'].map((c) => `    <xhtml:link rel="alternate" hreflang="${c}" href="${ORIGIN}${c === 'fa' ? '/fa' : ''}/guides/meta-description/"/>`).join('\n') + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}/guides/meta-description/"/>`;
 for (const pre of ['', '/fa']) if (fs.existsSync(path.join(ROOT, pre.slice(1), 'guides/meta-description/index.html'))) pages.push(`  <url>\n    <loc>${ORIGIN}${pre}/guides/meta-description/</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n${gAlt}\n  </url>`);
-pages.push(`  <url>\n    <loc>${ORIGIN}/llms.txt</loc>\n    <lastmod>${today}</lastmod>\n  </url>`);
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${pages.join('\n')}\n</urlset>\n`);
 console.log('sitemap ok');

@@ -22,7 +22,7 @@ Static site (no build step, no CSS framework) deployed on Vercel, talking to an 
 3. Rejections (`invalid_url`, `invalid_email`, `blocked_host`, `blocked_port`, `domain_not_found`, `rate_limited`, HTTP 400/429) are mapped to localized messages.
 
 ## Languages
-- The UI language is chosen by `?lang=xx`, then the saved choice. Otherwise English is shown and a banner **suggests** a language based on the IP country (`/api/geo`) or the browser language.
+- Each language has its own URL (`/fa/`, `/ar/`, …). Old `/?lang=xx` links get a 308 redirect to `/xx/` in `vercel.json` (Google had indexed them instead of the real pages); otherwise the saved choice is used. Otherwise English is shown and a banner **suggests** a language based on the IP country (`/api/geo`) or the browser language.
 - To add a language: add it to `LANGS` and `I18N` in `assets/i18n.js` (all keys required) and to `COUNTRY_LANG` in `assets/app.js`.
 - `lang` is sent to n8n, which decides the language of the emailed report.
 
