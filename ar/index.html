@@ -6,8 +6,9 @@
   <title>سايت دكتور — فحص مجاني لصحة موقعك: السرعة وSEO والأمان</title>
   <meta name="description" content="فحص مجاني لصحة الموقع. اختبارات حقيقية للفهرسة والسرعة (Core Web Vitals) والأمان وموثوقية البريد، مع خطة علاج بلغة بسيطة في بريدك.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="theme-color" content="#04101a">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#f3f4f1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
   <meta name="google-site-verification" content="dxXMPs9eSXvfHyh-8iKUQOlsMwaxCmkS_IuNoB9JGGE">
   <script src="/assets/analytics.js"></script>
   <link rel="canonical" href="https://sitedoctor.parsmedia.ca/ar/">
@@ -43,7 +44,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/styles.css">
 
   <script type="application/ld+json">
@@ -60,7 +61,7 @@
         "description": "Free website health check. Measures indexing, speed (Core Web Vitals), security, on-page SEO and email authentication on the live site, then emails a prioritised treatment plan in the visitor's language.",
         "inLanguage": ["en", "fa", "ar", "es", "fr", "de", "tr", "ru", "zh", "hi"],
         "isAccessibleForFree": true,
-        "featureList": ["Indexing and crawling checks", "On-page SEO", "Security headers and HTTPS", "Google PageSpeed and Core Web Vitals", "SPF and DMARC email trust", "AI search readiness", "Emailed report in 10 languages"],
+        "featureList": ["Indexing and crawling checks", "On-page SEO", "Security headers and HTTPS", "Google PageSpeed and Core Web Vitals", "SPF and DMARC email trust", "Emailed report in 10 languages"],
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "publisher": { "@id": "https://sitedoctor.parsmedia.ca/#org" }
       },
@@ -79,7 +80,7 @@
         "name": "Site Doctor — Free website health check",
         "isPartOf": { "@id": "https://sitedoctor.parsmedia.ca/#website" },
         "about": { "@id": "https://sitedoctor.parsmedia.ca/#app" },
-        "dateModified": "2026-12-06",
+        "dateModified": "2026-12-20",
         "primaryImageOfPage": "https://sitedoctor.parsmedia.ca/og.png"
       },
       {
@@ -132,7 +133,7 @@
     <div class="wrap">
       <a class="brand" href="/" aria-label="Site Doctor">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg>
         </span>
         <span>
           <span class="brand-name">Site Doctor</span>
@@ -148,14 +149,16 @@
   </header>
 
   <main>
-    <section class="hero" id="audit" style="padding-bottom:12px">
-      <svg class="pulse" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45 H300 L330 45 L350 12 L378 78 L402 45 H520 L545 45 L562 20 L586 70 L606 45 H1000"/></svg>
-      <div class="wrap" style="position:relative">
-        <span class="eyebrow"><i></i><span id="hero-badge" data-i18n="badge">فحوصات حقيقية لا تخمينات</span></span>
-        <h1 id="hero-title" data-i18n="h1">موقعك يعاني من أعراض. نحن نجد السبب.</h1>
-        <p id="hero-lead" class="lead" data-i18n="lead">أدخل موقعك وبريدك. خلال ثوانٍ تحصل على درجة صحة وأهم المشكلات التي قسناها، ثم خطة علاج كاملة عبر البريد.</p>
+    <section class="hero" id="audit">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><span id="hero-badge" data-i18n="badge">فحوصات حقيقية لا تخمينات</span></span>
+          <h1 id="hero-title" data-i18n="h1">موقعك يعاني من أعراض. نحن نجد السبب.</h1>
+          <p id="hero-lead" class="lead" data-i18n="lead">أدخل موقعك وبريدك. خلال ثوانٍ تحصل على درجة صحة وأهم المشكلات التي قسناها، ثم خطة علاج كاملة عبر البريد.</p>
+        </div>
 
         <div class="card">
+          <div class="monitor" aria-hidden="true"><svg viewBox="0 0 400 26" preserveAspectRatio="none"><path pathLength="1" d="M0 13 H150 L162 13 L172 3 L186 23 L198 13 H262 L272 13 L280 6 L292 20 L300 13 H400"/></svg></div>
           <form id="audit-form" novalidate>
             <div class="hp" aria-hidden="true"><label>Company website <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off"></label></div>
             <div class="field">
@@ -184,8 +187,8 @@
             <div id="instant">
               <div class="gauge" role="img" aria-label="Health score">
                 <svg viewBox="0 0 140 140" width="100%" height="100%" aria-hidden="true">
-                  <circle class="track" cx="70" cy="70" r="60" fill="none" stroke-width="10"/>
-                  <circle id="gauge-val" class="val" cx="70" cy="70" r="60" fill="none" stroke-width="10" stroke-dasharray="377" stroke-dashoffset="377"/>
+                  <circle class="track" cx="70" cy="70" r="60" fill="none" stroke-width="8"/>
+                  <circle id="gauge-val" class="val" cx="70" cy="70" r="60" fill="none" stroke-width="8" stroke-dasharray="377" stroke-dashoffset="377"/>
                 </svg>
                 <div class="gauge-num"><b id="gauge-score">–</b><span id="gauge-grade"></span></div>
               </div>
@@ -204,23 +207,25 @@
             </div>
           </div>
         </div>
-
-        <div class="trust">
-          <span data-i18n="trust1">كل نتيجة مرفقة بدليلها</span>
-          <span data-i18n="trust2">بيانات Google PageSpeed الحقيقية</span>
-          <span data-i18n="trust3">الذكاء الاصطناعي يشرح ولا يخترع مشكلات</span>
-        </div>
       </div>
     </section>
 
-    <section id="sample" style="padding-top:20px">
-      <div class="wrap">
-        <div class="sec-head"><h2 data-i18n="rpH">كيف يبدو تقريرك</h2><p data-i18n="rpP">مثال على مخطط الصحة المبني على الأدلة الذي يصل إلى بريدك</p></div>
+    <section id="sample" class="rule">
+      <div class="wrap report-grid">
+        <div class="split-copy">
+          <h2 data-i18n="rpH">كيف يبدو تقريرك</h2>
+          <p data-i18n="rpP">مثال على مخطط الصحة المبني على الأدلة الذي يصل إلى بريدك</p>
+          <ul class="principles">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trust1">كل نتيجة مرفقة بدليلها</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trust2">بيانات Google PageSpeed الحقيقية</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trust3">الذكاء الاصطناعي يشرح ولا يخترع مشكلات</span></li>
+          </ul>
+        </div>
         <figure class="chart card">
           <figcaption class="chart-tag" data-i18n="rpTag">تقرير نموذجي</figcaption>
           <div class="chart-top">
             <div class="chart-gauge" aria-hidden="true">
-              <svg viewBox="0 0 140 140" width="132" height="132"><circle cx="70" cy="70" r="60" fill="none" stroke="var(--line)" stroke-width="10"/><circle class="cg-val" cx="70" cy="70" r="60" fill="none" stroke="var(--warn)" stroke-width="10" stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="106" transform="rotate(-90 70 70)"/></svg>
+              <svg viewBox="0 0 140 140" width="116" height="116"><circle cx="70" cy="70" r="60" fill="none" stroke="var(--line)" stroke-width="8"/><circle cx="70" cy="70" r="60" fill="none" stroke="var(--warn)" stroke-width="8" stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="106" transform="rotate(-90 70 70)"/></svg>
               <div class="cg-num"><b>72</b><span>C</span></div>
             </div>
             <div class="chart-meta">
@@ -229,59 +234,62 @@
             </div>
           </div>
           <ul class="vitals">
-          <li class="warn"><span class="vl" data-i18n="c1t">السرعة وCore Web Vitals</span><span class="bar"><i style="--v:68%"></i></span><b>68</b></li>
           <li class="crit"><span class="vl" data-i18n="c2t">الفهرسة والزحف</span><span class="bar"><i style="--v:38%"></i></span><b>38</b></li>
-          <li class="ok"><span class="vl" data-i18n="c3t">الأمان</span><span class="bar"><i style="--v:91%"></i></span><b>91</b></li>
           <li class="warn"><span class="vl" data-i18n="c4t">السيو داخل الصفحة والمحتوى</span><span class="bar"><i style="--v:77%"></i></span><b>77</b></li>
+          <li class="ok"><span class="vl" data-i18n="c3t">الأمان</span><span class="bar"><i style="--v:91%"></i></span><b>91</b></li>
+          <li class="warn"><span class="vl" data-i18n="c1t">السرعة وCore Web Vitals</span><span class="bar"><i style="--v:68%"></i></span><b>68</b></li>
           <li class="crit"><span class="vl" data-i18n="c5t">موثوقية البريد</span><span class="bar"><i style="--v:55%"></i></span><b>55</b></li>
-          <li class="ok"><span class="vl" data-i18n="c6t">جاهزية البحث بالذكاء الاصطناعي</span><span class="bar"><i style="--v:83%"></i></span><b>83</b></li>
           </ul>
         </figure>
       </div>
     </section>
 
-    <section id="checks">
-      <div class="wrap">
-        <div class="sec-head">
+    <section id="checks" class="rule">
+      <div class="wrap checks-grid">
+        <div class="split-copy">
           <h2 data-i18n="checksH">ماذا يشمل الفحص</h2>
           <p data-i18n="checksP">يُختبر كل جانب على موقعك الحي. تحصل على الدليل المقاس والحل، لا على قائمة عامة.</p>
         </div>
-        <div class="grid">
-          <article class="tile"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></div><h3 data-i18n="c1t">السرعة وCore Web Vitals</h3><p data-i18n="c1d">بيانات Google PageSpeed الحقيقية: التحميل وتحرك التخطيط ووقت الحجب واستجابة الخادم، وبيانات المستخدمين الفعليين إن وُجدت.</p></article>
-          <article class="tile"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><h3 data-i18n="c2t">الفهرسة والزحف</h3><p data-i18n="c2d">noindex وrobots.txt وخريطة الموقع وcanonical وإعادات التوجيه: العوائق الصامتة التي تُبعد صفحاتك عن Google.</p></article>
-          <article class="tile"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3 data-i18n="c3t">الأمان</h3><p data-i18n="c3d">HTTPS وHSTS ورؤوس الأمان والمحتوى المختلط وتفاصيل الخادم المكشوفة التي تعرّض الزوار والترتيب للخطر.</p></article>
-          <article class="tile"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div><h3 data-i18n="c4t">السيو داخل الصفحة والمحتوى</h3><p data-i18n="c4d">العناوين والأوصاف والترويسات والبيانات المهيكلة والصور وإعداد الجوال، على HTML الفعلي.</p></article>
-          <article class="tile"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><h3 data-i18n="c5t">موثوقية البريد</h3><p data-i18n="c5d">سجلات SPF وDMARC حتى لا ينتحل أحد نطاقك وتصل رسائلك الحقيقية إلى الوارد.</p></article>
-          <article class="tile"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg></div><h3 data-i18n="c6t">جاهزية البحث بالذكاء الاصطناعي</h3><p data-i18n="c6d">هل تستطيع ChatGPT وGemini وClaude وPerplexity قراءة موقعك وفهمه والاستشهاد به.</p></article>
-        </div>
+        <ul class="checks-list">
+          <li><span class="k">noindex, robots.txt, sitemap, canonical</span><h3 data-i18n="c2t">الفهرسة والزحف</h3><p data-i18n="c2d">noindex وrobots.txt وخريطة الموقع وcanonical وإعادات التوجيه: العوائق الصامتة التي تُبعد صفحاتك عن Google.</p></li>
+          <li><span class="k">LCP, CLS, TBT, TTFB</span><h3 data-i18n="c1t">السرعة وCore Web Vitals</h3><p data-i18n="c1d">بيانات Google PageSpeed الحقيقية: التحميل وتحرك التخطيط ووقت الحجب واستجابة الخادم، وبيانات المستخدمين الفعليين إن وُجدت.</p></li>
+          <li><span class="k">HTTPS, HSTS, CSP</span><h3 data-i18n="c3t">الأمان</h3><p data-i18n="c3d">HTTPS وHSTS ورؤوس الأمان والمحتوى المختلط وتفاصيل الخادم المكشوفة التي تعرّض الزوار والترتيب للخطر.</p></li>
+          <li><span class="k">title, meta, H1, JSON-LD</span><h3 data-i18n="c4t">السيو داخل الصفحة والمحتوى</h3><p data-i18n="c4d">العناوين والأوصاف والترويسات والبيانات المهيكلة والصور وإعداد الجوال، على HTML الفعلي.</p></li>
+          <li><span class="k">SPF, DMARC</span><h3 data-i18n="c5t">موثوقية البريد</h3><p data-i18n="c5d">سجلات SPF وDMARC حتى لا ينتحل أحد نطاقك وتصل رسائلك الحقيقية إلى الوارد.</p></li>
+          <li><span class="k"><span data-i18n="soon">قريبًا</span></span><h3 data-i18n="c6t">جاهزية البحث بالذكاء الاصطناعي</h3><p data-i18n="c6d">هل تستطيع ChatGPT وGemini وClaude وPerplexity قراءة موقعك وفهمه والاستشهاد به.</p></li>
+        </ul>
       </div>
     </section>
 
-    <section id="how" style="padding-top:20px">
+    <section id="how">
       <div class="wrap">
         <div class="sec-head"><h2 data-i18n="howH">كيف يعمل</h2></div>
-        <div class="steps">
-          <div class="step"><h3 data-i18n="s1t">أدخل موقعك</h3><p data-i18n="s1d">العنوان وبريدك فقط. بلا حساب.</p></div>
-          <div class="step"><h3 data-i18n="s2t">شاهد النتائج الأولى</h3><p data-i18n="s2d">تظهر درجة الصحة وأكبر المشكلات خلال ثوانٍ.</p></div>
-          <div class="step"><h3 data-i18n="s3t">احصل على خطة العلاج</h3><p data-i18n="s3d">يصلك التقرير الكامل بلغتك مع الحلول مرتبة حسب الأولوية.</p></div>
-        </div>
+        <ol class="timeline">
+          <li><h3 data-i18n="s1t">أدخل موقعك</h3><p data-i18n="s1d">العنوان وبريدك فقط. بلا حساب.</p></li>
+          <li><h3 data-i18n="s2t">شاهد النتائج الأولى</h3><p data-i18n="s2d">تظهر درجة الصحة وأكبر المشكلات خلال ثوانٍ.</p></li>
+          <li><h3 data-i18n="s3t">احصل على خطة العلاج</h3><p data-i18n="s3d">يصلك التقرير الكامل بلغتك مع الحلول مرتبة حسب الأولوية.</p></li>
+        </ol>
       </div>
     </section>
 
-    <section id="for-ai" style="padding-top:20px">
+    <section id="for-ai" class="rule">
       <div class="wrap">
-        <div class="ai-box">
+        <div class="statement">
           <h2 data-i18n="aiH">مصمم للبشر ولمساعدي الذكاء الاصطناعي</h2>
           <p data-i18n="aiP">ينشر Site Doctor دليلًا نصيًا بسيطًا ليفهم مساعدو الذكاء الاصطناعي ما يفعله ويوصوا به بدقة عندما يسأل أحدهم لماذا موقعه بطيء أو غير آمن أو غائب عن Google.</p>
+          <a class="ai-link" href="/llms.txt" dir="ltr">/llms.txt <span aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
     </section>
 
-    <section id="reviews">
-      <div class="wrap">
-        <div class="sec-head"><h2 data-i18n="rvH">آراء المستخدمين</h2><p data-i18n="rvP">آراؤكم مهمة جدًا بالنسبة لنا. أخبرونا كيف خدمكم سايت دكتور</p></div>
-        <div id="rv-list" class="rv-list" aria-live="polite"></div>
-        <p id="rv-empty" class="rv-empty" data-i18n="rvEmpty" hidden>لا توجد مراجعات بعد. كن أول من يشارك تجربته</p>
+    <section id="reviews" class="rule">
+      <div class="wrap reviews-grid">
+        <div class="split-copy">
+          <h2 data-i18n="rvH">آراء المستخدمين</h2>
+          <p data-i18n="rvP">آراؤكم مهمة جدًا بالنسبة لنا. أخبرونا كيف خدمكم سايت دكتور</p>
+          <p id="rv-empty" class="rv-empty" data-i18n="rvEmpty" hidden>لا توجد مراجعات بعد. كن أول من يشارك تجربته</p>
+          <div id="rv-list" class="rv-list" aria-live="polite"></div>
+        </div>
         <form id="rv-form" class="rv-form card" novalidate>
           <div class="hp" aria-hidden="true"><label>Company website <input type="text" id="rv-hp" tabindex="-1" autocomplete="off"></label></div>
           <div class="field"><label for="rv-name" data-i18n="rvName">اسمك</label><input id="rv-name" type="text" maxlength="60" autocomplete="name" required></div>
@@ -294,9 +302,9 @@
       </div>
     </section>
 
-    <section id="faq">
-      <div class="wrap">
-        <div class="sec-head"><h2 data-i18n="faqH">أسئلة</h2></div>
+    <section id="faq" class="rule">
+      <div class="wrap faq-grid">
+        <div class="split-copy"><h2 data-i18n="faqH">أسئلة</h2></div>
         <div class="faq">
           <details><summary data-i18n="q1">هل هو مجاني فعلًا؟</summary><p data-i18n="a1">نعم. الفحص والتقرير عبر البريد مجانيان بلا بطاقة. إذا أردت مساعدة في الإصلاح يمكنك التحدث مع مختص، لكن ذلك ليس إلزاميًا.</p></details>
           <details><summary data-i18n="q2">ماذا تفحصون بالضبط؟</summary><p data-i18n="a2">الصفحة والخادم الحقيقيان: الفهرسة (robots وخريطة الموقع وcanonical وnoindex) وSEO الصفحة وHTTPS ورؤوس الأمان والسرعة عبر Google PageSpeed وCore Web Vitals ومصادقة البريد (SPF وDMARC).</p></details>
@@ -308,10 +316,10 @@
       </div>
     </section>
 
-    <section id="guides" style="padding-top:20px">
+    <section id="guides">
       <div class="wrap">
-        <div class="sec-head"><h2 data-i18n="gdH">Free guides</h2><p data-i18n="gdP">Short, plain-language explanations of the things the report finds.</p></div>
-        <a class="tile guide-tile" href="/guides/meta-description/" data-guide-link>
+        <a class="guide-tile" href="/guides/meta-description/" data-guide-link>
+          <span class="g-kicker" data-i18n="gdH">Free guides</span>
           <h3 data-i18n="gdT">What is a meta description, and how do you write a good one?</h3>
           <p data-i18n="gdD">The two sentences under your title in Google. How long they should be, what to write, and the mistakes that cost you clicks.</p>
           <span class="guide-go" data-i18n="gdGo">Read the guide →</span>
@@ -321,12 +329,16 @@
 
     <section id="support" class="cta">
       <div class="wrap">
-        <h2 data-i18n="supH">تريد حل المشكلات لا اكتشافها فقط؟</h2>
-        <p data-i18n="supP">فريق متمرس للعلامة والويب والنمو. عمل يُسلَّم في أيام لا في أرباع السنة.</p>
-        <div class="row">
-          <a class="btn btn-primary" href="https://parsmedia.ca/contact" target="_blank" rel="noopener" data-i18n="btnBook">احجز مكالمة استراتيجية</a>
-          <a class="btn btn-ghost" href="https://t.me/NAVINERVZ" target="_blank" rel="noopener" data-i18n="btnTelegram">تيليجرام</a>
-          <a class="btn btn-ghost" href="https://wa.me/17786827514" target="_blank" rel="noopener" data-i18n="btnWhatsapp">واتساب</a>
+        <div class="cta-panel">
+          <div>
+            <h2 data-i18n="supH">تريد حل المشكلات لا اكتشافها فقط؟</h2>
+            <p data-i18n="supP">فريق متمرس للعلامة والويب والنمو. عمل يُسلَّم في أيام لا في أرباع السنة.</p>
+          </div>
+          <div class="row">
+            <a class="btn btn-primary" href="https://parsmedia.ca/contact" target="_blank" rel="noopener" data-i18n="btnBook">احجز مكالمة استراتيجية</a>
+            <a class="btn btn-ghost" href="https://t.me/NAVINERVZ" target="_blank" rel="noopener" data-i18n="btnTelegram">تيليجرام</a>
+            <a class="btn btn-ghost" href="https://wa.me/17786827514" target="_blank" rel="noopener" data-i18n="btnWhatsapp">واتساب</a>
+          </div>
         </div>
       </div>
     </section>

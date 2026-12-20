@@ -6,8 +6,9 @@
   <title>What is a meta description? How to write one that gets clicks — Site Doctor</title>
   <meta name="description" content="What a meta description is, the right length, how Google uses it, and how to write one that earns clicks. With examples and a free site check.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <meta name="theme-color" content="#04101a">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#f3f4f1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
   <script src="/assets/analytics.js"></script>
   <link rel="canonical" href="https://sitedoctor.parsmedia.ca/guides/meta-description/">
   <link rel="alternate" hreflang="en" href="https://sitedoctor.parsmedia.ca/guides/meta-description/">
@@ -29,28 +30,28 @@
     .legal p, .legal li { color: var(--muted); }
     .legal a { color: var(--accent); }
     .legal .upd { font-size: 14px; opacity: .8; margin-bottom: 24px; }
-    .legal .tldr { border: 1px solid var(--accent); border-radius: 14px; padding: 16px 18px; background: rgba(34,211,197,.06); margin: 20px 0 8px; }
-    .legal .tldr strong { color: var(--text, #eaf6f8); display: block; margin-bottom: 4px; }
-    .legal .tldr p { margin: 0; color: var(--text, #eaf6f8); }
-    .legal pre { overflow-x: auto; background: #061722; border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 14px; font-size: 14px; direction: ltr; text-align: left; }
-    .legal code { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-size: .92em; }
-    .legal p code, .legal li code { background: rgba(255,255,255,.07); padding: 2px 6px; border-radius: 6px; direction: ltr; unicode-bidi: embed; }
-    .legal summary { cursor: pointer; font-weight: 600; color: var(--text, #eaf6f8); }
+    .legal .tldr { border: 1px solid var(--accent-line); border-radius: 14px; padding: 16px 18px; background: var(--accent-soft); margin: 20px 0 8px; }
+    .legal .tldr strong { color: var(--text); display: block; margin-bottom: 4px; }
+    .legal .tldr p { margin: 0; color: var(--text); }
+    .legal pre { overflow-x: auto; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px; font-size: 14px; direction: ltr; text-align: left; }
+    .legal code { font-family: var(--font-mono); font-size: .92em; }
+    .legal p code, .legal li code { background: var(--surface-2); padding: 2px 6px; border-radius: 6px; direction: ltr; unicode-bidi: embed; }
+    .legal summary { cursor: pointer; font-weight: 600; color: var(--text); }
     .legal a.btn-primary { color: var(--accent-ink); text-decoration: none; display: inline-flex; justify-content: center; }
     .legal h2[id] { scroll-margin-top: 16px; }
-    .legal .toc { margin: 20px 0 4px; padding: 14px 18px; border: 1px solid rgba(255,255,255,.1); border-radius: 14px; background: rgba(255,255,255,.03); }
-    .legal .toc strong { color: var(--text, #eaf6f8); font-size: 14px; }
+    .legal .toc { margin: 20px 0 4px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    .legal .toc strong { color: var(--text); font-size: 14px; }
     .legal .toc ol { margin: 6px 0 0; padding-inline-start: 20px; }
     .legal .toc li { margin: 2px 0; font-size: 15px; }
     .legal .toc a { text-decoration: none; }
     .legal .toc a:hover { text-decoration: underline; }
-    .legal .cta-card { margin: 40px 0 8px; padding: 26px 24px; border-radius: 18px; border: 1px solid rgba(34,211,197,.45); background: linear-gradient(160deg, rgba(34,211,197,.12), rgba(56,189,248,.05)); text-align: center; }
-    .legal .cta-card h2 { margin: 0 0 8px; font-size: 24px; color: var(--text, #eaf6f8); }
+    .legal .cta-card { margin: 40px 0 8px; padding: 26px 24px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-panel); text-align: center; }
+    .legal .cta-card h2 { margin: 0 0 8px; font-size: 24px; color: var(--text); }
     .legal .cta-card p { margin: 0 auto 14px; max-width: 560px; }
     .legal .cta-card ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin: 0 0 18px; padding: 0; font-size: 14px; }
     .legal .cta-card li::before { content: "✓"; color: var(--accent); margin-inline-end: 6px; font-weight: 700; }
     .legal .cta-card .btn { padding: 14px 26px; font-size: 16px; }
-    .legal details { background: rgba(255,255,255,.025); border: 1px solid rgba(255,255,255,.08); border-radius: 12px; padding: 14px 16px; margin: 10px 0; }
+    .legal details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 10px 0; }
     .legal details[open] summary { margin-bottom: 8px; }
     .legal details p { margin: 0; }
     .legal summary:focus-visible, .legal a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }

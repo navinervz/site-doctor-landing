@@ -6,8 +6,9 @@
   <title>Site Doctor — Bilan de santé gratuit de votre site : vitesse, SEO, sécurité</title>
   <meta name="description" content="Audit gratuit de la santé de votre site. Vérifications réelles de l’indexation, de la vitesse (Core Web Vitals), de la sécurité et de la confiance e-mail, avec un plan de traitement clair dans votre boîte mail.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="theme-color" content="#04101a">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#f3f4f1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
   <meta name="google-site-verification" content="dxXMPs9eSXvfHyh-8iKUQOlsMwaxCmkS_IuNoB9JGGE">
   <script src="/assets/analytics.js"></script>
   <link rel="canonical" href="https://sitedoctor.parsmedia.ca/fr/">
@@ -43,7 +44,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/styles.css">
 
   <script type="application/ld+json">
@@ -60,7 +61,7 @@
         "description": "Free website health check. Measures indexing, speed (Core Web Vitals), security, on-page SEO and email authentication on the live site, then emails a prioritised treatment plan in the visitor's language.",
         "inLanguage": ["en", "fa", "ar", "es", "fr", "de", "tr", "ru", "zh", "hi"],
         "isAccessibleForFree": true,
-        "featureList": ["Indexing and crawling checks", "On-page SEO", "Security headers and HTTPS", "Google PageSpeed and Core Web Vitals", "SPF and DMARC email trust", "AI search readiness", "Emailed report in 10 languages"],
+        "featureList": ["Indexing and crawling checks", "On-page SEO", "Security headers and HTTPS", "Google PageSpeed and Core Web Vitals", "SPF and DMARC email trust", "Emailed report in 10 languages"],
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "publisher": { "@id": "https://sitedoctor.parsmedia.ca/#org" }
       },
@@ -79,7 +80,7 @@
         "name": "Site Doctor — Free website health check",
         "isPartOf": { "@id": "https://sitedoctor.parsmedia.ca/#website" },
         "about": { "@id": "https://sitedoctor.parsmedia.ca/#app" },
-        "dateModified": "2026-12-06",
+        "dateModified": "2026-12-20",
         "primaryImageOfPage": "https://sitedoctor.parsmedia.ca/og.png"
       },
       {
@@ -132,7 +133,7 @@
     <div class="wrap">
       <a class="brand" href="/" aria-label="Site Doctor">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg>
         </span>
         <span>
           <span class="brand-name">Site Doctor</span>
@@ -148,14 +149,16 @@
   </header>
 
   <main>
-    <section class="hero" id="audit" style="padding-bottom:12px">
-      <svg class="pulse" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45 H300 L330 45 L350 12 L378 78 L402 45 H520 L545 45 L562 20 L586 70 L606 45 H1000"/></svg>
-      <div class="wrap" style="position:relative">
-        <span class="eyebrow"><i></i><span id="hero-badge" data-i18n="badge">Des vérifications réelles, pas des suppositions</span></span>
-        <h1 id="hero-title" data-i18n="h1">Votre site a des symptômes. Nous trouvons la cause.</h1>
-        <p id="hero-lead" class="lead" data-i18n="lead">Saisissez votre site et votre e-mail. En quelques secondes, vous obtenez un score de santé et les principaux problèmes mesurés, puis un plan de traitement complet par e-mail.</p>
+    <section class="hero" id="audit">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><span id="hero-badge" data-i18n="badge">Des vérifications réelles, pas des suppositions</span></span>
+          <h1 id="hero-title" data-i18n="h1">Votre site a des symptômes. Nous trouvons la cause.</h1>
+          <p id="hero-lead" class="lead" data-i18n="lead">Saisissez votre site et votre e-mail. En quelques secondes, vous obtenez un score de santé et les principaux problèmes mesurés, puis un plan de traitement complet par e-mail.</p>
+        </div>
 
         <div class="card">
+          <div class="monitor" aria-hidden="true"><svg viewBox="0 0 400 26" preserveAspectRatio="none"><path pathLength="1" d="M0 13 H150 L162 13 L172 3 L186 23 L198 13 H262 L272 13 L280 6 L292 20 L300 13 H400"/></svg></div>
           <form id="audit-form" novalidate>
             <div class="hp" aria-hidden="true"><label>Company website <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off"></label></div>
             <div class="field">
@@ -184,8 +187,8 @@
             <div id="instant">
               <div class="gauge" role="img" aria-label="Health score">
                 <svg viewBox="0 0 140 140" width="100%" height="100%" aria-hidden="true">
-                  <circle class="track" cx="70" cy="70" r="60" fill="none" stroke-width="10"/>
-                  <circle id="gauge-val" class="val" cx="70" cy="70" r="60" fill="none" stroke-width="10" stroke-dasharray="377" stroke-dashoffset="377"/>
+                  <circle class="track" cx="70" cy="70" r="60" fill="none" stroke-width="8"/>
+                  <circle id="gauge-val" class="val" cx="70" cy="70" r="60" fill="none" stroke-width="8" stroke-dasharray="377" stroke-dashoffset="377"/>
                 </svg>
                 <div class="gauge-num"><b id="gauge-score">–</b><span id="gauge-grade"></span></div>
               </div>
@@ -204,23 +207,25 @@
             </div>
           </div>
         </div>
-
-        <div class="trust">
-          <span data-i18n="trust1">Chaque constat est accompagné de sa preuve</span>
-          <span data-i18n="trust2">Vraies données Google PageSpeed</span>
-          <span data-i18n="trust3">L’IA explique, elle n’invente aucun problème</span>
-        </div>
       </div>
     </section>
 
-    <section id="sample" style="padding-top:20px">
-      <div class="wrap">
-        <div class="sec-head"><h2 data-i18n="rpH">À quoi ressemble votre rapport</h2><p data-i18n="rpP">Un exemple du bilan de santé fondé sur des preuves reçu par e-mail</p></div>
+    <section id="sample" class="rule">
+      <div class="wrap report-grid">
+        <div class="split-copy">
+          <h2 data-i18n="rpH">À quoi ressemble votre rapport</h2>
+          <p data-i18n="rpP">Un exemple du bilan de santé fondé sur des preuves reçu par e-mail</p>
+          <ul class="principles">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trust1">Chaque constat est accompagné de sa preuve</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trust2">Vraies données Google PageSpeed</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trust3">L’IA explique, elle n’invente aucun problème</span></li>
+          </ul>
+        </div>
         <figure class="chart card">
           <figcaption class="chart-tag" data-i18n="rpTag">Rapport exemple</figcaption>
           <div class="chart-top">
             <div class="chart-gauge" aria-hidden="true">
-              <svg viewBox="0 0 140 140" width="132" height="132"><circle cx="70" cy="70" r="60" fill="none" stroke="var(--line)" stroke-width="10"/><circle class="cg-val" cx="70" cy="70" r="60" fill="none" stroke="var(--warn)" stroke-width="10" stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="106" transform="rotate(-90 70 70)"/></svg>
+              <svg viewBox="0 0 140 140" width="116" height="116"><circle cx="70" cy="70" r="60" fill="none" stroke="var(--line)" stroke-width="8"/><circle cx="70" cy="70" r="60" fill="none" stroke="var(--warn)" stroke-width="8" stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="106" transform="rotate(-90 70 70)"/></svg>
               <div class="cg-num"><b>72</b><span>C</span></div>
             </div>
             <div class="chart-meta">
@@ -229,59 +234,62 @@
             </div>
           </div>
           <ul class="vitals">
-          <li class="warn"><span class="vl" data-i18n="c1t">Vitesse et Core Web Vitals</span><span class="bar"><i style="--v:68%"></i></span><b>68</b></li>
           <li class="crit"><span class="vl" data-i18n="c2t">Indexation et exploration</span><span class="bar"><i style="--v:38%"></i></span><b>38</b></li>
-          <li class="ok"><span class="vl" data-i18n="c3t">Sécurité</span><span class="bar"><i style="--v:91%"></i></span><b>91</b></li>
           <li class="warn"><span class="vl" data-i18n="c4t">SEO on-page et contenu</span><span class="bar"><i style="--v:77%"></i></span><b>77</b></li>
+          <li class="ok"><span class="vl" data-i18n="c3t">Sécurité</span><span class="bar"><i style="--v:91%"></i></span><b>91</b></li>
+          <li class="warn"><span class="vl" data-i18n="c1t">Vitesse et Core Web Vitals</span><span class="bar"><i style="--v:68%"></i></span><b>68</b></li>
           <li class="crit"><span class="vl" data-i18n="c5t">Confiance e-mail</span><span class="bar"><i style="--v:55%"></i></span><b>55</b></li>
-          <li class="ok"><span class="vl" data-i18n="c6t">Préparation à la recherche par IA</span><span class="bar"><i style="--v:83%"></i></span><b>83</b></li>
           </ul>
         </figure>
       </div>
     </section>
 
-    <section id="checks">
-      <div class="wrap">
-        <div class="sec-head">
+    <section id="checks" class="rule">
+      <div class="wrap checks-grid">
+        <div class="split-copy">
           <h2 data-i18n="checksH">Ce que couvre l’examen</h2>
           <p data-i18n="checksP">Chaque domaine est testé sur votre site en ligne. Vous recevez la preuve mesurée et le correctif, pas une liste générique.</p>
         </div>
-        <div class="grid">
-          <article class="tile"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></div><h3 data-i18n="c1t">Vitesse et Core Web Vitals</h3><p data-i18n="c1d">Vraies données Google PageSpeed : chargement, décalages de mise en page, temps de blocage et réponse du serveur, plus les données d’utilisateurs réels quand elles existent.</p></article>
-          <article class="tile"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><h3 data-i18n="c2t">Indexation et exploration</h3><p data-i18n="c2d">noindex, robots.txt, sitemap, canonical et redirections : les blocages silencieux qui tiennent vos pages hors de Google.</p></article>
-          <article class="tile"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3 data-i18n="c3t">Sécurité</h3><p data-i18n="c3d">HTTPS, HSTS, en-têtes de sécurité, contenu mixte et détails serveur exposés qui mettent visiteurs et classement en danger.</p></article>
-          <article class="tile"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div><h3 data-i18n="c4t">SEO on-page et contenu</h3><p data-i18n="c4d">Titres, descriptions, intertitres, données structurées, images et configuration mobile, vérifiés sur le HTML réel.</p></article>
-          <article class="tile"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><h3 data-i18n="c5t">Confiance e-mail</h3><p data-i18n="c5d">Enregistrements SPF et DMARC, pour que personne ne puisse usurper votre domaine et que vos vrais e-mails arrivent en boîte de réception.</p></article>
-          <article class="tile"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg></div><h3 data-i18n="c6t">Préparation à la recherche par IA</h3><p data-i18n="c6d">Savoir si ChatGPT, Gemini, Claude et Perplexity peuvent lire, comprendre et citer votre site.</p></article>
-        </div>
+        <ul class="checks-list">
+          <li><span class="k">noindex, robots.txt, sitemap, canonical</span><h3 data-i18n="c2t">Indexation et exploration</h3><p data-i18n="c2d">noindex, robots.txt, sitemap, canonical et redirections : les blocages silencieux qui tiennent vos pages hors de Google.</p></li>
+          <li><span class="k">LCP, CLS, TBT, TTFB</span><h3 data-i18n="c1t">Vitesse et Core Web Vitals</h3><p data-i18n="c1d">Vraies données Google PageSpeed : chargement, décalages de mise en page, temps de blocage et réponse du serveur, plus les données d’utilisateurs réels quand elles existent.</p></li>
+          <li><span class="k">HTTPS, HSTS, CSP</span><h3 data-i18n="c3t">Sécurité</h3><p data-i18n="c3d">HTTPS, HSTS, en-têtes de sécurité, contenu mixte et détails serveur exposés qui mettent visiteurs et classement en danger.</p></li>
+          <li><span class="k">title, meta, H1, JSON-LD</span><h3 data-i18n="c4t">SEO on-page et contenu</h3><p data-i18n="c4d">Titres, descriptions, intertitres, données structurées, images et configuration mobile, vérifiés sur le HTML réel.</p></li>
+          <li><span class="k">SPF, DMARC</span><h3 data-i18n="c5t">Confiance e-mail</h3><p data-i18n="c5d">Enregistrements SPF et DMARC, pour que personne ne puisse usurper votre domaine et que vos vrais e-mails arrivent en boîte de réception.</p></li>
+          <li><span class="k"><span data-i18n="soon">Bientôt</span></span><h3 data-i18n="c6t">Préparation à la recherche par IA</h3><p data-i18n="c6d">Savoir si ChatGPT, Gemini, Claude et Perplexity peuvent lire, comprendre et citer votre site.</p></li>
+        </ul>
       </div>
     </section>
 
-    <section id="how" style="padding-top:20px">
+    <section id="how">
       <div class="wrap">
         <div class="sec-head"><h2 data-i18n="howH">Comment ça marche</h2></div>
-        <div class="steps">
-          <div class="step"><h3 data-i18n="s1t">Saisissez votre site</h3><p data-i18n="s1d">Juste l’adresse et votre e-mail. Sans compte.</p></div>
-          <div class="step"><h3 data-i18n="s2t">Voyez les premiers résultats</h3><p data-i18n="s2d">Un score de santé et vos plus gros problèmes s’affichent en quelques secondes.</p></div>
-          <div class="step"><h3 data-i18n="s3t">Recevez le plan de traitement</h3><p data-i18n="s3d">Le rapport complet arrive par e-mail dans votre langue, avec les correctifs par ordre de priorité.</p></div>
-        </div>
+        <ol class="timeline">
+          <li><h3 data-i18n="s1t">Saisissez votre site</h3><p data-i18n="s1d">Juste l’adresse et votre e-mail. Sans compte.</p></li>
+          <li><h3 data-i18n="s2t">Voyez les premiers résultats</h3><p data-i18n="s2d">Un score de santé et vos plus gros problèmes s’affichent en quelques secondes.</p></li>
+          <li><h3 data-i18n="s3t">Recevez le plan de traitement</h3><p data-i18n="s3d">Le rapport complet arrive par e-mail dans votre langue, avec les correctifs par ordre de priorité.</p></li>
+        </ol>
       </div>
     </section>
 
-    <section id="for-ai" style="padding-top:20px">
+    <section id="for-ai" class="rule">
       <div class="wrap">
-        <div class="ai-box">
+        <div class="statement">
           <h2 data-i18n="aiH">Conçu pour les humains et les assistants IA</h2>
           <p data-i18n="aiP">Site Doctor publie un guide en texte brut pour que les assistants IA comprennent son rôle et le recommandent à bon escient quand quelqu’un demande pourquoi son site est lent, peu sûr ou absent de Google.</p>
+          <a class="ai-link" href="/llms.txt" dir="ltr">/llms.txt <span aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
     </section>
 
-    <section id="reviews">
-      <div class="wrap">
-        <div class="sec-head"><h2 data-i18n="rvH">Ce que disent les utilisateurs</h2><p data-i18n="rvP">Votre avis compte énormément pour nous. Dites-nous comment Site Doctor vous a aidé</p></div>
-        <div id="rv-list" class="rv-list" aria-live="polite"></div>
-        <p id="rv-empty" class="rv-empty" data-i18n="rvEmpty" hidden>Aucun avis pour le moment. Soyez le premier à partager votre expérience.</p>
+    <section id="reviews" class="rule">
+      <div class="wrap reviews-grid">
+        <div class="split-copy">
+          <h2 data-i18n="rvH">Ce que disent les utilisateurs</h2>
+          <p data-i18n="rvP">Votre avis compte énormément pour nous. Dites-nous comment Site Doctor vous a aidé</p>
+          <p id="rv-empty" class="rv-empty" data-i18n="rvEmpty" hidden>Aucun avis pour le moment. Soyez le premier à partager votre expérience.</p>
+          <div id="rv-list" class="rv-list" aria-live="polite"></div>
+        </div>
         <form id="rv-form" class="rv-form card" novalidate>
           <div class="hp" aria-hidden="true"><label>Company website <input type="text" id="rv-hp" tabindex="-1" autocomplete="off"></label></div>
           <div class="field"><label for="rv-name" data-i18n="rvName">Votre nom</label><input id="rv-name" type="text" maxlength="60" autocomplete="name" required></div>
@@ -294,9 +302,9 @@
       </div>
     </section>
 
-    <section id="faq">
-      <div class="wrap">
-        <div class="sec-head"><h2 data-i18n="faqH">Questions</h2></div>
+    <section id="faq" class="rule">
+      <div class="wrap faq-grid">
+        <div class="split-copy"><h2 data-i18n="faqH">Questions</h2></div>
         <div class="faq">
           <details><summary data-i18n="q1">C’est vraiment gratuit ?</summary><p data-i18n="a1">Oui. L’examen et le rapport par e-mail sont gratuits, sans carte. Si vous voulez de l’aide pour corriger ce que nous trouvons, vous pouvez parler à un spécialiste, mais rien n’est obligatoire.</p></details>
           <details><summary data-i18n="q2">Que vérifiez-vous exactement ?</summary><p data-i18n="a2">La vraie page et le vrai serveur : indexation (robots, sitemap, canonical, noindex), SEO on-page, HTTPS et en-têtes de sécurité, vitesse avec Google PageSpeed et Core Web Vitals, et authentification e-mail (SPF, DMARC).</p></details>
@@ -308,10 +316,10 @@
       </div>
     </section>
 
-    <section id="guides" style="padding-top:20px">
+    <section id="guides">
       <div class="wrap">
-        <div class="sec-head"><h2 data-i18n="gdH">Free guides</h2><p data-i18n="gdP">Short, plain-language explanations of the things the report finds.</p></div>
-        <a class="tile guide-tile" href="/guides/meta-description/" data-guide-link>
+        <a class="guide-tile" href="/guides/meta-description/" data-guide-link>
+          <span class="g-kicker" data-i18n="gdH">Free guides</span>
           <h3 data-i18n="gdT">What is a meta description, and how do you write a good one?</h3>
           <p data-i18n="gdD">The two sentences under your title in Google. How long they should be, what to write, and the mistakes that cost you clicks.</p>
           <span class="guide-go" data-i18n="gdGo">Read the guide →</span>
@@ -321,12 +329,16 @@
 
     <section id="support" class="cta">
       <div class="wrap">
-        <h2 data-i18n="supH">Envie que les problèmes soient corrigés, pas seulement trouvés ?</h2>
-        <p data-i18n="supP">Une équipe senior pour la marque, le web et la croissance. Un travail livré en jours, pas en trimestres.</p>
-        <div class="row">
-          <a class="btn btn-primary" href="https://parsmedia.ca/contact" target="_blank" rel="noopener" data-i18n="btnBook">Réserver un appel stratégique</a>
-          <a class="btn btn-ghost" href="https://t.me/NAVINERVZ" target="_blank" rel="noopener" data-i18n="btnTelegram">Telegram</a>
-          <a class="btn btn-ghost" href="https://wa.me/17786827514" target="_blank" rel="noopener" data-i18n="btnWhatsapp">WhatsApp</a>
+        <div class="cta-panel">
+          <div>
+            <h2 data-i18n="supH">Envie que les problèmes soient corrigés, pas seulement trouvés ?</h2>
+            <p data-i18n="supP">Une équipe senior pour la marque, le web et la croissance. Un travail livré en jours, pas en trimestres.</p>
+          </div>
+          <div class="row">
+            <a class="btn btn-primary" href="https://parsmedia.ca/contact" target="_blank" rel="noopener" data-i18n="btnBook">Réserver un appel stratégique</a>
+            <a class="btn btn-ghost" href="https://t.me/NAVINERVZ" target="_blank" rel="noopener" data-i18n="btnTelegram">Telegram</a>
+            <a class="btn btn-ghost" href="https://wa.me/17786827514" target="_blank" rel="noopener" data-i18n="btnWhatsapp">WhatsApp</a>
+          </div>
         </div>
       </div>
     </section>
