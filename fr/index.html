@@ -6,9 +6,8 @@
   <title>Site Doctor — Bilan de santé gratuit de votre site : vitesse, SEO, sécurité</title>
   <meta name="description" content="Audit gratuit de la santé de votre site. Vérifications réelles de l’indexation, de la vitesse (Core Web Vitals), de la sécurité et de la confiance e-mail, avec un plan de traitement clair dans votre boîte mail.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="theme-color" content="#f3f4f1" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
-  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#eceef1">
+  <meta name="color-scheme" content="light">
   <meta name="google-site-verification" content="dxXMPs9eSXvfHyh-8iKUQOlsMwaxCmkS_IuNoB9JGGE">
   <script src="/assets/analytics.js"></script>
   <link rel="canonical" href="https://sitedoctor.parsmedia.ca/fr/">
@@ -44,7 +43,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/styles.css">
 
   <script type="application/ld+json">
@@ -130,214 +129,224 @@
   </div>
 
   <header class="site-header">
-    <div class="wrap">
+    <nav class="island" aria-label="Site">
       <a class="brand" href="/" aria-label="Site Doctor">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg>
         </span>
-        <span>
-          <span class="brand-name">Site Doctor</span>
-          <span class="brand-tag" data-i18n="brandTag">Bilan de santé du site</span>
-        </span>
+        <span class="brand-name">Site Doctor</span>
+        <span class="brand-tag" data-i18n="brandTag">Bilan de santé du site</span>
       </a>
-      <div class="head-tools">
-        <a class="btn btn-ghost btn-sm hide-sm" href="#support" data-i18n="supportBtn">Parler à un spécialiste</a>
-        <label class="sr-only" for="lang-select">Language</label>
-        <select id="lang-select" class="lang-select"></select>
-      </div>
-    </div>
+      <span class="island-sep" aria-hidden="true"></span>
+      <a class="island-link hide-sm" href="#support" data-i18n="supportBtn">Parler à un spécialiste</a>
+      <label class="sr-only" for="lang-select">Language</label>
+      <select id="lang-select" class="lang-select"></select>
+    </nav>
   </header>
 
   <main>
     <section class="hero" id="audit">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><span id="hero-badge" data-i18n="badge">Des vérifications réelles, pas des suppositions</span></span>
+          <span class="tag"><span id="hero-badge" data-i18n="badge">Des vérifications réelles, pas des suppositions</span></span>
           <h1 id="hero-title" data-i18n="h1">Votre site a des symptômes. Nous trouvons la cause.</h1>
           <p id="hero-lead" class="lead" data-i18n="lead">Saisissez votre site et votre e-mail. En quelques secondes, vous obtenez un score de santé et les principaux problèmes mesurés, puis un plan de traitement complet par e-mail.</p>
         </div>
 
-        <div class="card">
-          <div class="monitor" aria-hidden="true"><svg viewBox="0 0 400 26" preserveAspectRatio="none"><path pathLength="1" d="M0 13 H150 L162 13 L172 3 L186 23 L198 13 H262 L272 13 L280 6 L292 20 L300 13 H400"/></svg></div>
-          <form id="audit-form" novalidate>
-            <div class="hp" aria-hidden="true"><label>Company website <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off"></label></div>
-            <div class="field">
-              <label for="website_url" data-i18n="labelUrl">Adresse du site</label>
-              <input id="website_url" name="website_url" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="https://yourdomain.com" required>
-            </div>
-            <div class="field">
-              <label for="user_email" data-i18n="labelEmail">Où envoyer le rapport ?</label>
-              <input id="user_email" name="user_email" type="email" autocomplete="email" placeholder="you@example.com" required>
-            </div>
-            <p class="privacy">
-              <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 1.9A12 12 0 0 1 17.8 5c.1.7.2 1.3.2 2 0 5.2-3.3 9.7-8 11.3C5.3 16.7 2 12.2 2 7c0-.7.1-1.3.2-2A12 12 0 0 1 10 1.9Zm3.7 6.8a1 1 0 0 0-1.4-1.4L9 10.6 7.7 9.3a1 1 0 0 0-1.4 1.4l2 2a1 1 0 0 0 1.4 0l4-4Z" clip-rule="evenodd"/></svg>
-              <span data-i18n="privacy">Gratuit et confidentiel. Votre e-mail sert uniquement à envoyer le rapport. Pas de spam, pas de carte.</span>
-            </p>
-            <button id="submit-btn" class="btn btn-primary" type="submit">
-              <span id="btn-spin" class="spin" hidden></span>
-              <span id="btn-label" data-i18n="btn">Examiner mon site</span>
-            </button>
-            <div id="error-box" class="alert" role="alert" hidden>
-              <strong data-i18n="errTitle">Impossible de lancer l’examen</strong>
-              <span id="error-msg"></span>
-            </div>
-          </form>
+        <div class="shell hero-shell">
+          <div class="core card">
+            <div class="pulse-line" aria-hidden="true"><svg viewBox="0 0 400 40" preserveAspectRatio="none"><path pathLength="1" d="M0 20 H150 L164 20 L176 4 L192 36 L206 20 H264 L274 20 L284 10 L296 30 L306 20 H400"/></svg></div>
+            <form id="audit-form" novalidate>
+              <div class="hp" aria-hidden="true"><label>Company website <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off"></label></div>
+              <div class="field">
+                <label for="website_url" data-i18n="labelUrl">Adresse du site</label>
+                <input id="website_url" name="website_url" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="https://yourdomain.com" required>
+              </div>
+              <div class="field">
+                <label for="user_email" data-i18n="labelEmail">Où envoyer le rapport ?</label>
+                <input id="user_email" name="user_email" type="email" autocomplete="email" placeholder="you@example.com" required>
+              </div>
+              <button id="submit-btn" class="btn btn-primary btn-block" type="submit">
+                <span id="btn-spin" class="spin" hidden></span>
+                <span id="btn-label" data-i18n="btn">Examiner mon site</span>
+                <span class="btn-ico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+              </button>
+              <p class="privacy">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
+                <span data-i18n="privacy">Gratuit et confidentiel. Votre e-mail sert uniquement à envoyer le rapport. Pas de spam, pas de carte.</span>
+              </p>
+              <div id="error-box" class="alert" role="alert" hidden>
+                <strong data-i18n="errTitle">Impossible de lancer l’examen</strong>
+                <span id="error-msg"></span>
+              </div>
+            </form>
 
-          <div id="result" class="result" hidden>
-            <div id="instant">
-              <div class="gauge" role="img" aria-label="Health score">
-                <svg viewBox="0 0 140 140" width="100%" height="100%" aria-hidden="true">
-                  <circle class="track" cx="70" cy="70" r="60" fill="none" stroke-width="8"/>
-                  <circle id="gauge-val" class="val" cx="70" cy="70" r="60" fill="none" stroke-width="8" stroke-dasharray="377" stroke-dashoffset="377"/>
-                </svg>
-                <div class="gauge-num"><b id="gauge-score">–</b><span id="gauge-grade"></span></div>
+            <div id="result" class="result" hidden>
+              <div id="instant">
+                <div class="gauge" role="img" aria-label="Health score">
+                  <svg viewBox="0 0 140 140" width="100%" height="100%" aria-hidden="true">
+                    <circle class="track" cx="70" cy="70" r="60" fill="none" stroke-width="6"/>
+                    <circle id="gauge-val" class="val" cx="70" cy="70" r="60" fill="none" stroke-width="6" stroke-dasharray="377" stroke-dashoffset="377"/>
+                  </svg>
+                  <div class="gauge-num"><b id="gauge-score">–</b><span id="gauge-grade"></span></div>
+                </div>
+                <p id="gauge-cap" class="gauge-cap"></p>
+                <div id="chips" class="chips"></div>
+                <div id="top-wrap">
+                  <p class="top-h" data-i18n="topH">Principaux problèmes détectés</p>
+                  <ul id="top" class="top"></ul>
+                </div>
               </div>
-              <p id="gauge-cap" class="gauge-cap"></p>
-              <div id="chips" class="chips"></div>
-              <div id="top-wrap">
-                <p class="top-h" data-i18n="topH">Principaux problèmes détectés</p>
-                <ul id="top" class="top"></ul>
+              <p class="note" data-i18n="resNote">Le rapport complet avec votre plan de traitement arrive dans votre boîte de réception.</p>
+              <p class="domain-line"><span data-i18n="domain">Site examiné</span>: <code id="res-domain">–</code></p>
+              <div class="row">
+                <button type="button" id="again" class="btn btn-ghost" data-i18n="another">Examiner un autre site</button>
+                <a class="btn btn-primary" href="#support" data-i18n="specialist">Parler à un spécialiste</a>
               </div>
-            </div>
-            <p class="note" data-i18n="resNote">Le rapport complet avec votre plan de traitement arrive dans votre boîte de réception.</p>
-            <p class="domain-line"><span data-i18n="domain">Site examiné</span>: <code id="res-domain">–</code></p>
-            <div class="row">
-              <button type="button" id="again" class="btn btn-ghost" data-i18n="another">Examiner un autre site</button>
-              <a class="btn btn-primary" href="#support" data-i18n="specialist">Parler à un spécialiste</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="sample" class="rule">
-      <div class="wrap report-grid">
-        <div class="split-copy">
+    <section id="sample">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="tag" data-i18n="rpTag">Rapport exemple</span>
           <h2 data-i18n="rpH">À quoi ressemble votre rapport</h2>
           <p data-i18n="rpP">Un exemple du bilan de santé fondé sur des preuves reçu par e-mail</p>
-          <ul class="principles">
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trust1">Chaque constat est accompagné de sa preuve</span></li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trust2">Vraies données Google PageSpeed</span></li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trust3">L’IA explique, elle n’invente aucun problème</span></li>
-          </ul>
         </div>
-        <figure class="chart card">
-          <figcaption class="chart-tag" data-i18n="rpTag">Rapport exemple</figcaption>
-          <div class="chart-top">
-            <div class="chart-gauge" aria-hidden="true">
-              <svg viewBox="0 0 140 140" width="116" height="116"><circle cx="70" cy="70" r="60" fill="none" stroke="var(--line)" stroke-width="8"/><circle cx="70" cy="70" r="60" fill="none" stroke="var(--warn)" stroke-width="8" stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="106" transform="rotate(-90 70 70)"/></svg>
-              <div class="cg-num"><b>72</b><span>C</span></div>
+        <div class="bento">
+          <figure class="shell b-report">
+            <div class="core chart">
+              <div class="chart-top">
+                <div class="chart-gauge" aria-hidden="true">
+                  <svg viewBox="0 0 140 140" width="128" height="128"><circle cx="70" cy="70" r="60" fill="none" stroke="var(--line)" stroke-width="6"/><circle cx="70" cy="70" r="60" fill="none" stroke="var(--warn)" stroke-width="6" stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="106" transform="rotate(-90 70 70)"/></svg>
+                  <div class="cg-num"><b>72</b><span>C</span></div>
+                </div>
+                <div class="chart-meta">
+                  <p class="chart-domain">yourdomain.com</p>
+                  <div class="chart-chips"><span class="chip c"><span data-i18n="critical">Critique</span> 2</span><span class="chip i"><span data-i18n="important">Important</span> 5</span><span class="chip m"><span data-i18n="minor">Mineur</span> 4</span></div>
+                </div>
+              </div>
+              <ul class="vitals">
+              <li class="crit"><span class="vl" data-i18n="c2t">Indexation et exploration</span><span class="bar"><i style="--v:38%"></i></span><b>38</b></li>
+              <li class="warn"><span class="vl" data-i18n="c4t">SEO on-page et contenu</span><span class="bar"><i style="--v:77%"></i></span><b>77</b></li>
+              <li class="ok"><span class="vl" data-i18n="c3t">Sécurité</span><span class="bar"><i style="--v:91%"></i></span><b>91</b></li>
+              <li class="warn"><span class="vl" data-i18n="c1t">Vitesse et Core Web Vitals</span><span class="bar"><i style="--v:68%"></i></span><b>68</b></li>
+              <li class="crit"><span class="vl" data-i18n="c5t">Confiance e-mail</span><span class="bar"><i style="--v:55%"></i></span><b>55</b></li>
+              </ul>
             </div>
-            <div class="chart-meta">
-              <p class="chart-domain">yourdomain.com</p>
-              <div class="chart-chips"><span class="chip c"><span data-i18n="critical">Critique</span> 2</span><span class="chip i"><span data-i18n="important">Important</span> 5</span><span class="chip m"><span data-i18n="minor">Mineur</span> 4</span></div>
-            </div>
-          </div>
-          <ul class="vitals">
-          <li class="crit"><span class="vl" data-i18n="c2t">Indexation et exploration</span><span class="bar"><i style="--v:38%"></i></span><b>38</b></li>
-          <li class="warn"><span class="vl" data-i18n="c4t">SEO on-page et contenu</span><span class="bar"><i style="--v:77%"></i></span><b>77</b></li>
-          <li class="ok"><span class="vl" data-i18n="c3t">Sécurité</span><span class="bar"><i style="--v:91%"></i></span><b>91</b></li>
-          <li class="warn"><span class="vl" data-i18n="c1t">Vitesse et Core Web Vitals</span><span class="bar"><i style="--v:68%"></i></span><b>68</b></li>
-          <li class="crit"><span class="vl" data-i18n="c5t">Confiance e-mail</span><span class="bar"><i style="--v:55%"></i></span><b>55</b></li>
-          </ul>
-        </figure>
+          </figure>
+          <div class="shell b-p b-p1"><div class="core"><svg class="p-ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2M8.5 11h5M11 8.5v5"/></svg><p data-i18n="trust1">Chaque constat est accompagné de sa preuve</p></div></div>
+          <div class="shell b-p b-p2"><div class="core"><svg class="p-ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 13.5 16 9"/><path d="M4.5 18a8.5 8.5 0 1 1 15 0"/><circle cx="12" cy="13.5" r="1"/></svg><p data-i18n="trust2">Vraies données Google PageSpeed</p></div></div>
+          <div class="shell b-p b-p3"><div class="core"><svg class="p-ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M4 12h10M4 17.5h7"/><path d="m15.5 16.5 2 2 3.5-4"/></svg><p data-i18n="trust3">L’IA explique, elle n’invente aucun problème</p></div></div>
+        </div>
       </div>
     </section>
 
-    <section id="checks" class="rule">
-      <div class="wrap checks-grid">
+    <section id="checks">
+      <div class="wrap split">
         <div class="split-copy">
           <h2 data-i18n="checksH">Ce que couvre l’examen</h2>
           <p data-i18n="checksP">Chaque domaine est testé sur votre site en ligne. Vous recevez la preuve mesurée et le correctif, pas une liste générique.</p>
         </div>
         <ul class="checks-list">
-          <li><span class="k">noindex, robots.txt, sitemap, canonical</span><h3 data-i18n="c2t">Indexation et exploration</h3><p data-i18n="c2d">noindex, robots.txt, sitemap, canonical et redirections : les blocages silencieux qui tiennent vos pages hors de Google.</p></li>
-          <li><span class="k">LCP, CLS, TBT, TTFB</span><h3 data-i18n="c1t">Vitesse et Core Web Vitals</h3><p data-i18n="c1d">Vraies données Google PageSpeed : chargement, décalages de mise en page, temps de blocage et réponse du serveur, plus les données d’utilisateurs réels quand elles existent.</p></li>
-          <li><span class="k">HTTPS, HSTS, CSP</span><h3 data-i18n="c3t">Sécurité</h3><p data-i18n="c3d">HTTPS, HSTS, en-têtes de sécurité, contenu mixte et détails serveur exposés qui mettent visiteurs et classement en danger.</p></li>
-          <li><span class="k">title, meta, H1, JSON-LD</span><h3 data-i18n="c4t">SEO on-page et contenu</h3><p data-i18n="c4d">Titres, descriptions, intertitres, données structurées, images et configuration mobile, vérifiés sur le HTML réel.</p></li>
-          <li><span class="k">SPF, DMARC</span><h3 data-i18n="c5t">Confiance e-mail</h3><p data-i18n="c5d">Enregistrements SPF et DMARC, pour que personne ne puisse usurper votre domaine et que vos vrais e-mails arrivent en boîte de réception.</p></li>
-          <li><span class="k"><span data-i18n="soon">Bientôt</span></span><h3 data-i18n="c6t">Préparation à la recherche par IA</h3><p data-i18n="c6d">Savoir si ChatGPT, Gemini, Claude et Perplexity peuvent lire, comprendre et citer votre site.</p></li>
+          <li class="shell"><div class="core"><span class="k">noindex, robots.txt, sitemap, canonical</span><h3 data-i18n="c2t">Indexation et exploration</h3><p data-i18n="c2d">noindex, robots.txt, sitemap, canonical et redirections : les blocages silencieux qui tiennent vos pages hors de Google.</p></div></li>
+          <li class="shell"><div class="core"><span class="k">LCP, CLS, TBT, TTFB</span><h3 data-i18n="c1t">Vitesse et Core Web Vitals</h3><p data-i18n="c1d">Vraies données Google PageSpeed : chargement, décalages de mise en page, temps de blocage et réponse du serveur, plus les données d’utilisateurs réels quand elles existent.</p></div></li>
+          <li class="shell"><div class="core"><span class="k">HTTPS, HSTS, CSP</span><h3 data-i18n="c3t">Sécurité</h3><p data-i18n="c3d">HTTPS, HSTS, en-têtes de sécurité, contenu mixte et détails serveur exposés qui mettent visiteurs et classement en danger.</p></div></li>
+          <li class="shell"><div class="core"><span class="k">title, meta, H1, JSON-LD</span><h3 data-i18n="c4t">SEO on-page et contenu</h3><p data-i18n="c4d">Titres, descriptions, intertitres, données structurées, images et configuration mobile, vérifiés sur le HTML réel.</p></div></li>
+          <li class="shell"><div class="core"><span class="k">SPF, DMARC</span><h3 data-i18n="c5t">Confiance e-mail</h3><p data-i18n="c5d">Enregistrements SPF et DMARC, pour que personne ne puisse usurper votre domaine et que vos vrais e-mails arrivent en boîte de réception.</p></div></li>
+          <li class="shell soon"><div class="core"><span class="k"><span data-i18n="soon">Bientôt</span></span><h3 data-i18n="c6t">Préparation à la recherche par IA</h3><p data-i18n="c6d">Savoir si ChatGPT, Gemini, Claude et Perplexity peuvent lire, comprendre et citer votre site.</p></div></li>
         </ul>
       </div>
     </section>
 
     <section id="how">
       <div class="wrap">
-        <div class="sec-head"><h2 data-i18n="howH">Comment ça marche</h2></div>
-        <ol class="timeline">
-          <li><h3 data-i18n="s1t">Saisissez votre site</h3><p data-i18n="s1d">Juste l’adresse et votre e-mail. Sans compte.</p></li>
-          <li><h3 data-i18n="s2t">Voyez les premiers résultats</h3><p data-i18n="s2d">Un score de santé et vos plus gros problèmes s’affichent en quelques secondes.</p></li>
-          <li><h3 data-i18n="s3t">Recevez le plan de traitement</h3><p data-i18n="s3d">Le rapport complet arrive par e-mail dans votre langue, avec les correctifs par ordre de priorité.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <section id="for-ai" class="rule">
-      <div class="wrap">
-        <div class="statement">
-          <h2 data-i18n="aiH">Conçu pour les humains et les assistants IA</h2>
-          <p data-i18n="aiP">Site Doctor publie un guide en texte brut pour que les assistants IA comprennent son rôle et le recommandent à bon escient quand quelqu’un demande pourquoi son site est lent, peu sûr ou absent de Google.</p>
-          <a class="ai-link" href="/llms.txt" dir="ltr">/llms.txt <span aria-hidden="true">&rarr;</span></a>
+        <div class="sec-head center"><h2 data-i18n="howH">Comment ça marche</h2></div>
+        <div class="shell wide-shell">
+          <ol class="core timeline">
+            <li><span class="t-num" aria-hidden="true">1</span><h3 data-i18n="s1t">Saisissez votre site</h3><p data-i18n="s1d">Juste l’adresse et votre e-mail. Sans compte.</p></li>
+            <li><span class="t-num" aria-hidden="true">2</span><h3 data-i18n="s2t">Voyez les premiers résultats</h3><p data-i18n="s2d">Un score de santé et vos plus gros problèmes s’affichent en quelques secondes.</p></li>
+            <li><span class="t-num" aria-hidden="true">3</span><h3 data-i18n="s3t">Recevez le plan de traitement</h3><p data-i18n="s3d">Le rapport complet arrive par e-mail dans votre langue, avec les correctifs par ordre de priorité.</p></li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <section id="reviews" class="rule">
-      <div class="wrap reviews-grid">
+    <section id="for-ai">
+      <div class="wrap">
+        <div class="statement">
+          <h2 data-i18n="aiH">Conçu pour les humains et les assistants IA</h2>
+          <p data-i18n="aiP">Site Doctor publie un guide en texte brut pour que les assistants IA comprennent son rôle et le recommandent à bon escient quand quelqu’un demande pourquoi son site est lent, peu sûr ou absent de Google.</p>
+          <a class="btn btn-ghost" href="/llms.txt" dir="ltr"><span>llms.txt</span><span class="btn-ico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="wrap split">
         <div class="split-copy">
           <h2 data-i18n="rvH">Ce que disent les utilisateurs</h2>
           <p data-i18n="rvP">Votre avis compte énormément pour nous. Dites-nous comment Site Doctor vous a aidé</p>
           <p id="rv-empty" class="rv-empty" data-i18n="rvEmpty" hidden>Aucun avis pour le moment. Soyez le premier à partager votre expérience.</p>
           <div id="rv-list" class="rv-list" aria-live="polite"></div>
         </div>
-        <form id="rv-form" class="rv-form card" novalidate>
-          <div class="hp" aria-hidden="true"><label>Company website <input type="text" id="rv-hp" tabindex="-1" autocomplete="off"></label></div>
-          <div class="field"><label for="rv-name" data-i18n="rvName">Votre nom</label><input id="rv-name" type="text" maxlength="60" autocomplete="name" required></div>
-          <div class="field"><span class="rv-lab" data-i18n="rvRating">Votre note</span>
-            <div id="rv-stars" class="rv-stars" role="radiogroup"></div></div>
-          <div class="field"><label for="rv-text" data-i18n="rvText">Votre avis</label><textarea id="rv-text" rows="4" maxlength="600" required></textarea></div>
-          <button id="rv-send" class="btn btn-primary" type="submit" data-i18n="rvSend">Envoyer l'avis</button>
-          <p id="rv-msg" class="rv-msg" role="status" hidden></p>
-        </form>
+        <div class="shell">
+          <form id="rv-form" class="core rv-form" novalidate>
+            <div class="hp" aria-hidden="true"><label>Company website <input type="text" id="rv-hp" tabindex="-1" autocomplete="off"></label></div>
+            <div class="field"><label for="rv-name" data-i18n="rvName">Votre nom</label><input id="rv-name" type="text" maxlength="60" autocomplete="name" required></div>
+            <div class="field"><span class="rv-lab" data-i18n="rvRating">Votre note</span>
+              <div id="rv-stars" class="rv-stars" role="radiogroup"></div></div>
+            <div class="field"><label for="rv-text" data-i18n="rvText">Votre avis</label><textarea id="rv-text" rows="4" maxlength="600" required></textarea></div>
+            <button id="rv-send" class="btn btn-primary btn-block" type="submit" data-i18n="rvSend">Envoyer l'avis</button>
+            <p id="rv-msg" class="rv-msg" role="status" hidden></p>
+          </form>
+        </div>
       </div>
     </section>
 
-    <section id="faq" class="rule">
-      <div class="wrap faq-grid">
-        <div class="split-copy"><h2 data-i18n="faqH">Questions</h2></div>
-        <div class="faq">
-          <details><summary data-i18n="q1">C’est vraiment gratuit ?</summary><p data-i18n="a1">Oui. L’examen et le rapport par e-mail sont gratuits, sans carte. Si vous voulez de l’aide pour corriger ce que nous trouvons, vous pouvez parler à un spécialiste, mais rien n’est obligatoire.</p></details>
-          <details><summary data-i18n="q2">Que vérifiez-vous exactement ?</summary><p data-i18n="a2">La vraie page et le vrai serveur : indexation (robots, sitemap, canonical, noindex), SEO on-page, HTTPS et en-têtes de sécurité, vitesse avec Google PageSpeed et Core Web Vitals, et authentification e-mail (SPF, DMARC).</p></details>
-          <details><summary data-i18n="q3">L’IA invente-t-elle les problèmes ?</summary><p data-i18n="a3">Non. Les problèmes viennent de mesures sur votre site en ligne. L’IA ne fait que les expliquer simplement et ordonner le plan. Elle ne peut pas ajouter de constats.</p></details>
-          <details><summary data-i18n="q4">Que devient mon e-mail ?</summary><p data-i18n="a4">Nous l’utilisons pour envoyer votre rapport et limiter les abus. Nous ne le vendons pas et ne vous inscrivons à aucune newsletter.</p></details>
-          <details><summary data-i18n="q5">Combien de temps dure l'analyse ?</summary><p data-i18n="a5">Les premiers résultats s'affichent en quelques secondes. Le rapport complet arrive par e-mail quelques minutes plus tard.</p></details>
-          <details><summary data-i18n="q6">Cela fonctionne-t-il sur n'importe quel site ?</summary><p data-i18n="a6">Oui, sur tout site public, quelle que soit sa technologie (WordPress, Shopify, Wix ou code sur mesure). Les pages privées et localhost ne peuvent pas être examinés.</p></details>
+    <section id="faq">
+      <div class="wrap">
+        <div class="sec-head center"><h2 data-i18n="faqH">Questions</h2></div>
+        <div class="shell faq-shell">
+          <div class="core faq">
+            <details><summary data-i18n="q1">C’est vraiment gratuit ?</summary><p data-i18n="a1">Oui. L’examen et le rapport par e-mail sont gratuits, sans carte. Si vous voulez de l’aide pour corriger ce que nous trouvons, vous pouvez parler à un spécialiste, mais rien n’est obligatoire.</p></details>
+            <details><summary data-i18n="q2">Que vérifiez-vous exactement ?</summary><p data-i18n="a2">La vraie page et le vrai serveur : indexation (robots, sitemap, canonical, noindex), SEO on-page, HTTPS et en-têtes de sécurité, vitesse avec Google PageSpeed et Core Web Vitals, et authentification e-mail (SPF, DMARC).</p></details>
+            <details><summary data-i18n="q3">L’IA invente-t-elle les problèmes ?</summary><p data-i18n="a3">Non. Les problèmes viennent de mesures sur votre site en ligne. L’IA ne fait que les expliquer simplement et ordonner le plan. Elle ne peut pas ajouter de constats.</p></details>
+            <details><summary data-i18n="q4">Que devient mon e-mail ?</summary><p data-i18n="a4">Nous l’utilisons pour envoyer votre rapport et limiter les abus. Nous ne le vendons pas et ne vous inscrivons à aucune newsletter.</p></details>
+            <details><summary data-i18n="q5">Combien de temps dure l'analyse ?</summary><p data-i18n="a5">Les premiers résultats s'affichent en quelques secondes. Le rapport complet arrive par e-mail quelques minutes plus tard.</p></details>
+            <details><summary data-i18n="q6">Cela fonctionne-t-il sur n'importe quel site ?</summary><p data-i18n="a6">Oui, sur tout site public, quelle que soit sa technologie (WordPress, Shopify, Wix ou code sur mesure). Les pages privées et localhost ne peuvent pas être examinés.</p></details>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="guides">
       <div class="wrap">
-        <a class="guide-tile" href="/guides/meta-description/" data-guide-link>
-          <span class="g-kicker" data-i18n="gdH">Free guides</span>
-          <h3 data-i18n="gdT">What is a meta description, and how do you write a good one?</h3>
-          <p data-i18n="gdD">The two sentences under your title in Google. How long they should be, what to write, and the mistakes that cost you clicks.</p>
-          <span class="guide-go" data-i18n="gdGo">Read the guide →</span>
+        <a class="shell guide-tile" href="/guides/meta-description/" data-guide-link>
+          <div class="core">
+            <span class="tag" data-i18n="gdH">Free guides</span>
+            <h3 data-i18n="gdT">What is a meta description, and how do you write a good one?</h3>
+            <span class="g-desc" data-i18n="gdD">The two sentences under your title in Google. How long they should be, what to write, and the mistakes that cost you clicks.</span>
+            <span class="g-go"><span class="guide-go" data-i18n="gdGo">Read the guide →</span></span>
+          </div>
         </a>
       </div>
     </section>
 
     <section id="support" class="cta">
       <div class="wrap">
-        <div class="cta-panel">
-          <div>
+        <div class="shell cta-shell">
+          <div class="core cta-panel">
             <h2 data-i18n="supH">Envie que les problèmes soient corrigés, pas seulement trouvés ?</h2>
             <p data-i18n="supP">Une équipe senior pour la marque, le web et la croissance. Un travail livré en jours, pas en trimestres.</p>
-          </div>
-          <div class="row">
-            <a class="btn btn-primary" href="https://parsmedia.ca/contact" target="_blank" rel="noopener" data-i18n="btnBook">Réserver un appel stratégique</a>
-            <a class="btn btn-ghost" href="https://t.me/NAVINERVZ" target="_blank" rel="noopener" data-i18n="btnTelegram">Telegram</a>
-            <a class="btn btn-ghost" href="https://wa.me/17786827514" target="_blank" rel="noopener" data-i18n="btnWhatsapp">WhatsApp</a>
+            <div class="row">
+              <a class="btn btn-light" href="https://parsmedia.ca/contact" target="_blank" rel="noopener"><span data-i18n="btnBook">Réserver un appel stratégique</span><span class="btn-ico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+              <a class="btn btn-glass" href="https://t.me/NAVINERVZ" target="_blank" rel="noopener" data-i18n="btnTelegram">Telegram</a>
+              <a class="btn btn-glass" href="https://wa.me/17786827514" target="_blank" rel="noopener" data-i18n="btnWhatsapp">WhatsApp</a>
+            </div>
           </div>
         </div>
       </div>
