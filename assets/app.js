@@ -143,13 +143,13 @@
       if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { header.classList.toggle('scrolled', !en[0].isIntersecting); }).observe(sentinel);
     }
     if (reduced || !('IntersectionObserver' in window)) return;
-    var groups = document.querySelectorAll('.sec-head, .split-copy, .checks-list, .timeline, .statement, .faq, .rv-form, .cta-panel, .chart, .guide-tile');
+    var groups = document.querySelectorAll('.sec-head, .split-copy, .tabs, .steps, .statement, .faq, .rv-form, .cta-panel, .guide-tile, .principles');
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     document.documentElement.classList.add('js');
     groups.forEach(function (g) {
-      var kids = g.matches('.checks-list, .timeline, .faq') ? g.children : [g];
+      var kids = g.matches('.steps, .principles') ? g.children : [g];
       for (var i = 0; i < kids.length; i++) { kids[i].classList.add('reveal'); kids[i].style.setProperty('--i', Math.min(i, 5)); io.observe(kids[i]); }
     });
   }

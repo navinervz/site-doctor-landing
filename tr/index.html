@@ -6,9 +6,8 @@
   <title>Site Doctor — Ücretsiz web sitesi sağlık kontrolü: hız, SEO, güvenlik</title>
   <meta name="description" content="Ücretsiz web sitesi sağlık denetimi. Dizinleme, hız (Core Web Vitals), güvenlik ve e-posta güveni için gerçek kontroller ve gelen kutunuzda sade bir tedavi planı.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="theme-color" content="#f3f4f1" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
-  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="color-scheme" content="dark">
   <meta name="google-site-verification" content="dxXMPs9eSXvfHyh-8iKUQOlsMwaxCmkS_IuNoB9JGGE">
   <script src="/assets/analytics.js"></script>
   <link rel="canonical" href="https://sitedoctor.parsmedia.ca/tr/">
@@ -152,13 +151,10 @@
     <section class="hero" id="audit">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><span id="hero-badge" data-i18n="badge">Tahmin değil, gerçek kontroller</span></span>
+          <span class="eyebrow"><span id="hero-badge" data-i18n="badge">Tahmin değil, gerçek kontroller</span></span>
           <h1 id="hero-title" data-i18n="h1">Sitenizde belirtiler var. Nedenini biz buluruz.</h1>
           <p id="hero-lead" class="lead" data-i18n="lead">Sitenizi ve e-postanızı girin. Saniyeler içinde bir sağlık puanı ve ölçtüğümüz başlıca sorunları görün, ardından e-postayla eksiksiz bir tedavi planı alın.</p>
-        </div>
-
-        <div class="card">
-          <div class="monitor" aria-hidden="true"><svg viewBox="0 0 400 26" preserveAspectRatio="none"><path pathLength="1" d="M0 13 H150 L162 13 L172 3 L186 23 L198 13 H262 L272 13 L280 6 L292 20 L300 13 H400"/></svg></div>
+          <div class="card form-card">
           <form id="audit-form" novalidate>
             <div class="hp" aria-hidden="true"><label>Company website <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off"></label></div>
             <div class="field">
@@ -207,77 +203,87 @@
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section id="sample" class="rule">
-      <div class="wrap report-grid">
-        <div class="split-copy">
-          <h2 data-i18n="rpH">Raporunuz nasıl görünür</h2>
-          <p data-i18n="rpP">E-postayla gelen kanıta dayalı sağlık çizelgesinden bir örnek</p>
-          <ul class="principles">
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trust1">Her bulgu kanıtıyla gösterilir</span></li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trust2">Gerçek Google PageSpeed verisi</span></li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trust3">Yapay zekâ açıklar, sorun uydurmaz</span></li>
-          </ul>
         </div>
-        <figure class="chart card">
-          <figcaption class="chart-tag" data-i18n="rpTag">Örnek rapor</figcaption>
-          <div class="chart-top">
-            <div class="chart-gauge" aria-hidden="true">
-              <svg viewBox="0 0 140 140" width="116" height="116"><circle cx="70" cy="70" r="60" fill="none" stroke="var(--line)" stroke-width="8"/><circle cx="70" cy="70" r="60" fill="none" stroke="var(--warn)" stroke-width="8" stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="106" transform="rotate(-90 70 70)"/></svg>
-              <div class="cg-num"><b>72</b><span>C</span></div>
-            </div>
-            <div class="chart-meta">
-              <p class="chart-domain">yourdomain.com</p>
-              <div class="chart-chips"><span class="chip c"><span data-i18n="critical">Kritik</span> 2</span><span class="chip i"><span data-i18n="important">Önemli</span> 5</span><span class="chip m"><span data-i18n="minor">Küçük</span> 4</span></div>
-            </div>
+
+        <figure class="scan" id="sample" aria-label="Example report">
+          <div class="scan-head">
+            <span class="scan-url" dir="ltr">yourdomain.com</span>
+            <span class="scan-tools"><span class="scan-tag" data-i18n="rpTag">Örnek rapor</span><button type="button" class="replay" aria-label="Replay"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></span>
           </div>
-          <ul class="vitals">
-          <li class="crit"><span class="vl" data-i18n="c2t">Dizinleme ve tarama</span><span class="bar"><i style="--v:38%"></i></span><b>38</b></li>
-          <li class="warn"><span class="vl" data-i18n="c4t">Sayfa içi SEO ve içerik</span><span class="bar"><i style="--v:77%"></i></span><b>77</b></li>
-          <li class="ok"><span class="vl" data-i18n="c3t">Güvenlik</span><span class="bar"><i style="--v:91%"></i></span><b>91</b></li>
-          <li class="warn"><span class="vl" data-i18n="c1t">Hız ve Core Web Vitals</span><span class="bar"><i style="--v:68%"></i></span><b>68</b></li>
-          <li class="crit"><span class="vl" data-i18n="c5t">E-posta güveni</span><span class="bar"><i style="--v:55%"></i></span><b>55</b></li>
+          <div class="scan-body">
+            <div class="scan-score" aria-hidden="true">
+              <svg viewBox="0 0 140 140" width="112" height="112"><circle cx="70" cy="70" r="60" fill="none" stroke="var(--line-2)" stroke-width="5"/><circle class="arc" cx="70" cy="70" r="60" fill="none" stroke="var(--warn)" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="100" transform="rotate(-90 70 70)"/></svg>
+              <div class="num"><b data-to="72">72</b><span>C</span></div>
+            </div>
+            <div class="scan-chips"><span class="chip c"><span data-i18n="critical">Kritik</span> 2</span><span class="chip i"><span data-i18n="important">Önemli</span> 5</span><span class="chip m"><span data-i18n="minor">Küçük</span> 4</span></div>
+          </div>
+          <ul class="scan-rows">
+                <li class="scan-row crit" style="--n:0"><span class="st" aria-hidden="true"><span class="sp"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="vl" data-i18n="c2t">Dizinleme ve tarama</span><span class="bar"><i style="--v:38%"></i></span><b>38</b></li>
+                <li class="scan-row warn" style="--n:1"><span class="st" aria-hidden="true"><span class="sp"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="vl" data-i18n="c4t">Sayfa içi SEO ve içerik</span><span class="bar"><i style="--v:77%"></i></span><b>77</b></li>
+                <li class="scan-row ok" style="--n:2"><span class="st" aria-hidden="true"><span class="sp"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="vl" data-i18n="c3t">Güvenlik</span><span class="bar"><i style="--v:91%"></i></span><b>91</b></li>
+                <li class="scan-row warn" style="--n:3"><span class="st" aria-hidden="true"><span class="sp"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="vl" data-i18n="c1t">Hız ve Core Web Vitals</span><span class="bar"><i style="--v:68%"></i></span><b>68</b></li>
+                <li class="scan-row crit" style="--n:4"><span class="st" aria-hidden="true"><span class="sp"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="vl" data-i18n="c5t">E-posta güveni</span><span class="bar"><i style="--v:55%"></i></span><b>55</b></li>
           </ul>
         </figure>
       </div>
     </section>
 
-    <section id="checks" class="rule">
-      <div class="wrap checks-grid">
-        <div class="split-copy">
+    <section id="principles" class="band">
+      <div class="wrap">
+        <h2 class="band-h" data-i18n="rpH">Raporunuz nasıl görünür</h2>
+        <ul class="principles">
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trust1">Her bulgu kanıtıyla gösterilir</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trust2">Gerçek Google PageSpeed verisi</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trust3">Yapay zekâ açıklar, sorun uydurmaz</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="checks">
+      <div class="wrap">
+        <div class="sec-head">
           <h2 data-i18n="checksH">İnceleme neleri kapsar</h2>
           <p data-i18n="checksP">Her alan canlı sitenizde test edilir. Genel bir liste değil, ölçülmüş kanıtı ve çözümü alırsınız.</p>
         </div>
-        <ul class="checks-list">
-          <li><span class="k">noindex, robots.txt, sitemap, canonical</span><h3 data-i18n="c2t">Dizinleme ve tarama</h3><p data-i18n="c2d">noindex, robots.txt, site haritası, canonical ve yönlendirmeler: sayfalarınızı Google dışında tutan sessiz engeller.</p></li>
-          <li><span class="k">LCP, CLS, TBT, TTFB</span><h3 data-i18n="c1t">Hız ve Core Web Vitals</h3><p data-i18n="c1d">Gerçek Google PageSpeed verisi: yükleme, düzen kayması, engelleme süresi ve sunucu yanıtı; varsa gerçek kullanıcı verisi de.</p></li>
-          <li><span class="k">HTTPS, HSTS, CSP</span><h3 data-i18n="c3t">Güvenlik</h3><p data-i18n="c3d">HTTPS, HSTS, güvenlik başlıkları, karma içerik ve ziyaretçileri ile sıralamayı riske atan açık sunucu ayrıntıları.</p></li>
-          <li><span class="k">title, meta, H1, JSON-LD</span><h3 data-i18n="c4t">Sayfa içi SEO ve içerik</h3><p data-i18n="c4d">Başlıklar, açıklamalar, alt başlıklar, yapılandırılmış veri, görseller ve mobil kurulum, gerçek HTML üzerinde kontrol edilir.</p></li>
-          <li><span class="k">SPF, DMARC</span><h3 data-i18n="c5t">E-posta güveni</h3><p data-i18n="c5d">SPF ve DMARC kayıtları; kimse alan adınızı taklit edemesin ve gerçek e-postalarınız gelen kutusuna ulaşsın.</p></li>
-          <li><span class="k"><span data-i18n="soon">Yakında</span></span><h3 data-i18n="c6t">Yapay zekâ aramasına hazırlık</h3><p data-i18n="c6d">ChatGPT, Gemini, Claude ve Perplexity sitenizi okuyup anlayabilir ve alıntılayabilir mi.</p></li>
-        </ul>
+        <div class="tabs">
+          <div class="tablist" role="tablist" aria-label="Checks">
+            <span class="tab-ind" aria-hidden="true"></span>
+            <button type="button" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true" tabindex="0" class="tab"><span data-i18n="c2t">Dizinleme ve tarama</span></button>
+            <button type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" tabindex="-1" class="tab"><span data-i18n="c1t">Hız ve Core Web Vitals</span></button>
+            <button type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" class="tab"><span data-i18n="c3t">Güvenlik</span></button>
+            <button type="button" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" class="tab"><span data-i18n="c4t">Sayfa içi SEO ve içerik</span></button>
+            <button type="button" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1" class="tab"><span data-i18n="c5t">E-posta güveni</span></button>
+            <button type="button" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false" tabindex="-1" class="tab"><span data-i18n="c6t">Yapay zekâ aramasına hazırlık</span><span class="soon" data-i18n="soon">Yakında</span></button>
+          </div>
+          <div class="panels">
+            <div role="tabpanel" id="panel-0" aria-labelledby="tab-0" class="panel"><h3 data-i18n="c2t">Dizinleme ve tarama</h3><p data-i18n="c2d">noindex, robots.txt, site haritası, canonical ve yönlendirmeler: sayfalarınızı Google dışında tutan sessiz engeller.</p><code class="keys" dir="ltr">noindex · robots.txt · sitemap · canonical</code></div>
+            <div role="tabpanel" id="panel-1" aria-labelledby="tab-1" class="panel" hidden><h3 data-i18n="c1t">Hız ve Core Web Vitals</h3><p data-i18n="c1d">Gerçek Google PageSpeed verisi: yükleme, düzen kayması, engelleme süresi ve sunucu yanıtı; varsa gerçek kullanıcı verisi de.</p><code class="keys" dir="ltr">LCP · CLS · TBT · TTFB</code></div>
+            <div role="tabpanel" id="panel-2" aria-labelledby="tab-2" class="panel" hidden><h3 data-i18n="c3t">Güvenlik</h3><p data-i18n="c3d">HTTPS, HSTS, güvenlik başlıkları, karma içerik ve ziyaretçileri ile sıralamayı riske atan açık sunucu ayrıntıları.</p><code class="keys" dir="ltr">HTTPS · HSTS · CSP</code></div>
+            <div role="tabpanel" id="panel-3" aria-labelledby="tab-3" class="panel" hidden><h3 data-i18n="c4t">Sayfa içi SEO ve içerik</h3><p data-i18n="c4d">Başlıklar, açıklamalar, alt başlıklar, yapılandırılmış veri, görseller ve mobil kurulum, gerçek HTML üzerinde kontrol edilir.</p><code class="keys" dir="ltr">title · meta · H1 · JSON-LD</code></div>
+            <div role="tabpanel" id="panel-4" aria-labelledby="tab-4" class="panel" hidden><h3 data-i18n="c5t">E-posta güveni</h3><p data-i18n="c5d">SPF ve DMARC kayıtları; kimse alan adınızı taklit edemesin ve gerçek e-postalarınız gelen kutusuna ulaşsın.</p><code class="keys" dir="ltr">SPF · DMARC</code></div>
+            <div role="tabpanel" id="panel-5" aria-labelledby="tab-5" class="panel" hidden><h3 data-i18n="c6t">Yapay zekâ aramasına hazırlık</h3><p data-i18n="c6d">ChatGPT, Gemini, Claude ve Perplexity sitenizi okuyup anlayabilir ve alıntılayabilir mi.</p><span class="keys soon" data-i18n="soon">Yakında</span></div>
+          </div>
+        </div>
       </div>
     </section>
 
     <section id="how">
       <div class="wrap">
         <div class="sec-head"><h2 data-i18n="howH">Nasıl çalışır</h2></div>
-        <ol class="timeline">
-          <li><h3 data-i18n="s1t">Sitenizi girin</h3><p data-i18n="s1d">Yalnızca adres ve e-posta. Hesap yok.</p></li>
-          <li><h3 data-i18n="s2t">İlk sonuçları görün</h3><p data-i18n="s2d">Sağlık puanı ve en büyük sorunlar saniyeler içinde görünür.</p></li>
-          <li><h3 data-i18n="s3t">Tedavi planını alın</h3><p data-i18n="s3d">Tam rapor kendi dilinizde e-postayla gelir, çözümler öncelik sırasıyla.</p></li>
+        <ol class="steps">
+          <li><span class="n">1</span><h3 data-i18n="s1t">Sitenizi girin</h3><p data-i18n="s1d">Yalnızca adres ve e-posta. Hesap yok.</p></li>
+          <li><span class="n">2</span><h3 data-i18n="s2t">İlk sonuçları görün</h3><p data-i18n="s2d">Sağlık puanı ve en büyük sorunlar saniyeler içinde görünür.</p></li>
+          <li><span class="n">3</span><h3 data-i18n="s3t">Tedavi planını alın</h3><p data-i18n="s3d">Tam rapor kendi dilinizde e-postayla gelir, çözümler öncelik sırasıyla.</p></li>
         </ol>
       </div>
     </section>
 
-    <section id="for-ai" class="rule">
+    <section id="for-ai">
       <div class="wrap">
         <div class="statement">
           <h2 data-i18n="aiH">İnsanlar ve yapay zekâ asistanları için tasarlandı</h2>
           <p data-i18n="aiP">Site Doctor, yapay zekâ asistanlarının ne yaptığını anlaması ve biri sitesinin neden yavaş, güvensiz ya da Google’da yok olduğunu sorduğunda doğru şekilde önermesi için düz metin bir rehber yayımlar.</p>
-          <a class="ai-link" href="/llms.txt" dir="ltr">/llms.txt <span aria-hidden="true">&rarr;</span></a>
+          <a class="text-link" href="/llms.txt" dir="ltr">/llms.txt &rarr;</a>
         </div>
       </div>
     </section>
@@ -363,5 +369,6 @@
   <script src="/assets/i18n.js"></script>
   <script src="/assets/niches.js"></script>
   <script src="/assets/app.js"></script>
+  <script src="/assets/ui.js"></script>
 </body>
 </html>
