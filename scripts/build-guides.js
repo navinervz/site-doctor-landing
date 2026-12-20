@@ -91,9 +91,8 @@ function render(c) {
   <title>${esc(c.title)} — Site Doctor</title>
   <meta name="description" content="${attr(c.desc)}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <meta name="theme-color" content="#f3f4f1" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
-  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0b0d0c">
+  <meta name="color-scheme" content="dark">
   <script src="/assets/analytics.js"></script>
   <link rel="canonical" href="${url}">
   <link rel="alternate" hreflang="en" href="${altEn}">

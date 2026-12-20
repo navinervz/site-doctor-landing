@@ -6,9 +6,8 @@
   <title>Site Doctor — 免费网站体检：速度、SEO、安全</title>
   <meta name="description" content="免费网站健康检测。对收录、速度（Core Web Vitals）、安全和邮件信任进行真实检查，并把通俗易懂的治疗方案发到您的邮箱。">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="theme-color" content="#f3f4f1" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
-  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0b0d0c">
+  <meta name="color-scheme" content="dark">
   <meta name="google-site-verification" content="dxXMPs9eSXvfHyh-8iKUQOlsMwaxCmkS_IuNoB9JGGE">
   <script src="/assets/analytics.js"></script>
   <link rel="canonical" href="https://sitedoctor.parsmedia.ca/zh/">
@@ -44,7 +43,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/styles.css">
 
   <script type="application/ld+json">
@@ -150,17 +149,18 @@
 
   <main>
     <section class="hero" id="audit">
-      <div class="wrap hero-grid">
+      <div class="wrap hero-stack">
         <div class="hero-copy">
           <span class="eyebrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><span id="hero-badge" data-i18n="badge">真实检测，而非猜测</span></span>
           <h1 id="hero-title" data-i18n="h1">您的网站出现症状了，我们来找出病因。</h1>
           <p id="hero-lead" class="lead" data-i18n="lead">输入网站地址和邮箱，几秒内即可看到健康评分和我们测得的主要问题，随后完整的治疗方案会发送到您的邮箱。</p>
         </div>
 
-        <div class="card">
-          <div class="monitor" aria-hidden="true"><svg viewBox="0 0 400 26" preserveAspectRatio="none"><path pathLength="1" d="M0 13 H150 L162 13 L172 3 L186 23 L198 13 H262 L272 13 L280 6 L292 20 L300 13 H400"/></svg></div>
+        <div class="trace" aria-hidden="true"><svg viewBox="0 0 1200 80" preserveAspectRatio="none"><path pathLength="1" d="M0 40 H420 L440 40 L456 8 L478 72 L496 40 H640 L656 40 L668 22 L684 58 L696 40 H1200"/></svg></div>
+        <div class="card intake">
           <form id="audit-form" novalidate>
             <div class="hp" aria-hidden="true"><label>Company website <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off"></label></div>
+            <div class="intake-row">
             <div class="field">
               <label for="website_url" data-i18n="labelUrl">网站地址</label>
               <input id="website_url" name="website_url" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="https://yourdomain.com" required>
@@ -169,14 +169,15 @@
               <label for="user_email" data-i18n="labelEmail">报告发送到哪个邮箱？</label>
               <input id="user_email" name="user_email" type="email" autocomplete="email" placeholder="you@example.com" required>
             </div>
-            <p class="privacy">
-              <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 1.9A12 12 0 0 1 17.8 5c.1.7.2 1.3.2 2 0 5.2-3.3 9.7-8 11.3C5.3 16.7 2 12.2 2 7c0-.7.1-1.3.2-2A12 12 0 0 1 10 1.9Zm3.7 6.8a1 1 0 0 0-1.4-1.4L9 10.6 7.7 9.3a1 1 0 0 0-1.4 1.4l2 2a1 1 0 0 0 1.4 0l4-4Z" clip-rule="evenodd"/></svg>
-              <span data-i18n="privacy">免费且保密。您的邮箱仅用于发送报告。无垃圾邮件，无需信用卡。</span>
-            </p>
             <button id="submit-btn" class="btn btn-primary" type="submit">
               <span id="btn-spin" class="spin" hidden></span>
               <span id="btn-label" data-i18n="btn">检测我的网站</span>
             </button>
+            </div>
+            <p class="privacy">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 1.9A12 12 0 0 1 17.8 5c.1.7.2 1.3.2 2 0 5.2-3.3 9.7-8 11.3C5.3 16.7 2 12.2 2 7c0-.7.1-1.3.2-2A12 12 0 0 1 10 1.9Zm3.7 6.8a1 1 0 0 0-1.4-1.4L9 10.6 7.7 9.3a1 1 0 0 0-1.4 1.4l2 2a1 1 0 0 0 1.4 0l4-4Z" clip-rule="evenodd"/></svg>
+              <span data-i18n="privacy">免费且保密。您的邮箱仅用于发送报告。无垃圾邮件，无需信用卡。</span>
+            </p>
             <div id="error-box" class="alert" role="alert" hidden>
               <strong data-i18n="errTitle">无法开始检测</strong>
               <span id="error-msg"></span>
@@ -211,7 +212,7 @@
     </section>
 
     <section id="sample" class="rule">
-      <div class="wrap report-grid">
+      <div class="wrap report-grid flip">
         <div class="split-copy">
           <h2 data-i18n="rpH">你的报告长这样</h2>
           <p data-i18n="rpP">这是发送到邮箱的、基于证据的健康报告示例</p>
@@ -245,12 +246,12 @@
     </section>
 
     <section id="checks" class="rule">
-      <div class="wrap checks-grid">
-        <div class="split-copy">
+      <div class="wrap">
+        <div class="sec-head">
           <h2 data-i18n="checksH">检测涵盖哪些内容</h2>
           <p data-i18n="checksP">每个方面都在您的线上网站上实测。您得到的是测得的证据和解决办法，而不是千篇一律的清单。</p>
         </div>
-        <ul class="checks-list">
+        <ul class="checks-list bento">
           <li><span class="k">noindex, robots.txt, sitemap, canonical</span><h3 data-i18n="c2t">收录与抓取</h3><p data-i18n="c2d">noindex、robots.txt、站点地图、canonical 和重定向：让页面进不了 Google 的隐形障碍。</p></li>
           <li><span class="k">LCP, CLS, TBT, TTFB</span><h3 data-i18n="c1t">速度与 Core Web Vitals</h3><p data-i18n="c1d">真实的 Google PageSpeed 数据：加载、布局偏移、阻塞时间和服务器响应，并在有数据时附上真实用户数据。</p></li>
           <li><span class="k">HTTPS, HSTS, CSP</span><h3 data-i18n="c3t">安全</h3><p data-i18n="c3d">HTTPS、HSTS、安全响应头、混合内容以及暴露的服务器信息，这些会危及访客和排名。</p></li>
