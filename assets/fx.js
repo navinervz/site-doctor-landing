@@ -128,7 +128,7 @@
       if (!open) return;
       open = false; menu.classList.remove('open'); btn.setAttribute('aria-expanded', 'false');
       document.removeEventListener('pointerdown', outside, true);
-      closeTimer = setTimeout(function () { if (!open) menu.hidden = true; }, reduce ? 0 : 180);
+      closeTimer = setTimeout(function () { if (!open) menu.hidden = true; }, reduce ? 160 : 300);
       if (refocus) btn.focus();
     }
     function outside(e) { if (!menu.contains(e.target) && !btn.contains(e.target)) hide(false); }
