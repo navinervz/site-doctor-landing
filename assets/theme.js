@@ -66,9 +66,27 @@
     b.addEventListener('click', function () {
       saved = current() === 'dark' ? 'light' : 'dark';
       try { localStorage.setItem(KEY, saved); } catch (e) {}
-      if (!reduce) { root.classList.add('theme-anim'); clearTimeout(timer); timer = setTimeout(function () { root.classList.remove('theme-anim'); }, 420); }
-      apply();
+      b.classList.remove('burst'); void b.offsetWidth; b.classList.add('burst');
       try { window.gtag && window.gtag('event', 'theme_toggle', { theme: saved }); } catch (e) {}
+      if (reduce) { apply(); return; }
+      /* Circular reveal from the button (View Transitions API). Older browsers get a colour crossfade. */
+      if (document.startViewTransition) {
+        var r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+        var end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        root.classList.add('vt-theme');
+        var vt = document.startViewTransition(function () { apply(); });
+        vt.ready.then(function () {
+          root.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + end + 'px at ' + x + 'px ' + y + 'px)'] },
+            { duration: 720, easing: 'cubic-bezier(.7, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' });
+          root.animate({ filter: ['brightness(1)', 'brightness(' + (saved === 'dark' ? .6 : 1.15) + ')'] },
+            { duration: 720, easing: 'cubic-bezier(.7, 0, .2, 1)', pseudoElement: '::view-transition-old(root)' });
+        }).catch(function () {});
+        vt.finished.then(function () { root.classList.remove('vt-theme'); }, function () { root.classList.remove('vt-theme'); });
+        return;
+      }
+      root.classList.add('theme-anim'); clearTimeout(timer);
+      timer = setTimeout(function () { root.classList.remove('theme-anim'); }, 420);
+      apply();
     });
   });
 })();
