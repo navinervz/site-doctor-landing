@@ -159,45 +159,95 @@
     });
   }
 
-  // ---------- Hero headline: type the h1, hold, fade, type the next sentence; in every language
+  // ---------- Hero headline: rotating questions, typed with a natural rhythm.
+  // Each sentence marks its key phrase with *stars*: it types in the accent colour and gets an underline stroke.
+  // Joined scripts (Arabic, Persian) are typed into one text node per word so letters keep their joined shapes.
   function initTyping() {
     var h1 = document.getElementById('hero-title'), box = document.getElementById('h1-type'), hero = document.getElementById('audit');
     if (!h1 || !box || !hero || !window.I18N) return;
-    var text = box.querySelector('.tw-text');
+    var text = box.querySelector('.tw-text'), caret = box.querySelector('.tw-caret');
     var seg = window.Intl && Intl.Segmenter ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
-    var split = function (s) { return seg ? Array.from(seg.segment(s), function (x) { return x.segment; }) : Array.from(s); };
+    var graphemes = function (s) { return seg ? Array.from(seg.segment(s), function (x) { return x.segment; }) : Array.from(s); };
     var timer = 0, run = 0, visible = true, lines = [], idx = 0;
     var wait = function (ms) { return new Promise(function (r) { timer = setTimeout(r, ms); }); };
+    var joined = function () { return /^(fa|ar)$/.test(document.documentElement.lang); };
+    var plain = function (s) { return s.replace(/\*/g, ''); };
+
     function sentences() {
-      var lang = document.documentElement.lang, d = window.I18N[lang] || window.I18N.en;
-      var first = h1.textContent.trim();
-      if (first !== (d.h1 || '').trim()) return null; // a niche page set its own headline: leave it as a plain h1
-      return [first].concat(d.h1More || []);
+      var d = window.I18N[document.documentElement.lang] || window.I18N.en;
+      if (!d.h1Lines || h1.textContent.trim() !== (d.h1 || '').trim()) return null; // niche pages keep their own headline
+      return d.h1Lines;
     }
-    function reserve() { // hold the tallest sentence's height so nothing below the headline jumps
-      var keep = text.textContent, max = 0;
+    // "Why isn't your website *selling*?" -> words: [{t:'Why', hl:false}, ' ', ..., {t:'selling', hl:true}, {t:'?'}]
+    function words(line) {
+      var out = [], hl = false;
+      line.split(/(\*)/).forEach(function (part) {
+        if (part === '*') { hl = !hl; return; }
+        part.split(/(\s+)/).forEach(function (w) { if (w) out.push({ t: w, hl: hl, sp: /^\s+$/.test(w) }); });
+      });
+      return out;
+    }
+    function reserve() { // hold the tallest sentence's height so the page below never jumps
+      var keep = Array.from(text.childNodes), max = 0;
       box.style.minHeight = '';
-      lines.forEach(function (l) { text.textContent = l; max = Math.max(max, box.offsetHeight); });
-      text.textContent = keep; box.style.minHeight = max + 'px';
+      lines.forEach(function (l) { text.textContent = plain(l); max = Math.max(max, box.offsetHeight); });
+      text.textContent = ''; keep.forEach(function (n) { text.appendChild(n); });
+      box.style.minHeight = max + 'px';
+    }
+    function delay(ch, next) { // human rhythm: quick letters, a beat after spaces and punctuation
+      var d = 26 + Math.random() * 30;
+      if (/\s/.test(ch)) d += 40 + Math.random() * 40;
+      if (/[,،，、;:]/.test(ch)) d += 140;
+      if (/[?？!.。]/.test(ch)) d += 60;
+      if (next && next.hl) d += 90; // tiny hesitation before the key phrase
+      return d;
+    }
+    async function type(line, my) {
+      text.textContent = '';
+      var list = words(line), join = joined();
+      for (var w = 0; w < list.length && my === run; w++) {
+        var item = list[w];
+        if (item.sp) { text.appendChild(document.createTextNode(item.t)); await wait(delay(' ', list[w + 1])); continue; }
+        var span = document.createElement('span');
+        span.className = 'tw-w' + (item.hl ? ' hl' : '');
+        text.appendChild(span);
+        var g = graphemes(item.t);
+        if (join) { // one text node, grown letter by letter: shaping stays correct
+          var node = document.createTextNode(''); span.appendChild(node);
+          for (var i = 0; i < g.length && my === run; i++) { node.data += g[i]; await wait(delay(g[i])); }
+        } else {
+          for (var j = 0; j < g.length && my === run; j++) {
+            var c = document.createElement('span'); c.className = 'tw-c'; c.textContent = g[j];
+            span.appendChild(c); await wait(delay(g[j]));
+          }
+        }
+        if (item.hl) span.classList.add('drawn');
+      }
+    }
+    async function leave(my) { // words lift and blur away one after another, last word first
+      var ws = text.querySelectorAll('.tw-w');
+      for (var i = 0; i < ws.length; i++) ws[i].style.transitionDelay = ((ws.length - 1 - i) * 28) + 'ms';
+      box.classList.add('out');
+      await wait(300 + ws.length * 28);
+      if (my !== run) return;
+      text.textContent = ''; box.classList.remove('out');
     }
     async function loop(my) {
       while (my === run) {
-        var g = split(lines[idx]);
-        if (reduce) { text.textContent = lines[idx]; }
-        else {
+        var line = lines[idx];
+        if (reduce) {
+          text.textContent = plain(line);
+        } else {
           box.classList.add('typing');
-          for (var i = 1; i <= g.length && my === run; i++) {
-            text.textContent = g.slice(0, i).join('');
-            await wait(28 + Math.random() * 34 + (/[\s,.،？?]/.test(g[i - 1]) ? 50 : 0));
-          }
+          await type(line, my);
           box.classList.remove('typing');
         }
-        await wait(idx === 0 ? 3200 : 2400);
-        while (!visible && my === run) await wait(400);
+        await wait(2800);
+        while ((!visible || document.hidden) && my === run) await wait(500);
         if (my !== run) return;
-        box.classList.add('out'); await wait(380);
-        idx = (idx + 1) % lines.length; text.textContent = '';
-        box.classList.remove('out'); await wait(reduce ? 0 : 160);
+        if (reduce) { box.classList.add('out'); await wait(400); box.classList.remove('out'); }
+        else { await leave(my); await wait(260); }
+        idx = (idx + 1) % lines.length;
       }
     }
     function start() {
@@ -206,7 +256,7 @@
       if (!lines || lines.length < 2) { hero.classList.remove('tw-on'); box.hidden = true; return; }
       idx = 0; box.hidden = false; hero.classList.add('tw-on');
       reserve(); text.textContent = '';
-      loop(run);
+      wait(reduce ? 0 : 350).then(function () { loop(run); });
     }
     new MutationObserver(function () { start(); }).observe(h1, { childList: true, characterData: true, subtree: true });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(box);
