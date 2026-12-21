@@ -594,3 +594,14 @@ section { padding: 96px 0; }
 @keyframes caret { 0%, 45% { opacity: 1; } 55%, 100% { opacity: .1; } }
 .hero.tw-on #hero-title { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; animation: none; }
 @media (prefers-reduced-motion: reduce) { .tw-caret { display: none; } .tw-w, .tw-c { transition: opacity .4s; animation: none; } .h1-type.out .tw-w { transform: none; filter: none; } .tw-w.hl::after { transform: scaleX(1); transition: none; } }
+
+/* ---------- Logo: medical cross + pulse ending in the score orb */
+.brand-mark, .site-header.scrolled .brand-mark { width: 40px; height: 40px; border-radius: 0; background: none; box-shadow: none; color: inherit; display: block; filter: drop-shadow(0 6px 10px rgba(37, 99, 235, .28)); }
+.brand-mark svg { display: block; transition: transform .45s var(--ease); }
+.bm-pulse { stroke-dasharray: 1; stroke-dashoffset: 0; animation: bm-draw 1.1s var(--ease) .2s backwards; }
+.bm-dot { transform-box: fill-box; transform-origin: center; animation: bm-pop .5s var(--ease) 1s backwards; }
+@keyframes bm-draw { from { stroke-dashoffset: 1; } }
+@keyframes bm-pop { from { transform: scale(0.4); opacity: 0; } }
+@media (hover: hover) and (pointer: fine) { .brand:hover .brand-mark svg { transform: rotate(-8deg) scale(1.04); } }
+.brand-name { font-size: 19px; letter-spacing: -0.03em; }
+.brand-name .bn-2 { color: var(--accent); }
