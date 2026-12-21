@@ -135,17 +135,21 @@
   function initMotion() {
     var header = document.querySelector('.site-header');
     if (header) {
-      var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 8); };
-      window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+      // A 1px sentinel at the top of the page: when it leaves the viewport the header gets its hairline
+      var sentinel = document.createElement('div');
+      sentinel.setAttribute('aria-hidden', 'true');
+      sentinel.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:8px;pointer-events:none';
+      document.body.prepend(sentinel);
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { header.classList.toggle('scrolled', !en[0].isIntersecting); }).observe(sentinel);
     }
     if (reduced || !('IntersectionObserver' in window)) return;
-    var groups = document.querySelectorAll('.sec-head, .grid, .steps, .ai-box, .faq, .rv-form, .cta .wrap, .chart');
+    var groups = document.querySelectorAll('.sec-head, .split-copy, .bento, .timeline, .statement, .faq, .rv-form, .cta-panel, .stage, .guide-tile');
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     document.documentElement.classList.add('js');
     groups.forEach(function (g) {
-      var kids = g.matches('.grid, .steps, .faq') ? g.children : [g];
+      var kids = g.matches('.bento, .timeline, .faq') ? g.children : [g];
       for (var i = 0; i < kids.length; i++) { kids[i].classList.add('reveal'); kids[i].style.setProperty('--i', Math.min(i, 5)); io.observe(kids[i]); }
     });
   }
