@@ -87,12 +87,13 @@ function render(c) {
 <html lang="${c.lang}" dir="${c.dir}">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>${esc(c.title)} — Site Doctor</title>
   <meta name="description" content="${attr(c.desc)}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#f5f7fc">
   <meta name="color-scheme" content="light">
+  <script src="/assets/theme.js"></script>
   <script src="/assets/analytics.js"></script>
   <link rel="canonical" href="${url}">
   <link rel="alternate" hreflang="en" href="${altEn}">
