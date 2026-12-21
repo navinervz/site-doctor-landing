@@ -717,3 +717,15 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
 /* Page never pans sideways or zooms by gesture: only vertical scrolling */
 html, body { overflow-x: hidden; overflow-x: clip; overscroll-behavior-x: none; }
 html { touch-action: pan-y; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* Theme switch: circular reveal from the toggle (see theme.js), icon spins, a ring bursts from the button */
+html.vt-theme::view-transition-old(root), html.vt-theme::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.vt-theme::view-transition-old(root) { z-index: 1; }
+html.vt-theme::view-transition-new(root) { z-index: 2; }
+.theme-btn svg { transition: transform .7s cubic-bezier(.34, 1.56, .64, 1), opacity .35s ease; }
+.theme-btn .ti-moon { transform: rotate(-120deg) scale(.4); }
+[data-theme="dark"] .theme-btn .ti-sun { transform: rotate(120deg) scale(.4); }
+.theme-btn::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 2px solid var(--cta); opacity: 0; pointer-events: none; }
+.theme-btn.burst::after { animation: theme-burst .7s cubic-bezier(.2, .8, .2, 1); }
+@keyframes theme-burst { 0% { opacity: .8; transform: scale(1); } 100% { opacity: 0; transform: scale(1.9); } }
+@media (prefers-reduced-motion: reduce) { .theme-btn.burst::after { animation: none; } .theme-btn svg { transition: opacity .2s; } }
