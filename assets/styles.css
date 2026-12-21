@@ -125,7 +125,7 @@ code { font-family: var(--font-mono); }
 .field input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .privacy { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; color: var(--muted); margin: 2px 0 18px; }
 .privacy svg { flex: none; margin-top: 4px; color: var(--ok); }
-.hp { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.hp { position: absolute; top: 0; left: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); opacity: 0; pointer-events: none; }
 .card .btn-primary { width: 100%; padding: 15px 18px; font-size: 16px; }
 .spin { width: 18px; height: 18px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--accent-ink) 35%, transparent); border-top-color: var(--accent-ink); animation: rot .7s linear infinite; }
 @keyframes rot { to { transform: rotate(360deg); } }
@@ -702,3 +702,18 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
 @media (max-width: 640px) {
   [data-theme="dark"] .lang-menu { box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .55), 0 30px 60px -24px rgba(0, 0, 0, .8); }
 }
+
+/* Mobile and tablet: CTA panel stacks (the concept layer re-declared two columns after the 960 block) */
+@media (max-width: 960px) {
+  .cta-panel { grid-template-columns: 1fr; }
+  .cta-panel .row { justify-content: flex-start; }
+}
+@media (max-width: 640px) {
+  .cta-panel .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cta-panel .row .btn-primary { grid-column: 1 / -1; }
+  .cta-panel .row .btn { width: 100%; justify-content: center; }
+}
+
+/* Page never pans sideways or zooms by gesture: only vertical scrolling */
+html, body { overflow-x: hidden; overflow-x: clip; overscroll-behavior-x: none; }
+html { touch-action: pan-y; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }

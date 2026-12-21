@@ -36,6 +36,25 @@
   document.addEventListener('cut', guard);
   document.addEventListener('dragstart', guard);
 
+  /* Zoom lock. iOS Safari ignores user-scalable=no, so pinch (gesture* events, multi-touch moves)
+     and double-tap zoom are cancelled here as well. */
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) { e.preventDefault(); }, { passive: false });
+  });
+  document.addEventListener('touchmove', function (e) {
+    if (e.touches.length > 1 || (typeof e.scale === 'number' && e.scale !== 1)) e.preventDefault();
+  }, { passive: false });
+  var lastTap = 0;
+  document.addEventListener('touchend', function (e) {
+    var now = Date.now();
+    if (now - lastTap < 320 && e.touches.length === 0 && !editable(e.target) && !(e.target.closest && e.target.closest('a, button, label, [role="option"]'))) e.preventDefault();
+    lastTap = now;
+  }, { passive: false });
+  document.addEventListener('wheel', function (e) { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && ['+', '-', '=', '0'].indexOf(e.key) !== -1) e.preventDefault();
+  });
+
   document.addEventListener('DOMContentLoaded', function () {
     apply();
     new MutationObserver(apply).observe(root, { attributes: true, attributeFilter: ['lang'] });
