@@ -159,6 +159,66 @@
     });
   }
 
-  function init() { initDepth(); initNav(); initLang(); }
+  // ---------- Hero headline: type the h1, hold, fade, type the next sentence; in every language
+  function initTyping() {
+    var h1 = document.getElementById('hero-title'), box = document.getElementById('h1-type'), hero = document.getElementById('audit');
+    if (!h1 || !box || !hero || !window.I18N) return;
+    var text = box.querySelector('.tw-text');
+    var seg = window.Intl && Intl.Segmenter ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
+    var split = function (s) { return seg ? Array.from(seg.segment(s), function (x) { return x.segment; }) : Array.from(s); };
+    var timer = 0, run = 0, visible = true, lines = [], idx = 0;
+    var wait = function (ms) { return new Promise(function (r) { timer = setTimeout(r, ms); }); };
+    function sentences() {
+      var lang = document.documentElement.lang, d = window.I18N[lang] || window.I18N.en;
+      var first = h1.textContent.trim();
+      if (first !== (d.h1 || '').trim()) return null; // a niche page set its own headline: leave it as a plain h1
+      return [first].concat(d.h1More || []);
+    }
+    function reserve() { // hold the tallest sentence's height so nothing below the headline jumps
+      var keep = text.textContent, max = 0;
+      box.style.minHeight = '';
+      lines.forEach(function (l) { text.textContent = l; max = Math.max(max, box.offsetHeight); });
+      text.textContent = keep; box.style.minHeight = max + 'px';
+    }
+    async function loop(my) {
+      while (my === run) {
+        var g = split(lines[idx]);
+        if (reduce) { text.textContent = lines[idx]; }
+        else {
+          box.classList.add('typing');
+          for (var i = 1; i <= g.length && my === run; i++) {
+            text.textContent = g.slice(0, i).join('');
+            await wait(28 + Math.random() * 34 + (/[\s,.،？?]/.test(g[i - 1]) ? 50 : 0));
+          }
+          box.classList.remove('typing');
+        }
+        await wait(idx === 0 ? 3200 : 2400);
+        while (!visible && my === run) await wait(400);
+        if (my !== run) return;
+        box.classList.add('out'); await wait(380);
+        idx = (idx + 1) % lines.length; text.textContent = '';
+        box.classList.remove('out'); await wait(reduce ? 0 : 160);
+      }
+    }
+    function start() {
+      clearTimeout(timer); run++;
+      lines = sentences();
+      if (!lines || lines.length < 2) { hero.classList.remove('tw-on'); box.hidden = true; return; }
+      idx = 0; box.hidden = false; hero.classList.add('tw-on');
+      reserve(); text.textContent = '';
+      loop(run);
+    }
+    new MutationObserver(function () { start(); }).observe(h1, { childList: true, characterData: true, subtree: true });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(box);
+    var rz = 0;
+    window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { if (!box.hidden) reserve(); }, 150); });
+    if (document.fonts) {
+      if (document.fonts.ready) document.fonts.ready.then(function () { if (!box.hidden) reserve(); });
+      if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { if (!box.hidden) reserve(); });
+    }
+    start();
+  }
+
+  function init() { initDepth(); initNav(); initLang(); initTyping(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

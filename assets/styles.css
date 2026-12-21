@@ -573,3 +573,18 @@ section { padding: 96px 0; }
   .lang-menu li { padding: 13px 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .lang-menu, .lang-menu.open { transform: none !important; } }
+
+/* ---------- Hero headline: typed, rotating sentences (fx.js). The real h1 stays in the DOM for search and screen readers. */
+.hero .h1-type { font-family: var(--font-display); font-weight: 750; letter-spacing: -0.022em; color: var(--text);
+  font-size: clamp(38px, 4.6vw, 62px); line-height: 1.04; max-width: 15ch; margin: 20px 0 18px; text-wrap: balance; }
+:lang(fa) .hero .h1-type, :lang(ar) .hero .h1-type { font-size: clamp(32px, 4.6vw, 52px); letter-spacing: 0; line-height: 1.35; }
+:lang(zh) .hero .h1-type, :lang(hi) .hero .h1-type { letter-spacing: 0; line-height: 1.35; }
+.h1-type .tw-text { background: linear-gradient(100deg, var(--text) 30%, #1d4ed8 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: opacity .35s ease-out, filter .35s ease-out; }
+.h1-type.out .tw-text { opacity: 0; filter: blur(6px); }
+.h1-type .tw-caret { display: inline-block; width: .06em; min-width: 3px; height: .9em; margin-inline-start: .06em; vertical-align: -0.08em; border-radius: 2px; background: var(--cta); animation: caret 1s steps(1) infinite; }
+.h1-type.typing .tw-caret { animation: none; }
+@keyframes caret { 50% { opacity: 0; } }
+.hero.tw-on #hero-title { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; animation: none; }
+.hero .h1-type { animation: rise .8s var(--ease) .06s backwards; }
+@media (prefers-reduced-motion: reduce) { .h1-type .tw-caret { display: none; } .h1-type .tw-text { transition: opacity .4s; } .h1-type.out .tw-text { filter: none; } }
