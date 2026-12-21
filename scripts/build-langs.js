@@ -1,5 +1,6 @@
 // Generates one crawlable page per language (/fa/index.html, /es/index.html ...) from the English root index.html,
 // plus the hreflang block and sitemap.xml. Run after editing index.html or assets/i18n.js:  node scripts/build-langs.js
+// then node scripts/stamp-assets.js, so browsers pick up changed CSS/JS right away
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..');
 const ORIGIN = 'https://sitedoctor.parsmedia.ca';
