@@ -12,6 +12,18 @@
       ],
       "destination": "https://sitedoctor.parsmedia.ca/$1",
       "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "(?<lang>fa|ar|es|fr|de|tr|ru|zh|hi)"
+        }
+      ],
+      "destination": "/:lang/",
+      "permanent": true
     }
   ],
   "headers": [
