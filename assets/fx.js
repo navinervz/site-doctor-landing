@@ -1,0 +1,164 @@
+// Site Doctor interface effects: hero depth (pointer, touch, device tilt), header nav indicator, language menu.
+// Plain JS, no dependencies. Everything here is decoration on top of working HTML: without it the page still works.
+(function () {
+  'use strict';
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var clamp = function (v) { return Math.max(-1, Math.min(1, v)); };
+
+  // ---------- Hero depth: layers move by their --d depth, the scene tilts toward the pointer
+  function initDepth() {
+    var scene = document.getElementById('scene'), hero = document.getElementById('audit');
+    if (!scene || !hero || reduce) return;
+    var tx = 0, ty = 0, x = 0, y = 0, raf = 0, visible = true, lastInput = 0;
+    function aim(cx, cy) {
+      var r = scene.getBoundingClientRect();
+      tx = clamp((cx - (r.left + r.width / 2)) / (r.width / 1.6));
+      ty = clamp((cy - (r.top + r.height / 2)) / (r.height / 1.6));
+      lastInput = performance.now();
+      run();
+    }
+    function frame(now) {
+      raf = 0;
+      if (now - lastInput > 2200) { // no input: a slow idle drift so the scene never looks pasted on
+        tx = Math.sin(now / 2600) * 0.35;
+        ty = Math.cos(now / 3400) * 0.25;
+      }
+      x += (tx - x) * 0.075; // critically damped follow: smooth, no overshoot
+      y += (ty - y) * 0.075;
+      scene.style.transform = 'perspective(1400px) rotateX(' + (y * -6).toFixed(3) + 'deg) rotateY(' + (x * 8).toFixed(3) + 'deg)';
+      for (var i = 0; i < layers.length; i++) {
+        var d = layers[i].d;
+        layers[i].el.style.translate = (x * d * 22).toFixed(2) + 'px ' + (y * d * 16).toFixed(2) + 'px';
+      }
+      if (visible) run();
+    }
+    function run() { if (!raf && visible) raf = requestAnimationFrame(frame); }
+    var layers = [].map.call(scene.querySelectorAll('.ly'), function (el) {
+      return { el: el, d: parseFloat(getComputedStyle(el).getPropertyValue('--d')) || 1 };
+    });
+    hero.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' || e.pointerType === 'pen') aim(e.clientX, e.clientY); });
+    hero.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { tx = 0; ty = 0; } });
+    hero.addEventListener('touchstart', function (e) { var t = e.touches[0]; aim(t.clientX, t.clientY); }, { passive: true });
+    hero.addEventListener('touchmove', function (e) { var t = e.touches[0]; aim(t.clientX, t.clientY); }, { passive: true });
+    // Phones that report tilt without a permission prompt (most Android browsers): tilt the phone, the scene follows
+    window.addEventListener('deviceorientation', function (e) {
+      if (e.gamma == null || e.beta == null) return;
+      tx = clamp(e.gamma / 22); ty = clamp((e.beta - 40) / 22);
+      lastInput = performance.now(); run();
+    }, { passive: true });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; run(); }).observe(scene);
+    }
+    run();
+  }
+
+  // ---------- Header: a pill that follows the hovered nav link
+  function initNav() {
+    var nav = document.querySelector('.nav'), ind = nav && nav.querySelector('.nav-ind');
+    if (!nav || !ind) return;
+    var links = nav.querySelectorAll('a');
+    function place(a) {
+      ind.style.width = a.offsetWidth + 'px';
+      ind.style.transform = 'translateX(' + a.offsetLeft + 'px)';
+    }
+    [].forEach.call(links, function (a) {
+      a.addEventListener('pointerenter', function () {
+        if (!nav.classList.contains('hot')) { ind.style.transition = 'none'; place(a); ind.offsetWidth; ind.style.transition = ''; }
+        nav.classList.add('hot'); place(a);
+      });
+      a.addEventListener('focus', function () { nav.classList.add('hot'); place(a); });
+      a.addEventListener('blur', function () { nav.classList.remove('hot'); });
+    });
+    nav.addEventListener('pointerleave', function () { nav.classList.remove('hot'); });
+  }
+
+  // ---------- Language menu: a real listbox over the native select (which stays as the source of truth)
+  function initLang() {
+    var sel = document.getElementById('lang-select'), btn = document.getElementById('lang-btn'),
+        menu = document.getElementById('lang-menu'), cur = document.getElementById('lang-cur');
+    var LANGS = window.LANGS;
+    if (!sel || !btn || !menu || !LANGS) return;
+    var codes = Object.keys(LANGS), opts = [], open = false, closeTimer = 0;
+
+    codes.forEach(function (code, i) {
+      var li = document.createElement('li');
+      li.id = 'lo-' + code; li.setAttribute('role', 'option'); li.tabIndex = -1; li.dataset.code = code;
+      li.style.setProperty('--i', i);
+      var n = document.createElement('span'); n.className = 'ln'; n.lang = code; n.dir = LANGS[code].dir; n.textContent = LANGS[code].name;
+      var c = document.createElement('span'); c.className = 'lc'; c.textContent = code.toUpperCase(); c.setAttribute('aria-hidden', 'true');
+      li.appendChild(n); li.appendChild(c);
+      li.addEventListener('click', function () { choose(code); });
+      menu.appendChild(li); opts.push(li);
+    });
+    sel.classList.add('sr-only'); sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
+    btn.hidden = false;
+    document.body.appendChild(menu); // out of the header's glass layer, so it can sit fixed to the viewport
+    var narrow = window.matchMedia('(max-width: 640px)');
+    function place() {
+      if (narrow.matches) { menu.style.top = menu.style.left = menu.style.right = ''; return; }
+      var r = btn.getBoundingClientRect(), rtl = document.documentElement.dir === 'rtl';
+      menu.style.top = (r.bottom + 10) + 'px';
+      if (rtl) { menu.style.left = r.left + 'px'; menu.style.right = 'auto'; }
+      else { menu.style.right = (document.documentElement.clientWidth - r.right) + 'px'; menu.style.left = 'auto'; }
+    }
+    window.addEventListener('resize', function () { if (open) place(); });
+
+    function sync() {
+      var code = document.documentElement.lang || 'en';
+      if (!LANGS[code]) code = 'en';
+      cur.textContent = LANGS[code].name;
+      btn.setAttribute('data-code', code.toUpperCase());
+      opts.forEach(function (o) { o.setAttribute('aria-selected', String(o.dataset.code === code)); });
+    }
+    sync();
+    new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
+    function focusOpt(i) { i = (i + opts.length) % opts.length; opts[i].focus(); }
+    function indexOfFocus() { return opts.indexOf(document.activeElement); }
+    function show() {
+      if (open) return;
+      open = true; clearTimeout(closeTimer);
+      place(); menu.hidden = false; menu.offsetWidth; // commit the closed state, then animate to open
+      menu.classList.add('open'); btn.setAttribute('aria-expanded', 'true');
+      var at = opts.findIndex(function (o) { return o.getAttribute('aria-selected') === 'true'; });
+      focusOpt(at < 0 ? 0 : at);
+      document.addEventListener('pointerdown', outside, true);
+    }
+    function hide(refocus) {
+      if (!open) return;
+      open = false; menu.classList.remove('open'); btn.setAttribute('aria-expanded', 'false');
+      document.removeEventListener('pointerdown', outside, true);
+      closeTimer = setTimeout(function () { if (!open) menu.hidden = true; }, reduce ? 0 : 180);
+      if (refocus) btn.focus();
+    }
+    function outside(e) { if (!menu.contains(e.target) && !btn.contains(e.target)) hide(false); }
+    function choose(code) {
+      hide(true);
+      if (sel.value === code) return;
+      sel.value = code;
+      sel.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    btn.addEventListener('click', function () { open ? hide(true) : show(); });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); show(); }
+    });
+    menu.addEventListener('keydown', function (e) {
+      var i = indexOfFocus(), cols = getComputedStyle(menu).gridTemplateColumns.split(' ').length || 1;
+      var rtl = document.documentElement.dir === 'rtl';
+      switch (e.key) {
+        case 'ArrowDown': e.preventDefault(); focusOpt(i + cols); break;
+        case 'ArrowUp': e.preventDefault(); focusOpt(i - cols); break;
+        case 'ArrowRight': e.preventDefault(); focusOpt(i + (rtl ? -1 : 1)); break;
+        case 'ArrowLeft': e.preventDefault(); focusOpt(i + (rtl ? 1 : -1)); break;
+        case 'Home': e.preventDefault(); focusOpt(0); break;
+        case 'End': e.preventDefault(); focusOpt(opts.length - 1); break;
+        case 'Enter': case ' ': e.preventDefault(); if (i >= 0) choose(opts[i].dataset.code); break;
+        case 'Escape': e.preventDefault(); hide(true); break;
+        case 'Tab': hide(false); break;
+      }
+    });
+  }
+
+  function init() { initDepth(); initNav(); initLang(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();

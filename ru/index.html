@@ -44,7 +44,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="/assets/img/hero-visual.webp" type="image/webp">
+  <link rel="preload" as="image" href="/assets/img/hero-back.webp" type="image/webp">
   <link rel="stylesheet" href="/assets/styles.css">
 
   <script type="application/ld+json">
@@ -140,10 +140,25 @@
           <span class="brand-tag" data-i18n="brandTag">Проверка здоровья сайта</span>
         </span>
       </a>
+      <nav class="nav" aria-label="Sections">
+        <span class="nav-ind" aria-hidden="true"></span>
+        <a href="#checks" data-i18n="navChecks">Проверки</a>
+        <a href="#sample" data-i18n="rpTag">Пример отчёта</a>
+        <a href="#faq" data-i18n="faqH">Вопросы</a>
+        <a href="#support" data-i18n="supportBtn">Поговорить со специалистом</a>
+      </nav>
       <div class="head-tools">
-        <a class="btn btn-ghost btn-sm hide-sm" href="#support" data-i18n="supportBtn">Поговорить со специалистом</a>
-        <label class="sr-only" for="lang-select">Language</label>
-        <select id="lang-select" class="lang-select"></select>
+        <div class="lang">
+          <label class="sr-only" for="lang-select">Language</label>
+          <select id="lang-select" class="lang-select"></select>
+          <button type="button" class="lang-btn" id="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-menu" hidden>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+            <span class="lang-cur" id="lang-cur">English</span>
+            <svg class="lang-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+          </button>
+          <ul class="lang-menu" id="lang-menu" role="listbox" aria-label="Language" tabindex="-1" hidden></ul>
+        </div>
+        <a class="btn btn-primary btn-sm head-cta" href="#audit" data-i18n="btn">Проверить мой сайт</a>
       </div>
     </div>
   </header>
@@ -208,9 +223,14 @@
         </div>
 
         <figure class="hero-visual" aria-hidden="true">
-          <img src="/assets/img/hero-visual.webp" width="1200" height="1025" alt="" fetchpriority="high" decoding="async">
-          <div class="float f-score"><span class="f-ring"><b>72</b></span><span><span class="f-k" data-i18n="rpTag">Пример отчёта</span><span class="f-v">yourdomain.com</span></span></div>
-          <div class="float f-data"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trust2">Реальные данные Google PageSpeed</span></div>
+          <div class="scene" id="scene">
+            <img class="ly" style="--d:.35" src="/assets/img/hero-back.webp" width="1100" height="948" alt="" fetchpriority="high" decoding="async">
+            <img class="ly" style="--d:1.5" src="/assets/img/hero-bits.webp" width="1100" height="948" alt="" decoding="async">
+            <img class="ly" style="--d:1" src="/assets/img/hero-orb.webp" width="1100" height="948" alt="" decoding="async">
+            <img class="ly" style="--d:1.25" src="/assets/img/hero-lens.webp" width="1100" height="948" alt="" decoding="async">
+          <div class="float f-score ly" style="--d:1.8"><span class="f-ring"><b>72</b></span><span><span class="f-k" data-i18n="rpTag">Пример отчёта</span><span class="f-v">yourdomain.com</span></span></div>
+          <div class="float f-data ly" style="--d:1.6"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trust2">Реальные данные Google PageSpeed</span></div>
+          </div>
         </figure>
       </div>
     </section>
@@ -369,5 +389,6 @@
   <script src="/assets/i18n.js"></script>
   <script src="/assets/niches.js"></script>
   <script src="/assets/app.js"></script>
+  <script src="/assets/fx.js"></script>
 </body>
 </html>
