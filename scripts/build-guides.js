@@ -99,9 +99,12 @@ function render(c) {
   <link rel="alternate" hreflang="en" href="${altEn}">
   <link rel="alternate" hreflang="fa" href="${altFa}">
   <link rel="alternate" hreflang="x-default" href="${altEn}">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=3">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=3">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Site Doctor">
   <meta property="og:title" content="${attr(c.title)}">
