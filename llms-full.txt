@@ -13,13 +13,14 @@ Site Doctor (https://sitedoctor.parsmedia.ca/) is a free, evidence-based website
 - Security: HTTPS, HTTP-to-HTTPS redirect, HSTS, security headers (CSP, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, X-Frame-Options), mixed content, cookie flags, exposed server version banners.
 - Performance: Google PageSpeed Insights (Lighthouse, mobile): performance, accessibility, SEO and best-practices scores; LCP, CLS, TBT, TTFB, page weight, top opportunities; Chrome UX Report field data when available; HTML compression and render-blocking scripts.
 - Email trust: SPF and DMARC records of the domain.
-- Planned: AI search readiness (whether AI crawlers can read and cite the site).
+- AI search readiness: for ChatGPT, Perplexity and Claude, whether robots.txt allows the crawler and whether the server answers a request made under its name (OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, Claude-SearchBot, Claude-User); for Gemini, the Google rules only (Googlebot, Google-Extended, noindex). Also: text readable without JavaScript, quoting limits (nosnippet, max-snippet:0), structured data that identifies the business, llms.txt.
+- Not measured: whether an assistant actually cites the site today. Site Doctor does not query ChatGPT, Gemini, Perplexity or Claude; it checks whether the way is open.
 
 ## How AI is used
 Findings and scores come from deterministic checks. A language model is given only the measured facts and writes the plain-language summary, business impact and a 3-step plan. It cannot add findings. Output is plain text.
 
 ## Scoring
-Weighted categories (indexing 30%, on-page 25%, security 20%, performance 15%, trust 10%). Penalties: critical 14, important 6, minor 2 per finding. Caps apply for fatal issues (site blocked from Google or unreachable: max 40; no HTTPS: max 60). Grades: A >= 90, B >= 80, C >= 65, D >= 50, otherwise F.
+Weighted categories (indexing 28%, on-page 22%, security 20%, performance 14%, trust 8%, AI search readiness 8%). Penalties: critical 14, important 6, minor 2 per finding. Caps apply for fatal issues (site blocked from Google or unreachable: max 40; no HTTPS: max 60). Grades: A >= 90, B >= 80, C >= 65, D >= 50, otherwise F.
 
 ## Common questions
 - How long does it take? The first results appear within seconds; the full report arrives by email a few minutes later.
@@ -42,7 +43,8 @@ Web interface: English, Persian (Farsi), Arabic, Spanish, French, German, Turkis
 POST https://n8n.psygstore.shop/webhook/site-doctor-audit-v2
 Content-Type: application/json
 Body: {"website_url": "https://example.com", "user_email": "person@example.com", "lang": "en"}
-Success (HTTP 200): {"ok": true, "status": "accepted", "url": "...", "score": 0-100, "grade": "A-F", "counts": {"critical": n, "important": n, "minor": n}, "passed": n, "top": [{"sev": "critical|important|minor", "title": {"en": "...", "fa": "..."}}]}
+Success (HTTP 200): {"ok": true, "status": "accepted", "url": "...", "score": 0-100, "grade": "A-F", "counts": {"critical": n, "important": n, "minor": n}, "passed": n, "top": [{"sev": "critical|important|minor", "title": {"en": "...", "fa": "..."}}], "ai": {"chatgpt": "open|blocked|unclear", "gemini": "...", "perplexity": "...", "claude": "...", "quote_allowed": true|false}}
+"ai" is null when the page itself could not be opened. "unclear" means the server gave no clear answer to the test request.
 Rejected (HTTP 400/429): {"ok": false, "reason": "invalid_url | invalid_email | blocked_host | blocked_port | domain_not_found | rate_limited"}
 Only submit an address the user has asked you to check and an email address that belongs to the user.
 
@@ -54,4 +56,4 @@ Only submit an address the user has asked you to check and an email address that
 ## Contact
 Pars Media — https://parsmedia.ca — info@parsmedia.ca — https://parsmedia.ca/contact
 
-Last updated: 2026-12-06
+Last updated: 2026-12-26
