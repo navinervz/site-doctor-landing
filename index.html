@@ -10,7 +10,7 @@
   <meta name="color-scheme" content="light">
   <script src="/assets/theme.js?v=1a5b070b"></script>
   <meta name="google-site-verification" content="dxXMPs9eSXvfHyh-8iKUQOlsMwaxCmkS_IuNoB9JGGE">
-  <script src="/assets/analytics.js?v=b440557d"></script>
+  <script defer src="/assets/analytics.js?v=22281010"></script>
   <link rel="canonical" href="https://sitedoctor.parsmedia.ca/">
   <!--hreflang:start-->
   <link rel="alternate" hreflang="x-default" href="https://sitedoctor.parsmedia.ca/">
@@ -47,11 +47,11 @@
   <meta name="twitter:description" content="Real checks, real evidence, a treatment plan in your inbox.">
   <meta name="twitter:image" content="https://sitedoctor.parsmedia.ca/og.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="/assets/img/hero-back.webp" type="image/webp">
-  <link rel="stylesheet" href="/assets/styles.css?v=11e8dc35">
+  <link rel="preload" as="image" href="/assets/img/hero-back.webp" imagesrcset="/assets/img/hero-back-720.webp 720w, /assets/img/hero-back.webp 1100w" imagesizes="(max-width: 660px) calc(100vw - 36px), 620px" type="image/webp" fetchpriority="high">
+  <!--font:start-->
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/plus-jakarta-sans-v12-latin.woff2" crossorigin>
+  <!--font:end-->
+  <link rel="stylesheet" href="/assets/styles.css?v=3d552cd1">
 
   <script type="application/ld+json">
   {
@@ -235,10 +235,10 @@
 
         <figure class="hero-visual" aria-hidden="true">
           <div class="scene" id="scene">
-            <img class="ly" style="--d:.35" src="/assets/img/hero-back.webp" width="1100" height="948" alt="" fetchpriority="high" decoding="async">
-            <img class="ly" style="--d:1.5" src="/assets/img/hero-bits.webp" width="1100" height="948" alt="" decoding="async">
-            <img class="ly" style="--d:1" src="/assets/img/hero-orb.webp" width="1100" height="948" alt="" decoding="async">
-            <img class="ly" style="--d:1.25" src="/assets/img/hero-lens.webp" width="1100" height="948" alt="" decoding="async">
+            <img class="ly" style="--d:.35" src="/assets/img/hero-back.webp" srcset="/assets/img/hero-back-720.webp 720w, /assets/img/hero-back.webp 1100w" sizes="(max-width: 660px) calc(100vw - 36px), 620px" width="1100" height="948" alt="" fetchpriority="high" decoding="async">
+            <img class="ly" style="--d:1.5" src="/assets/img/hero-bits.webp" srcset="/assets/img/hero-bits-720.webp 720w, /assets/img/hero-bits.webp 1100w" sizes="(max-width: 660px) calc(100vw - 36px), 620px" width="1100" height="948" alt="" decoding="async">
+            <img class="ly" style="--d:1" src="/assets/img/hero-orb.webp" srcset="/assets/img/hero-orb-720.webp 720w, /assets/img/hero-orb.webp 1100w" sizes="(max-width: 660px) calc(100vw - 36px), 620px" width="1100" height="948" alt="" decoding="async">
+            <img class="ly" style="--d:1.25" src="/assets/img/hero-lens.webp" srcset="/assets/img/hero-lens-720.webp 720w, /assets/img/hero-lens.webp 1100w" sizes="(max-width: 660px) calc(100vw - 36px), 620px" width="1100" height="948" alt="" decoding="async">
           <div class="float f-score ly" style="--d:1.8"><span class="f-ring"><b>72</b></span><span><span class="f-k" data-i18n="rpTag">Example report</span><span class="f-v">yourdomain.com</span></span></div>
           <div class="float f-data ly" style="--d:1.6"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trust2">Real Google PageSpeed data</span></div>
           </div>
@@ -397,9 +397,9 @@
     </span>
   </div>
 
-  <script src="/assets/i18n.js?v=a2d93dbb"></script>
-  <script src="/assets/niches.js?v=2314cdeb"></script>
-  <script src="/assets/app.js?v=b0974257"></script>
-  <script src="/assets/fx.js?v=6376a118"></script>
+  <script defer src="/assets/i18n.js?v=a2d93dbb"></script>
+  <script defer src="/assets/niches.js?v=2314cdeb"></script>
+  <script defer src="/assets/app.js?v=8cfb590d"></script>
+  <script defer src="/assets/fx.js?v=6376a118"></script>
 </body>
 </html>
