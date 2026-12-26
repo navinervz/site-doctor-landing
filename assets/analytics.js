@@ -14,9 +14,14 @@ window.sdConsent = function (granted) {
 try { if (localStorage.getItem('sd_consent') === 'granted') gtag('consent', 'update', { analytics_storage: 'granted' }); } catch (e) {}
 gtag('js', new Date());
 gtag('config', 'G-W8CYWXS27S');
+// The Google tag itself is large, so it is fetched only once the page has loaded. Events sent before that wait in dataLayer.
 (function () {
-  var s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-W8CYWXS27S';
-  document.head.appendChild(s);
+  function load() {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-W8CYWXS27S';
+    document.head.appendChild(s);
+  }
+  if (document.readyState === 'complete') load();
+  else window.addEventListener('load', function () { setTimeout(load, 0); });
 })();

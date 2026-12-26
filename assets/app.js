@@ -45,7 +45,8 @@
   }
 
   // ---------- Applying a language
-  var FONT_Q = { fa: 'family=Vazirmatn:wght@400..800', ar: 'family=IBM+Plex+Sans+Arabic:wght@400;500;600;700', zh: 'family=Noto+Sans+SC:wght@400;500;700', hi: 'family=Noto+Sans+Devanagari:wght@400;500;600;700' };
+  // Faces not served from /assets/fonts (see the top of styles.css)
+  var FONT_Q = { ar: 'family=IBM+Plex+Sans+Arabic:wght@400;500;600;700', zh: 'family=Noto+Sans+SC:wght@400;500;700', hi: 'family=Noto+Sans+Devanagari:wght@400;500;600;700' };
   function loadLangFont(lang) {
     var q = FONT_Q[lang];
     if (!q || document.getElementById('font-' + lang)) return;
@@ -65,7 +66,11 @@
     var md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute('content', t('desc'));
     var nodes = document.querySelectorAll('[data-i18n]');
-    for (var i = 0; i < nodes.length; i++) nodes[i].textContent = t(nodes[i].getAttribute('data-i18n'));
+    // The built page already has its own language, so only touch text that differs: rewriting it makes the browser paint it all again
+    for (var i = 0; i < nodes.length; i++) {
+      var str = t(nodes[i].getAttribute('data-i18n'));
+      if (nodes[i].textContent !== str) nodes[i].textContent = str;
+    }
     $('lang-select').value = lang;
     applyNiche();
     if (lastResult) renderResult(lastResult);

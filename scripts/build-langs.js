@@ -27,6 +27,13 @@ else src = src.replace(/(  <link rel="alternate" hreflang="[^"]+" href="[^"]+">\
 src = src.replace(/<html lang="[^"]*" dir="[^"]*"[^>]*>/, '<html lang="en" dir="ltr" data-page-lang="en">');
 fs.writeFileSync(path.join(ROOT, 'index.html'), src);
 
+// The font each page needs first: preloaded when it is ours (/assets/fonts), or an early connection to Google Fonts for ar, zh, hi
+function fontHead(c) {
+  if (['ar', 'zh', 'hi'].includes(c)) return '  <link rel="preconnect" href="https://fonts.googleapis.com">\n  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>';
+  const file = c === 'fa' ? 'vazirmatn-v16-arabic' : 'plus-jakarta-sans-v12-latin';
+  return `  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/${file}.woff2" crossorigin>`;
+}
+
 function render(c) {
   let h = src;
   h = h.replace(/<html [^>]*>/, `<html lang="${c}" dir="${LANGS[c].dir}" data-page-lang="${c}">`);
@@ -39,6 +46,7 @@ function render(c) {
   h = h.replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${attr(tr(c, 'title'))}$2`);
   h = h.replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${attr(tr(c, 'desc'))}$2`);
   h = h.replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${attr(tr(c, 'desc'))}$2`);
+  h = h.replace(/<!--font:start-->[\s\S]*?<!--font:end-->/, `<!--font:start-->\n${fontHead(c)}\n  <!--font:end-->`);
   if (c === 'fa') h = h.split('href="/guides/meta-description/" data-guide-link').join('href="/fa/guides/meta-description/" data-guide-link');
   let n = 0;
   h = h.replace(/(<(\w+)\b[^>]*\bdata-i18n="([^"]+)"[^>]*>)([\s\S]*?)(<\/\2>)/g, (m, open, tag, key, inner, close) => {

@@ -82,7 +82,7 @@ function render(c) {
       image: ORIGIN + '/og.png' },
     { '@type': 'FAQPage', mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }
   ] };
-  const fontLink = c.lang === 'fa' ? '\n  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400..800&display=swap">' : '';
+  const fontLink = c.lang === 'fa' ? '\n  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/vazirmatn-v16-arabic.woff2" crossorigin>' : '';
   return `<!DOCTYPE html>
 <html lang="${c.lang}" dir="${c.dir}">
 <head>
