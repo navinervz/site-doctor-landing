@@ -22,6 +22,7 @@ gtag('config', 'G-W8CYWXS27S');
     s.src = 'https://www.googletagmanager.com/gtag/js?id=G-W8CYWXS27S';
     document.head.appendChild(s);
   }
+  if (location.hostname !== 'sitedoctor.parsmedia.ca') return;  // Vercel previews and local runs stay out of the reports
   if (document.readyState === 'complete') load();
   else window.addEventListener('load', function () { setTimeout(load, 0); });
 })();

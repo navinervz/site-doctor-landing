@@ -301,6 +301,8 @@ section { padding: 104px 0; }
 .site-footer strong { color: var(--text); }
 .site-footer a { color: var(--text); text-decoration: none; }
 .site-footer a:hover { color: var(--accent); }
+.foot-langs { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.foot-langs a[aria-current] { color: var(--accent); }
 
 /* ---------- Consent: corner card on desktop, slim bar on phones; never over the form */
 .consent { position: fixed; z-index: 70; inset-inline-start: 12px; inset-block-end: 12px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; max-width: 330px; background: var(--surface); border: 1px solid var(--line-2); border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.45; box-shadow: var(--shadow-panel); }

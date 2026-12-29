@@ -281,6 +281,9 @@
     });
     sel.addEventListener('change', function () { hideGeo(true); if (sel.value === pageLang) { applyLang(sel.value, true); } else { goLang(sel.value); } });
     $('geo-no').addEventListener('click', function () { hideGeo(true); });
+    Array.prototype.forEach.call(document.querySelectorAll('.foot-langs a[hreflang]'), function (a) {  // footer language links remember the choice like the menu does
+      a.addEventListener('click', function () { safeSet(LS.lang, a.getAttribute('hreflang')); });
+    });
     $('audit-form').addEventListener('submit', onSubmit);
     $('again').addEventListener('click', reset);
     var year = $('year'); if (year) year.textContent = String(new Date().getFullYear());

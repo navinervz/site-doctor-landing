@@ -18,6 +18,12 @@ const tr = (c, k) => (I18N[c] && I18N[c][k]) || I18N.en[k] || '';
 
 let src = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 
+// Plain links to every language page in the footer, so crawlers can reach /fa/, /ar/ ... (the language menu is built by JS)
+const langLinks = (cur) => '<!--langlinks:start--><nav class="foot-langs" aria-label="Languages">' +
+  codes.map((c) => `<a href="${c === 'en' ? '/' : '/' + c + '/'}" hreflang="${c}" lang="${c}"${c === cur ? ' aria-current="page"' : ''}>${esc(LANGS[c].name)}</a>`).join(' ') +
+  '</nav><!--langlinks:end-->';
+src = src.replace(/<!--langlinks:start-->[\s\S]*?<!--langlinks:end-->/, langLinks('en'));
+
 // hreflang block in the root source (between markers; created on first run)
 const hreflang = () => '<!--hreflang:start-->\n' +
   ['x-default', ...codes].map((c) => `  <link rel="alternate" hreflang="${c}" href="${c === 'x-default' ? url('en') : url(c)}">`).join('\n') +
@@ -46,6 +52,7 @@ function render(c) {
   h = h.replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${attr(tr(c, 'title'))}$2`);
   h = h.replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${attr(tr(c, 'desc'))}$2`);
   h = h.replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${attr(tr(c, 'desc'))}$2`);
+  h = h.replace(/<!--langlinks:start-->[\s\S]*?<!--langlinks:end-->/, langLinks(c));
   h = h.replace(/<!--font:start-->[\s\S]*?<!--font:end-->/, `<!--font:start-->\n${fontHead(c)}\n  <!--font:end-->`);
   if (c === 'fa') h = h.split('href="/guides/meta-description/" data-guide-link').join('href="/fa/guides/meta-description/" data-guide-link');
   let n = 0;
