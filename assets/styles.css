@@ -398,6 +398,8 @@ section { padding: 96px 0; }
 .hero-card { margin-top: 30px; padding: 22px; max-width: 560px; }
 .hero-card #audit-form { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
 .hero-card #audit-form > :not(.field) { grid-column: 1 / -1; }
+.hero-card #audit-form[hidden] { display: none; } /* the id rule above would beat [hidden] and leave the form over the result */
+.result:focus { outline: none; }
 .field input, .rv-form textarea { background: rgba(255,255,255,.9); border-color: var(--line); border-radius: var(--r-control); transition: border-color .2s, box-shadow .2s; }
 .field input:focus, .rv-form textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
 .privacy { margin: 0 0 14px; }

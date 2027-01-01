@@ -220,6 +220,13 @@
     $('btn-spin').hidden = !on;
   }
 
+  // The result takes the form's place: bring its top into view unless the whole card is already visible
+  function showResult() {
+    var card = $('result').parentNode, r = card.getBoundingClientRect();
+    $('result').focus({ preventScroll: true });
+    if (r.top < 84 || r.bottom > window.innerHeight) card.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  }
+
   function onSubmit(ev) {
     ev.preventDefault();
     $('error-box').hidden = true;
@@ -256,7 +263,7 @@
         track('audit_complete', { lang: current, instant: !!inst });
         $('audit-form').hidden = true;
         $('result').hidden = false;
-        $('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        showResult();
       })
       .catch(function (err) { showError(err && err.reason ? err.reason : 'generic'); })
       .then(function () { clearTimeout(timer); setLoading(false); });
