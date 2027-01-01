@@ -291,6 +291,10 @@
     var q = normalize(new URLSearchParams(location.search).get('lang'));
     var saved = normalize(safeGet(LS.lang));
     if (q && q !== pageLang) { goLang(q); return; }            // legacy ?lang=xx links
+    if (q && q === pageLang && history.replaceState) {              // after the /?lang=xx redirect: drop the leftover ?lang from the address bar
+      var sp = new URLSearchParams(location.search); sp.delete('lang');
+      history.replaceState(null, '', location.pathname + (sp.toString() ? '?' + sp : '') + location.hash);
+    }
     if (pageLang === 'en' && !q && saved && saved !== 'en') { goLang(saved); return; }  // returning visitor on the root page
     applyLang(pageLang, false);
     if (pageLang === 'en' && !saved) suggestLanguage();
